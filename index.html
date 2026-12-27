@@ -152,7 +152,24 @@ async function submitAuth(){
   else await auth.signInWithEmailAndPassword(email,password);
  }catch(error){msg.textContent=friendlyError(error);}
 }
-async function googleLogin(){try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}catch(error){document.getElementById("authMessage").textContent=friendlyError(error);}}
+async function googleLogin(){
+ // Redirect flow is more reliable than popups in Android in-app browsers.
+ try{
+  await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+  const provider=new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({prompt:"select_account"});
+  await auth.signInWithRedirect(provider);
+ }catch(error){
+  console.error("Google sign-in error:",error);
+  document.getElementById("authMessage").textContent=friendlyError(error);
+ }
+}
+// Firebase returns here after Google sign-in. Surface redirect errors in the login screen.
+auth.getRedirectResult().catch(error=>{
+ console.error("Google redirect result error:",error);
+ const message=document.getElementById("authMessage");
+ if(message) message.textContent=friendlyError(error);
+});
 async function logout(){try{await auth.signOut();showPage("home");}catch(error){alert(friendlyError(error));}}
 async function resetPassword(e){e.preventDefault();const email=document.getElementById("email").value.trim();if(!email){alert("Email အရင်ထည့်ပါ။");return;}try{await auth.sendPasswordResetEmail(email);alert("Password reset email ပို့ပြီးပါပြီ။");}catch(error){alert(friendlyError(error));}}
 function friendlyError(error){const messages={"auth/email-already-in-use":"ဒီ Email နဲ့ အကောင့်ရှိပြီးသားပါ။","auth/invalid-email":"Email မှားယွင်းနေပါတယ်။","auth/weak-password":"Password အနည်းဆုံး ၆ လုံး ထည့်ပါ။","auth/user-not-found":"ဒီအကောင့်ကို မတွေ့ပါ။","auth/wrong-password":"Password မှားနေပါတယ်။","auth/invalid-credential":"Email သို့မဟုတ် Password မှားနေပါတယ်။","auth/popup-closed-by-user":"Login Popup ကို ပိတ်လိုက်ပါတယ်။","auth/network-request-failed":"Internet ချိတ်ဆက်မှုကို စစ်ဆေးပါ။"};return messages[error.code]||error.message||"တစ်ခုခု မှားယွင်းနေပါတယ်။";}
