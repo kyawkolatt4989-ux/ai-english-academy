@@ -2,118 +2,185 @@
 "use strict";
 
 /* =====================================================
-   AI ENGLISH ACADEMY
-   AI TEACHER PERSONAL LEARNING MEMORY V2
-   Firebase Conversation Storage
+   AI ENGLISH ACADEMY — PERSONAL AI TEACHER MEMORY V3
+   Firebase Chat History + Student Learning Profile
    ===================================================== */
 
 (function () {
   const API =
-    "https://ai-english-academy-new.workers.dev/ask";
+    "https://ai-english-academy-new.kyawkolatt179822.workers.dev/ask";
 
   const COLLECTION = "ai_teacher_messages";
   const MAX_HISTORY = 12;
-  const MAX_MESSAGE_LENGTH = 3000;
+  const MAX_LENGTH = 3000;
 
-  let loading = false;
+  let sending = false;
+  let historyLoadedFor = null;
 
   function getUser() {
-    return window.auth?.currentUser || window.user || null;
-  }
-
-  function getDatabase() {
-    return window.db || null;
-  }
-
-  function getMessageCollection() {
-    const user = getUser();
-    const db = getDatabase();
-
-    if (!user || !db) {
-      throw new Error("Firebase login required.");
+    if (typeof auth !== "undefined" && auth.currentUser) {
+      return auth.currentUser;
     }
 
-    return db.collection("users")
-      .doc(user.uid)
-      .collection(COLLECTION);
+    return null;
   }
 
-  function cleanText(value) {
-    return String(value || "")
-      .trim()
-      .slice(0, MAX_MESSAGE_LENGTH);
+  function getDB() {
+    return typeof db !== "undefined" ? db : null;
   }
 
-  function getProfile() {
-    const profile = window.profile || {};
+  function getProfileData() {
+    const p = typeof profile !== "undefined" ? profile : {};
 
     return {
-      academyLevel: profile.academyLevel || "Beginner",
-      xp: Number(profile.xp || 0),
-      placementCompleted: !!profile.placementCompleted,
-      placementScore: Number(profile.placementScore || 0),
-      aiLessonsCompleted: Number(profile.aiLessonsCompleted || 0),
-      learningStrengths: Array.isArray(profile.learningStrengths)
-        ? profile.learningStrengths.slice(0, 20)
-        : [],
-      learningWeaknesses: Array.isArray(profile.learningWeaknesses)
-        ? profile.learningWeaknesses.slice(0, 20)
-        : [],
-      lastLessonTitle: profile.lastLessonTitle || "",
-      lastLessonScore: Number(profile.lastLessonScore || 0),
-      lastLessonPassed: !!profile.lastLessonPassed
+      academyLevel: p.academyLevel || "Beginner",
+      xp: Number(p.xp || 0),
+      placementCompleted: !!p.placementCompleted,
+      placementScore: Number(p.placementScore || 0),
+      aiLessonsCompleted: Number(p.aiLessonsCompleted || 0),
+      learningStrengths: p.learningStrengths || [],
+      learningWeaknesses: p.learningWeaknesses || [],
+      lastLessonTitle: p.lastLessonTitle || "",
+      lastLessonScore: Number(p.lastLessonScore || 0),
+      lastLessonPassed: !!p.lastLessonPassed,
+      completedLessonCount: Array.isArray(p.aiCompletedLessonIds)
+        ? p.aiCompletedLessonIds.length
+        : 0
     };
   }
 
-  async function loadHistory() {
-    const collection = getMessageCollection();
+  function collection() {
+    const currentUser = getUser();
+    const database = getDB();
 
-    const snapshot = await collection
+    if (!currentUser || !database) {
+      throw new Error("Please login first.");
+    }
+
+    return database
+      .collection("users")
+      .doc(currentUser.uid)
+      .collection(COLLECTION);
+  }
+
+  function clean(value) {
+    return String(value || "").trim().slice(0, MAX_LENGTH);
+  }
+
+  async function loadHistory() {
+    const snapshot = await collection()
       .orderBy("createdAt", "desc")
       .limit(MAX_HISTORY)
       .get();
 
     return snapshot.docs
       .map(doc => {
-        const data = doc.data();
+        const item = doc.data();
 
         return {
-          role: data.role === "assistant"
-            ? "assistant"
-            : "user",
-          content: cleanText(data.content)
+          role: item.role === "assistant" ? "assistant" : "user",
+          content: clean(item.content)
         };
       })
       .reverse();
   }
 
   async function saveMessage(role, content) {
-    const collection = getMessageCollection();
+    const text = clean(content);
+    if (!text) return;
 
-    await collection.add({
+    await collection().add({
       role: role === "assistant" ? "assistant" : "user",
-      content: cleanText(content),
+      content: text,
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
   }
 
-  async function ask(message) {
-    if (loading) {
-      throw new Error("Please wait for the previous response.");
+  function renderMessage(content, type) {
+    if (typeof window.addChatMessage === "function") {
+      window.addChatMessage(content, type);
+      return;
     }
 
-    const user = getUser();
+    const container = document.getElementById("chatMessages");
+    if (!container) return;
 
-    if (!user) {
-      throw new Error("Please login first.");
-    }
+    const message = document.createElement("div");
+    message.className = "chat-message " + type;
+    message.textContent = content;
+    container.appendChild(message);
+    container.scrollTop = container.scrollHeight;
+  }
 
-    loading = true;
+  async function restoreHistory() {
+    const currentUser = getUser();
+    if (!currentUser) return;
+
+    if (historyLoadedFor === currentUser.uid) return;
 
     try {
       const history = await loadHistory();
-      const profile = getProfile();
-      const token = await user.getIdToken();
+
+      const container = document.getElementById("chatMessages");
+
+      if (container && history.length) {
+        // Keep the existing welcome message and restore saved messages.
+        history.forEach(item => {
+          renderMessage(item.content, item.role);
+        });
+      }
+
+      historyLoadedFor = currentUser.uid;
+    } catch (error) {
+      console.error("AI Teacher history loading failed:", error);
+    }
+  }
+
+  async function sendTeacherMessage() {
+    if (sending) return;
+
+    const input = document.getElementById("chatInput");
+    const button = document.getElementById("chatSend");
+
+    if (!input) return;
+
+    const message = clean(input.value);
+    if (!message) return;
+
+    const currentUser = getUser();
+
+    if (!currentUser) {
+      renderMessage("Please login to use AI Teacher.", "assistant");
+      return;
+    }
+
+    sending = true;
+    input.value = "";
+
+    if (button) button.disabled = true;
+
+    renderMessage(message, "user");
+
+    let loadingElement = null;
+
+    try {
+      // Load previous conversation before saving this new question.
+      const history = await loadHistory();
+
+      await saveMessage("user", message);
+
+      const token = await currentUser.getIdToken();
+      const studentProfile = getProfileData();
+
+      const container = document.getElementById("chatMessages");
+
+      if (container) {
+        loadingElement = document.createElement("div");
+        loadingElement.className = "chat-message assistant";
+        loadingElement.textContent = "AI Teacher is thinking...";
+        container.appendChild(loadingElement);
+        container.scrollTop = container.scrollHeight;
+      }
 
       const response = await fetch(API, {
         method: "POST",
@@ -123,9 +190,11 @@
         },
         body: JSON.stringify({
           action: "chat",
-          message: cleanText(message),
-          level: profile.academyLevel,
-          studentProfile: profile,
+          message,
+          question: message,
+          level: studentProfile.academyLevel,
+          studentProfile,
+          learningWeaknesses: studentProfile.learningWeaknesses,
           history
         })
       });
@@ -133,55 +202,98 @@
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.error || "AI connection failed."
-        );
+        throw new Error(data.error || "AI connection failed.");
       }
 
-      return data.answer || data.response || "";
+      const answer = clean(
+        data.answer || data.response || data.message || data.content
+      );
+
+      if (!answer) {
+        throw new Error("AI returned an empty response.");
+      }
+
+      if (loadingElement) {
+        loadingElement.remove();
+        loadingElement = null;
+      }
+
+      renderMessage(answer, "assistant");
+
+      await saveMessage("assistant", answer);
+
+    } catch (error) {
+      if (loadingElement) loadingElement.remove();
+
+      console.error("AI Teacher error:", error);
+
+      renderMessage(
+        "တောင်းပန်ပါတယ်။ ချိတ်ဆက်မှု အဆင်မပြေပါ။ " +
+        String(error.message || error),
+        "assistant"
+      );
 
     } finally {
-      loading = false;
+      sending = false;
+      if (button) button.disabled = false;
+      input.focus();
     }
-  }
-
-  async function send(message) {
-    const text = cleanText(message);
-
-    if (!text) {
-      throw new Error("Please enter a message.");
-    }
-
-    await saveMessage("user", text);
-
-    const answer = await ask(text);
-
-    if (answer) {
-      await saveMessage("assistant", answer);
-    }
-
-    return answer;
   }
 
   async function clearHistory() {
-    const collection = getMessageCollection();
-    const snapshot = await collection.get();
-    const batch = getDatabase().batch();
+    const snapshot = await collection().get();
 
-    snapshot.docs.forEach(doc => {
-      batch.delete(doc.ref);
-    });
+    // Firestore batch limit is 500 operations.
+    const docs = snapshot.docs;
 
-    await batch.commit();
+    for (let i = 0; i < docs.length; i += 400) {
+      const batch = getDB().batch();
+
+      docs.slice(i, i + 400).forEach(doc => {
+        batch.delete(doc.ref);
+      });
+
+      await batch.commit();
+    }
+
+    historyLoadedFor = null;
   }
 
   window.AEATeacherMemory = {
     loadHistory,
     saveMessage,
-    ask,
-    send,
+    restoreHistory,
+    sendTeacherMessage,
     clearHistory,
-    getProfile
+    getProfileData
   };
+
+  // Replace the existing AI Teacher send function.
+  window.sendTeacherMessage = sendTeacherMessage;
+
+  // Restore the current user's conversation after login.
+  if (typeof auth !== "undefined") {
+    auth.onAuthStateChanged(currentUser => {
+      historyLoadedFor = null;
+
+      if (currentUser) {
+        restoreHistory();
+      }
+    });
+  }
+
+  // Preserve Enter-to-send behavior.
+  document.addEventListener("DOMContentLoaded", () => {
+    const input = document.getElementById("chatInput");
+
+    if (input) {
+      input.addEventListener("keydown", event => {
+        if (event.key === "Enter" && !event.shiftKey) {
+          event.preventDefault();
+          sendTeacherMessage();
+        }
+      });
+    }
+  });
 
 })();
