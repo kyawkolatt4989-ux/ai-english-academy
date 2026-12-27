@@ -587,4 +587,1046 @@ window.AEA_CURRICULUM = {
         {wrong:"အလွတ်ကျက်ထားသည့် စာကြောင်းများကိုသာ ပြောခြင်း",right:"ကိုယ်တိုင် စကားလုံးပြောင်းပြီး ဝါကျအသစ်ပြောခြင်း",why:"ကိုယ်တိုင် ဝါကျတည်ဆောက်ခြင်းက Speaking ကျွမ်းကျင်မှုကို တိုးတက်စေသည်။"}
       ],
       practice:{question:"Choose the best way to end a short introduction.",options:["Thank you for listening.","Where is my book?","I don't understand."],answer:0,explanation:"Thank you for listening သည် မိတ်ဆက်စကားကို ယဉ်ကျေးစွာ အဆုံးသတ်နိုင်သော ပုံစံဖြစ်သည်။"}
+    },    {
+      id:"ele-g-01",level:"Elementary",subject:"Grammar",title:"Present Continuous Tense",
+      description:"ယခုအချိန်တွင် လုပ်ဆောင်နေသော အရာများကို ဖော်ပြခြင်း။",
+      objective:["am/is/are + V-ing ကို သုံးတတ်ရန်","Present Simple နှင့် ကွာခြားချက် သိရန်"],
+      explanation:"Present Continuous သည် ယခုအချိန်တွင် ဖြစ်ပျက်နေသော လုပ်ရပ် သို့မဟုတ် ယာယီလုပ်ဆောင်နေသော အရာများကို ဖော်ပြသည်။ Verb ကို -ing ပုံစံပြောင်းပြီး am/is/are နှင့် တွဲသုံးရသည်။",
+      formula:"Positive: S + am/is/are + V-ing | Negative: S + am/is/are + not + V-ing | Question: Am/Is/Are + S + V-ing?",
+      steps:[
+        "လုပ်ရပ်သည် ယခုဖြစ်နေသလား စစ်ပါ။",
+        "Subject အလိုက် am/is/are ရွေးပါ။",
+        "Main verb ကို V-ing ပြောင်းပါ။",
+        "အငြင်းတွင် not ထည့်ပြီး အမေးတွင် am/is/are ကို ရှေ့တင်ပါ။"
+      ],
+      forms:[
+        {name:"အပြု",pattern:"I am studying English.",my:"ကျွန်တော် အင်္ဂလိပ်စာ လေ့လာနေတယ်။"},
+        {name:"အငြင်း",pattern:"I am not sleeping.",my:"ကျွန်တော် အိပ်မနေဘူး။"},
+        {name:"အမေး",pattern:"Are you listening?",my:"မင်း နားထောင်နေသလား။"}
+      ],
+      examples:[
+        {en:"She is cooking dinner now.",my:"သူမ အခု ညစာချက်နေတယ်။",note:"Now သည် ယခုအချိန်ကို ဖော်ပြသည်။"},
+        {en:"They are playing football.",my:"သူတို့ ဘောလုံးကစားနေကြတယ်။",note:"They နှင့် are playing သုံးသည်။"},
+        {en:"I am learning a new language.",my:"ကျွန်တော် ဘာသာစကားအသစ်တစ်ခု သင်ယူနေတယ်။",note:"Learn ကို learning ပြောင်းသည်။"}
+      ],
+      mistakes:[
+        {wrong:"She is cook dinner.",right:"She is cooking dinner.",why:"Present Continuous တွင် Verb-ing လိုအပ်သည်။"},
+        {wrong:"They is playing.",right:"They are playing.",why:"They နှင့် are ကို တွဲသုံးရသည်။"}
+      ],
+      practice:{question:"Look! The baby ___ .",options:["sleep","is sleeping","sleeps"],answer:1,explanation:"Look! သည် ယခုဖြစ်နေသောအရာကို ညွှန်ပြသောကြောင့် is sleeping သုံးသည်။"}
     },
+
+    {
+      id:"ele-g-02",level:"Elementary",subject:"Grammar",title:"Past Simple Tense",
+      description:"အတိတ်တွင် ပြီးဆုံးသွားသော လုပ်ရပ်များကို ပြောဆိုခြင်း။",
+      objective:["Regular နှင့် Irregular verbs ခွဲခြားရန်","did/didn't ဖြင့် မေးခွန်းနှင့် အငြင်းရေးရန်"],
+      explanation:"Past Simple သည် အတိတ်ကာလတစ်ခုတွင် ဖြစ်ပျက်ပြီးဆုံးသွားသော လုပ်ရပ်များကို ဖော်ပြသည်။ Regular verbs များတွင် -ed ထည့်ပြီး Irregular verbs များတွင် went, ate, saw ကဲ့သို့ ပုံစံပြောင်းသည်။ Did/didn't နောက်တွင် V1 သုံးရသည်။",
+      formula:"Positive: S + V2 | Negative: S + did not + V1 | Question: Did + S + V1?",
+      steps:[
+        "လုပ်ရပ်သည် အတိတ်တွင် ပြီးဆုံးခဲ့သလား စစ်ပါ။",
+        "အပြုဝါကျတွင် Verb V2 သုံးပါ။",
+        "အငြင်းဝါကျတွင် didn't + V1 သုံးပါ။",
+        "မေးခွန်းတွင် Did ကို ရှေ့တင်ပြီး V1 သုံးပါ။"
+      ],
+      forms:[
+        {name:"အပြု",pattern:"I visited my friend.",my:"ကျွန်တော် သူငယ်ချင်းဆီ သွားလည်ခဲ့တယ်။"},
+        {name:"အငြင်း",pattern:"I didn't visit my friend.",my:"ကျွန်တော် သူငယ်ချင်းဆီ မသွားလည်ခဲ့ဘူး။"},
+        {name:"အမေး",pattern:"Did you visit your friend?",my:"မင်း သူငယ်ချင်းဆီ သွားလည်ခဲ့သလား။"}
+      ],
+      examples:[
+        {en:"She watched a movie yesterday.",my:"သူမ မနေ့က ရုပ်ရှင်ကြည့်ခဲ့တယ်။",note:"Watch → watched (regular verb)။"},
+        {en:"He went to school last week.",my:"သူ ပြီးခဲ့တဲ့အပတ်က ကျောင်းသွားခဲ့တယ်။",note:"Go → went (irregular verb)။"},
+        {en:"We ate dinner at seven.",my:"ကျွန်တော်တို့ ခုနစ်နာရီမှာ ညစာစားခဲ့တယ်။",note:"Eat → ate ဖြစ်သည်။"}
+      ],
+      mistakes:[
+        {wrong:"Did you went there?",right:"Did you go there?",why:"Did နောက်တွင် Verb V1 သုံးရသည်။"},
+        {wrong:"I didn't watched TV.",right:"I didn't watch TV.",why:"Didn't နောက်တွင် V1 သုံးရသည်။"}
+      ],
+      practice:{question:"Yesterday, I ___ to the market.",options:["go","went","going"],answer:1,explanation:"Yesterday သည် အတိတ်ကို ဖော်ပြသောကြောင့် go ၏ V2 ဖြစ်သော went သုံးရသည်။"}
+    },
+
+    {
+      id:"ele-g-03",level:"Elementary",subject:"Grammar",title:"Future Forms — will / going to",
+      description:"အနာဂတ်အစီအစဉ်နှင့် ခန့်မှန်းချက်များကို ပြောဆိုခြင်း။",
+      objective:["Will နှင့် going to ကွာခြားချက် သိရန်","အနာဂတ်အကြောင်း ပြောတတ်ရန်"],
+      explanation:"Will ကို ချက်ချင်းဆုံးဖြတ်ချက်၊ ကတိနှင့် ခန့်မှန်းချက်များတွင် သုံးနိုင်သည်။ Be going to ကို ကြိုတင်စီစဉ်ထားသော အစီအစဉ် သို့မဟုတ် လက်ရှိအထောက်အထားအရ ဖြစ်လာမည့်အရာကို ဖော်ပြရာတွင် သုံးသည်။",
+      formula:"Will: S + will + V1 | Going to: S + am/is/are + going to + V1",
+      steps:[
+        "အနာဂတ်အကြောင်း ပြောမည်လား စစ်ပါ။",
+        "ချက်ချင်းဆုံးဖြတ်ချက် သို့မဟုတ် ကတိဆို will သုံးနိုင်သည်။",
+        "ကြိုတင်အစီအစဉ်ဆို be going to သုံးပါ။",
+        "နှစ်မျိုးလုံးနောက်တွင် Verb V1 သုံးပါ။"
+      ],
+      forms:[
+        {name:"Will အပြု",pattern:"I will call you.",my:"မင်းကို ဖုန်းဆက်မယ်။"},
+        {name:"Will အငြင်း",pattern:"I will not forget.",my:"ကျွန်တော် မမေ့ပါဘူး။"},
+        {name:"Going to",pattern:"I am going to study.",my:"ကျွန်တော် စာလေ့လာတော့မယ်။"}
+      ],
+      examples:[
+        {en:"I think it will rain tomorrow.",my:"မနက်ဖြန် မိုးရွာမယ်လို့ ထင်တယ်။",note:"ထင်မြင်ချက်ဖြင့် ခန့်မှန်းထားသည်။"},
+        {en:"She is going to buy a new phone.",my:"သူမ ဖုန်းအသစ်တစ်လုံး ဝယ်တော့မယ်။",note:"ကြိုတင်စီစဉ်ထားသော အစီအစဉ်။"},
+        {en:"Don't worry. I will help you.",my:"စိတ်မပူနဲ့။ မင်းကို ကူညီပေးမယ်။",note:"ကတိပေးသည့် ပုံစံ။"}
+      ],
+      mistakes:[
+        {wrong:"I will to go.",right:"I will go.",why:"Will နောက်တွင် to မထည့်ဘဲ V1 သုံးသည်။"},
+        {wrong:"She going to study.",right:"She is going to study.",why:"Going to ရှေ့တွင် be verb လိုအပ်သည်။"}
+      ],
+      practice:{question:"We have already planned it. We ___ travel next week.",options:["are going to","is going to","going"],answer:0,explanation:"We နှင့် are going to ကို တွဲသုံးသည်။ ကြိုတင်အစီအစဉ်ကို ဖော်ပြထားသည်။"}
+    },
+
+    {
+      id:"ele-g-04",level:"Elementary",subject:"Grammar",title:"Countable & Uncountable Nouns",
+      description:"ရေတွက်နိုင်သောနှင့် ရေတွက်မရသော နာမ်များ။",
+      objective:["Countable/Uncountable ခွဲခြားရန်","much, many, some, any သုံးတတ်ရန်"],
+      explanation:"Countable nouns သည် တစ်ခု၊ နှစ်ခု စသည်ဖြင့် ရေတွက်နိုင်သည်။ Uncountable nouns သည် ပုံမှန်အားဖြင့် တိုက်ရိုက်မရေတွက်နိုင်သော ရေ၊ ဆန်၊ သကြား စသည်တို့ဖြစ်သည်။ Many ကို ရေတွက်နိုင်သော အများကိန်းနာမ်များနှင့် much ကို ရေတွက်မရသော နာမ်များနှင့် သုံးသည်။",
+      formula:"Many + plural countable noun | Much + uncountable noun | Some/Any + noun",
+      steps:[
+        "နာမ်ကို တစ်ခု၊ နှစ်ခု ရေတွက်နိုင်သလား စစ်ပါ။",
+        "ရေတွက်နိုင်လျှင် many ကို သုံးနိုင်သည်။",
+        "ရေတွက်မရလျှင် much ကို သုံးနိုင်သည်။",
+        "Some ကို အပြုဝါကျများတွင်၊ any ကို မေးခွန်းနှင့် အငြင်းဝါကျများတွင် မကြာခဏသုံးသည်။"
+      ],
+      forms:[
+        {name:"Many",pattern:"How many apples?",my:"ပန်းသီး ဘယ်နှလုံးလဲ။"},
+        {name:"Much",pattern:"How much water?",my:"ရေ ဘယ်လောက်လဲ။"},
+        {name:"Some",pattern:"I have some money.",my:"ကျွန်တော့်မှာ ပိုက်ဆံနည်းနည်းရှိတယ်။"},
+        {name:"Any",pattern:"Do you have any questions?",my:"မေးခွန်းတစ်ခုခု ရှိသလား။"}
+      ],
+      examples:[
+        {en:"There are many students.",my:"ကျောင်းသားတွေ အများကြီးရှိတယ်။",note:"Students သည် ရေတွက်နိုင်သော အများကိန်းဖြစ်သည်။"},
+        {en:"We don't have much time.",my:"ကျွန်တော်တို့မှာ အချိန်အများကြီးမရှိဘူး။",note:"Time သည် ဤအဓိပ္ပာယ်တွင် uncountable ဖြစ်သည်။"},
+        {en:"Would you like some tea?",my:"လက်ဖက်ရည် သောက်ချင်ပါသလား။",note:"ကမ်းလှမ်းမေးမြန်းရာတွင် some သုံးနိုင်သည်။"}
+      ],
+      mistakes:[
+        {wrong:"many water",right:"much water",why:"Water သည် ပုံမှန်အားဖြင့် uncountable noun ဖြစ်သည်။"},
+        {wrong:"much books",right:"many books",why:"Books သည် ရေတွက်နိုင်သော အများကိန်းဖြစ်သည်။"}
+      ],
+      practice:{question:"How ___ students are in the class?",options:["much","many","any"],answer:1,explanation:"Students သည် ရေတွက်နိုင်သော အများကိန်းဖြစ်သောကြောင့် many သုံးသည်။"}
+    },
+
+    {
+      id:"ele-g-05",level:"Elementary",subject:"Grammar",title:"Comparatives & Superlatives",
+      description:"နှိုင်းယှဉ်ခြင်းနှင့် အမြင့်ဆုံးအဆင့် ဖော်ပြခြင်း။",
+      objective:["-er / more ပုံစံများ သုံးရန်","-est / most ဖြင့် အမြင့်ဆုံးဖော်ပြရန်"],
+      explanation:"Comparative သည် လူနှစ်ဦး သို့မဟုတ် အရာနှစ်ခုကို နှိုင်းယှဉ်ရာတွင် သုံးသည်။ Superlative သည် သုံးခုနှင့်အထက်အတွင်း အမြင့်ဆုံး သို့မဟုတ် အနိမ့်ဆုံးကို ဖော်ပြသည်။ Short adjectives များတွင် -er/-est၊ long adjectives များတွင် more/most သုံးလေ့ရှိသည်။",
+      formula:"Comparative: A + be + adjective-er + than + B | Superlative: S + be + the + adjective-est",
+      steps:[
+        "နှိုင်းယှဉ်မည့် အရာနှစ်ခုလား၊ အများထဲမှ အမြင့်ဆုံးလား ဆုံးဖြတ်ပါ။",
+        "Short adjective ဖြစ်လျှင် -er သို့မဟုတ် -est ထည့်ပါ။",
+        "Long adjective ဖြစ်လျှင် more သို့မဟုတ် most သုံးပါ။",
+        "Comparative တွင် than ကို မမေ့ပါနှင့်။"
+      ],
+      forms:[
+        {name:"Comparative",pattern:"John is taller than Tom.",my:"John က Tom ထက် အရပ်ပိုရှည်တယ်။"},
+        {name:"Superlative",pattern:"John is the tallest in the class.",my:"John က အတန်းထဲမှာ အရပ်အရှည်ဆုံးပါ။"},
+        {name:"Long adjective",pattern:"This book is more interesting.",my:"ဒီစာအုပ်က ပိုစိတ်ဝင်စားစရာကောင်းတယ်။"}
+      ],
+      examples:[
+        {en:"My bag is heavier than yours.",my:"ကျွန်တော့်အိတ်က မင်းအိတ်ထက် ပိုလေးတယ်။",note:"Heavy → heavier ဖြစ်သည်။"},
+        {en:"This is the most beautiful place.",my:"ဒါ အလှဆုံးနေရာပါ။",note:"Beautiful သည် long adjective ဖြစ်၍ most သုံးသည်။"},
+        {en:"Today is better than yesterday.",my:"ဒီနေ့က မနေ့ကထက် ပိုကောင်းတယ်။",note:"Good → better (irregular) ဖြစ်သည်။"}
+      ],
+      mistakes:[
+        {wrong:"more taller",right:"taller",why:"Taller တွင် -er ပါပြီးဖြစ်သောကြောင့် more ထပ်မလိုပါ။"},
+        {wrong:"the most tallest",right:"the tallest",why:"Superlative ပုံစံနှစ်မျိုးကို တစ်ပြိုင်နက်မသုံးရပါ။"}
+      ],
+      practice:{question:"This test is ___ than the last one.",options:["easy","easier","easiest"],answer:1,explanation:"နှစ်ခုကို နှိုင်းယှဉ်ထားသောကြောင့် easy → easier သုံးရသည်။"}
+    },
+
+    {
+      id:"ele-v-01",level:"Elementary",subject:"Vocabulary",title:"Travel & Transportation",
+      description:"ခရီးသွားခြင်းနှင့် သယ်ယူပို့ဆောင်ရေးဆိုင်ရာ ဝေါဟာရများ။",
+      objective:["ယာဉ်အမျိုးအစားများ သိရန်","ခရီးစဉ်နှင့် လက်မှတ်အကြောင်း ပြောတတ်ရန်"],
+      explanation:"Travel vocabulary ကို ခရီးစဉ်စီစဉ်ခြင်း၊ လက်မှတ်ဝယ်ခြင်း၊ လမ်းမေးခြင်းနှင့် ခရီးသွားအတွေ့အကြုံ ပြောဆိုခြင်းတို့တွင် အသုံးပြုသည်။",
+      formula:"I travel by + transport | I would like a ticket to + place",
+      steps:[
+        "သွားမည့်နေရာကို သတ်မှတ်ပါ။",
+        "သွားလာမည့် ယာဉ်ကို ရွေးပါ။",
+        "By နောက်တွင် ယာဉ်အမျိုးအစားကို ထည့်ပါ။",
+        "လက်မှတ်ဝယ်ရာတွင် ယဉ်ကျေးသော စကားပုံစံ သုံးပါ။"
+      ],
+      forms:[
+        {name:"ယာဉ်",pattern:"I go by bus.",my:"ကျွန်တော် ဘတ်စ်ကားနဲ့ သွားတယ်။"},
+        {name:"လက်မှတ်",pattern:"A ticket to Bangkok, please.",my:"ဘန်ကောက်သွား လက်မှတ်တစ်စောင် ပေးပါ။"}
+      ],
+      examples:[
+        {en:"How long does the journey take?",my:"ခရီးကြာချိန် ဘယ်လောက်ရှိလဲ။",note:"How long သည် ကြာချိန်ကို မေးသည်။"},
+        {en:"I booked a hotel online.",my:"ကျွန်တော် ဟိုတယ်ကို အွန်လိုင်းကနေ ကြိုတင်မှာထားတယ်။",note:"Booked သည် book ၏ Past form ဖြစ်သည်။"}
+      ],
+      mistakes:[
+        {wrong:"I go with bus.",right:"I go by bus.",why:"ယာဉ်ဖြင့်သွားကြောင်း ပြောရာတွင် by bus သုံးသည်။"}
+      ],
+      practice:{question:"I usually travel ___ train.",options:["by","on","with"],answer:0,explanation:"ယာဉ်ဖြင့် ခရီးသွားကြောင်း ဖော်ပြရာတွင် by train သုံးသည်။"}
+    },    {
+      id:"ele-v-02",
+      level:"elementary",
+      subject:"vocabulary",
+      title:"Work, Jobs & Professions",
+      description:"အလုပ်အကိုင်နှင့် နေ့စဉ်လုပ်ငန်းခွင်သုံး ဝေါဟာရများ",
+      objectives:["အလုပ်အကိုင်အမည်များ သိရှိရန်","ကိုယ့်အလုပ်အကြောင်း ပြောနိုင်ရန်"],
+      explanation:"ဒီသင်ခန်းစာမှာ အလုပ်အကိုင်အမည်တွေ၊ အလုပ်တာဝန်တွေ၊ လုပ်ငန်းခွင်မှာ အသုံးများတဲ့ စကားလုံးတွေကို လေ့လာပါမယ်။",
+      formula:"I am a/an + job.\nI work as a/an + job.\nI work at/in + place.",
+      steps:[
+        "Teacher = ဆရာ/ဆရာမ",
+        "Doctor = ဆရာဝန်",
+        "Engineer = အင်ဂျင်နီယာ",
+        "Nurse = သူနာပြု",
+        "Driver = ယာဉ်မောင်း",
+        "Chef = စားဖိုမှူး",
+        "Shop assistant = ဆိုင်ဝန်ထမ်း",
+        "Farmer = လယ်သမား",
+        "I am a teacher. = ကျွန်တော်/ကျွန်မက ဆရာ/ဆရာမပါ။",
+        "I work at a hospital. = ကျွန်တော်/ကျွန်မ ဆေးရုံမှာ အလုပ်လုပ်ပါတယ်။"
+      ],
+      examples:[
+        {en:"My father is a doctor.",mm:"ကျွန်တော့်အဖေက ဆရာဝန်ပါ။"},
+        {en:"She works as a nurse.",mm:"သူမက သူနာပြုအဖြစ် အလုပ်လုပ်ပါတယ်။"},
+        {en:"He works in a bank.",mm:"သူက ဘဏ်မှာ အလုပ်လုပ်ပါတယ်။"}
+      ],
+      mistakes:[
+        {wrong:"I am doctor.",right:"I am a doctor.",why:"Singular job တစ်ခုရှေ့မှာ a/an သုံးရပါတယ်။"}
+      ],
+      practice:[
+        {q:"ကျွန်တော်က ဆရာဝန်ပါ။",a:"I am a doctor.",options:["I am doctor.","I am a doctor.","I doctor am."],explain:"I am a/an + job ပုံစံကို သုံးပါ။"},
+        {q:"She is a ____.",a:"teacher",options:["teach","teacher","teaching"],explain:"အလုပ်အကိုင်အမည်ဖြစ်တဲ့ teacher ကို သုံးရပါတယ်။"}
+      ]
+    },
+    {
+      id:"ele-v-03",
+      level:"elementary",
+      subject:"vocabulary",
+      title:"Shopping & Money",
+      description:"ဈေးဝယ်ခြင်းနှင့် ဈေးနှုန်းမေးမြန်းခြင်း",
+      objectives:["ဈေးနှုန်းမေးနိုင်ရန်","ပစ္စည်းဝယ်ယူရာတွင် စကားပြောနိုင်ရန်"],
+      explanation:"ဈေးဝယ်တဲ့အခါ ပစ္စည်းအမည်၊ ဈေးနှုန်း၊ အရေအတွက်နဲ့ ပေးချေမှုအကြောင်း ပြောဆိုပုံကို လေ့လာပါမယ်။",
+      formula:"How much is + singular noun?\nHow much are + plural noun?\nI'd like + noun, please.",
+      steps:[
+        "Price = ဈေးနှုန်း",
+        "Cheap = ဈေးပေါသော",
+        "Expensive = ဈေးကြီးသော",
+        "Cash = ငွေသား",
+        "Change = အမ်းငွေ",
+        "Receipt = ပြေစာ",
+        "How much is this? = ဒါဘယ်လောက်လဲ။",
+        "How much are these? = ဒါတွေဘယ်လောက်လဲ။",
+        "I'd like this one, please. = ဒါလေးယူပါမယ်။",
+        "Can I pay by card? = ကတ်နဲ့ပေးလို့ရမလား။"
+      ],
+      examples:[
+        {en:"How much is this shirt?",mm:"ဒီအင်္ကျီ ဘယ်လောက်လဲ။"},
+        {en:"It is ten dollars.",mm:"ဆယ်ဒေါ်လာပါ။"},
+        {en:"I'd like two apples, please.",mm:"ပန်းသီးနှစ်လုံး ယူပါမယ်။"}
+      ],
+      mistakes:[
+        {wrong:"How much are this?",right:"How much is this?",why:"This က တစ်ခုတည်းဖြစ်လို့ is သုံးပါတယ်။"}
+      ],
+      practice:[
+        {q:"ဒီဟာ ဘယ်လောက်လဲ။",a:"How much is this?",options:["How many is this?","How much is this?","How much this is?"],explain:"ဈေးနှုန်းမေးရာမှာ How much is this? ကို သုံးပါတယ်။"},
+        {q:"I'd like two ____.",a:"apples",options:["apple","apples","apple's"],explain:"Two နောက်မှာ ရေတွက်နိုင်တဲ့ နာမ်ကို plural ပုံစံသုံးပါတယ်။"}
+      ]
+    },
+    {
+      id:"ele-v-04",
+      level:"elementary",
+      subject:"vocabulary",
+      title:"Health & Feelings",
+      description:"ကျန်းမာရေးနှင့် ခံစားချက်များ",
+      objectives:["ခံစားချက်တွေ ဖော်ပြနိုင်ရန်","ရိုးရှင်းသော ကျန်းမာရေးအခြေအနေ ပြောနိုင်ရန်"],
+      explanation:"ကိုယ်ဘယ်လိုခံစားနေရတယ်၊ ဘယ်နေရာနာတယ်၊ ဘယ်လိုအကူအညီလိုတယ်ဆိုတာ ပြောဆိုနိုင်ဖို့ လေ့လာပါမယ်။",
+      formula:"I feel + adjective.\nI have a + symptom.\nMy + body part + hurts.",
+      steps:[
+        "Happy = ပျော်ရွှင်သော",
+        "Sad = ဝမ်းနည်းသော",
+        "Tired = ပင်ပန်းသော",
+        "Hungry = ဗိုက်ဆာသော",
+        "Thirsty = ရေဆာသော",
+        "Sick = နေမကောင်းသော",
+        "Headache = ခေါင်းကိုက်ခြင်း",
+        "Fever = ဖျားခြင်း",
+        "I feel tired. = ကျွန်တော်/ကျွန်မ ပင်ပန်းနေတယ်။",
+        "I have a headache. = ကျွန်တော်/ကျွန်မ ခေါင်းကိုက်နေတယ်။",
+        "My stomach hurts. = ကျွန်တော်/ကျွန်မ ဗိုက်နာနေတယ်။"
+      ],
+      examples:[
+        {en:"She feels happy today.",mm:"သူမ ဒီနေ့ ပျော်နေတယ်။"},
+        {en:"I have a fever.",mm:"ကျွန်တော်/ကျွန်မ ဖျားနေတယ်။"},
+        {en:"My back hurts.",mm:"ကျွန်တော်/ကျွန်မ ကျောနာနေတယ်။"}
+      ],
+      mistakes:[
+        {wrong:"I am headache.",right:"I have a headache.",why:"Headache ကို have နဲ့ တွဲသုံးပါတယ်။"}
+      ],
+      practice:[
+        {q:"ကျွန်တော် ပင်ပန်းနေတယ်။",a:"I feel tired.",options:["I feel tired.","I have tired.","I am feel tired."],explain:"ခံစားချက်ဖော်ပြရာမှာ I feel + adjective ကို သုံးနိုင်ပါတယ်။"},
+        {q:"I have a ____.",a:"headache",options:["head","headache","headaches"],explain:"ခေါင်းကိုက်ခြင်းကို headache လို့ခေါ်ပါတယ်။"}
+      ]
+    },
+    {
+      id:"ele-v-05",
+      level:"elementary",
+      subject:"vocabulary",
+      title:"Technology & Communication",
+      description:"နည်းပညာနှင့် ဆက်သွယ်ရေးဆိုင်ရာ ဝေါဟာရများ",
+      objectives:["နည်းပညာဆိုင်ရာ စကားလုံးများ သိရှိရန်","ဖုန်းနှင့် အင်တာနက်အကြောင်း ပြောနိုင်ရန်"],
+      explanation:"ဖုန်း၊ ကွန်ပျူတာ၊ အင်တာနက်နဲ့ အွန်လိုင်းဆက်သွယ်ရေးမှာ အသုံးများတဲ့ စကားလုံးတွေကို လေ့လာပါမယ်။",
+      formula:"I use + device/app.\nI send/receive + message.\nI go online to + verb.",
+      steps:[
+        "Mobile phone = မိုဘိုင်းဖုန်း",
+        "Computer = ကွန်ပျူတာ",
+        "Keyboard = ကီးဘုတ်",
+        "Screen = မျက်နှာပြင်",
+        "Internet = အင်တာနက်",
+        "Website = ဝက်ဘ်ဆိုက်",
+        "Password = စကားဝှက်",
+        "Download = ဒေါင်းလုဒ်လုပ်သည်",
+        "Upload = အပ်လုဒ်တင်သည်",
+        "I use my phone every day. = ကျွန်တော်/ကျွန်မ ဖုန်းကို နေ့တိုင်းသုံးတယ်။"
+      ],
+      examples:[
+        {en:"I send messages to my friends.",mm:"သူငယ်ချင်းတွေကို မက်ဆေ့ချ်ပို့တယ်။"},
+        {en:"She uses a computer at work.",mm:"သူမ အလုပ်မှာ ကွန်ပျူတာသုံးတယ်။"},
+        {en:"I download English lessons.",mm:"အင်္ဂလိပ်သင်ခန်းစာတွေ ဒေါင်းလုဒ်လုပ်တယ်။"}
+      ],
+      mistakes:[
+        {wrong:"He use a phone.",right:"He uses a phone.",why:"Present Simple မှာ he/she/it နဲ့ verb ကို s/es ထည့်ရပါတယ်။"}
+      ],
+      practice:[
+        {q:"သူ ဖုန်းသုံးတယ်။",a:"He uses a phone.",options:["He use a phone.","He uses a phone.","He using a phone."],explain:"He နဲ့ Present Simple သုံးတဲ့အခါ uses ဖြစ်ပါတယ်။"}
+      ]
+    },
+    {
+      id:"ele-s-01",
+      level:"elementary",
+      subject:"sentence",
+      title:"Joining Ideas with And, But & Because",
+      description:"စကားစုများကို ဆက်စပ်ပြီး ပိုရှည်သော ဝါကျတည်ဆောက်ခြင်း",
+      objectives:["ဝါကျနှစ်ခုကို ဆက်နိုင်ရန်","အကြောင်းပြချက် ဖော်ပြနိုင်ရန်"],
+      explanation:"And, but, because တို့ကို conjunction လို့ခေါ်ပါတယ်။ အတွေးအမြင်တွေကို ဆက်စပ်ပြီး ပိုပြည့်စုံတဲ့ ဝါကျတည်ဆောက်ဖို့ သုံးပါတယ်။",
+      formula:"Idea 1 + and + Idea 2\nIdea 1 + but + different idea\nResult + because + reason",
+      steps:[
+        "And = နှင့် / ပြီးတော့။ အကြောင်းအရာနှစ်ခုကို ပေါင်းစပ်ပါတယ်။",
+        "But = ဒါပေမဲ့။ ဆန့်ကျင်ဘက်အတွေးနှစ်ခုကို ဆက်ပါတယ်။",
+        "Because = ဘာကြောင့်လဲဆိုတော့။ အကြောင်းပြချက်ပေးပါတယ်။",
+        "I like tea and coffee. = လက်ဖက်ရည်နဲ့ ကော်ဖီ ကြိုက်တယ်။",
+        "I am tired, but I am happy. = ပင်ပန်းပေမဲ့ ပျော်တယ်။",
+        "I stayed home because it rained. = မိုးရွာလို့ အိမ်မှာနေခဲ့တယ်။",
+        "Because နောက်မှာ subject + verb ပါတဲ့ clause လိုက်ပါတယ်။"
+      ],
+      examples:[
+        {en:"She is kind and helpful.",mm:"သူမက ကြင်နာပြီး ကူညီတတ်တယ်။"},
+        {en:"He is poor, but he is happy.",mm:"သူဆင်းရဲပေမဲ့ ပျော်ရွှင်တယ်။"},
+        {en:"I study English because I need it.",mm:"အင်္ဂလိပ်လိုအပ်လို့ လေ့လာတယ်။"}
+      ],
+      mistakes:[
+        {wrong:"I stayed home because rain.",right:"I stayed home because it rained.",why:"Because နောက်မှာ subject နဲ့ verb ပါတဲ့ အကြောင်းပြချက်ဝါကျ လိုက်ရပါတယ်။"}
+      ],
+      practice:[
+        {q:"မိုးရွာလို့ အိမ်မှာနေတယ်။",a:"I stay home because it rains.",options:["I stay home because it rains.","I stay home and rain.","I stay home but it rains."],explain:"Because က အကြောင်းပြချက်ကို ဖော်ပြပါတယ်။"}
+      ]
+    },
+    {
+      id:"ele-s-02",
+      level:"elementary",
+      subject:"sentence",
+      title:"There Is & There Are",
+      description:"တစ်နေရာမှာ ဘာတွေရှိတယ်ဆိုတာ ပြောဆိုခြင်း",
+      objectives:["There is/are ကွာခြားချက် နားလည်ရန်","နေရာတစ်ခုအတွင်းရှိ ပစ္စည်းများကို ဖော်ပြရန်"],
+      explanation:"There is ကို singular noun နဲ့ uncountable noun အတွက် သုံးပြီး There are ကို plural noun အတွက် သုံးပါတယ်။",
+      formula:"There is + singular noun.\nThere are + plural noun.\nThere isn't + singular noun.\nThere aren't + plural noun.",
+      steps:[
+        "There is a book on the table. = စားပွဲပေါ်မှာ စာအုပ်တစ်အုပ်ရှိတယ်။",
+        "There are three books. = စာအုပ်သုံးအုပ်ရှိတယ်။",
+        "There isn't a shop here. = ဒီမှာ ဆိုင်မရှိဘူး။",
+        "There aren't any chairs. = ကုလားထိုင်တွေ မရှိဘူး။",
+        "Is there a bank nearby? = အနီးအနားမှာ ဘဏ်ရှိလား။",
+        "Are there any questions? = မေးခွန်းတွေရှိလား။",
+        "တစ်ခုတည်းဆို is၊ အများကိန်းဆို are ကို ရွေးပါ။"
+      ],
+      examples:[
+        {en:"There is some water in the bottle.",mm:"ပုလင်းထဲမှာ ရေအနည်းငယ်ရှိတယ်။"},
+        {en:"There are two cats in the garden.",mm:"ဥယျာဉ်ထဲမှာ ကြောင်နှစ်ကောင်ရှိတယ်။"}
+      ],
+      mistakes:[
+        {wrong:"There is two cars.",right:"There are two cars.",why:"Two cars က plural ဖြစ်လို့ are သုံးရပါတယ်။"}
+      ],
+      practice:[
+        {q:"စားပွဲပေါ်မှာ စာအုပ်နှစ်အုပ်ရှိတယ်။",a:"There are two books on the table.",options:["There is two books on the table.","There are two books on the table.","There are a book on the table."],explain:"Two books က plural ဖြစ်လို့ There are သုံးရပါတယ်။"}
+      ]
+    },
+    {
+      id:"ele-s-03",
+      level:"elementary",
+      subject:"sentence",
+      title:"Can, Could & Requests",
+      description:"စွမ်းရည်၊ ခွင့်တောင်းခြင်းနှင့် ယဉ်ကျေးသော တောင်းဆိုမှုများ",
+      objectives:["လုပ်နိုင်စွမ်း ပြောနိုင်ရန်","ယဉ်ကျေးစွာ အကူအညီတောင်းနိုင်ရန်"],
+      explanation:"Can ကို လက်ရှိစွမ်းရည်နဲ့ ရိုးရှင်းတဲ့ ခွင့်တောင်းမှုမှာ သုံးပါတယ်။ Could ကို ယဉ်ကျေးတဲ့ တောင်းဆိုမှုအတွက် အသုံးများပါတယ်။",
+      formula:"Subject + can + base verb.\nCan you + base verb...?\nCould you + base verb...?",
+      steps:[
+        "I can swim. = ကျွန်တော်/ကျွန်မ ရေကူးတတ်တယ်။",
+        "She can speak English. = သူမ အင်္ဂလိပ်စကားပြောတတ်တယ်။",
+        "Can I use your phone? = သင့်ဖုန်း သုံးလို့ရမလား။",
+        "Could you help me? = ကျွန်တော့်ကို ကူညီပေးနိုင်မလား။",
+        "Can နဲ့ could နောက်မှာ verb မူရင်းပုံစံ လိုက်ပါတယ်။",
+        "He can goes ဆိုတာမှားပြီး He can go ကမှန်ပါတယ်။"
+      ],
+      examples:[
+        {en:"My brother can drive.",mm:"ကျွန်တော့်အစ်ကို ကားမောင်းတတ်တယ်။"},
+        {en:"Could you open the door, please?",mm:"ကျေးဇူးပြုပြီး တံခါးဖွင့်ပေးနိုင်မလား။"}
+      ],
+      mistakes:[
+        {wrong:"She can speaks English.",right:"She can speak English.",why:"Can နောက်မှာ verb ကို s မထည့်ဘဲ မူရင်းပုံစံသုံးရပါတယ်။"}
+      ],
+      practice:[
+        {q:"သူ ရေကူးတတ်တယ်။",a:"He can swim.",options:["He can swims.","He can swim.","He cans swim."],explain:"Can နောက်မှာ swim မူရင်းပုံစံကို သုံးပါတယ်။"}
+      ]
+    },
+    {
+      id:"ele-s-04",
+      level:"elementary",
+      subject:"sentence",
+      title:"Past Events in Order",
+      description:"အတိတ်က ဖြစ်ရပ်များကို အစဉ်လိုက်ပြောဆိုခြင်း",
+      objectives:["အတိတ်ဖြစ်ရပ်များကို အစဉ်လိုက်ရေးနိုင်ရန်","First, then, after that, finally အသုံးပြုရန်"],
+      explanation:"အဖြစ်အပျက်တွေကို နားလည်လွယ်အောင် အစဉ်လိုက်ပြောတဲ့အခါ sequence words တွေကို သုံးပါတယ်။",
+      formula:"First, + event.\nThen, + event.\nAfter that, + event.\nFinally, + event.",
+      steps:[
+        "First = ပထမဆုံး",
+        "Then = ထို့နောက်",
+        "After that = အဲဒီနောက်",
+        "Finally = နောက်ဆုံးမှာ",
+        "First, I woke up. = ပထမဆုံး အိပ်ရာနိုးတယ်။",
+        "Then, I had breakfast. = ပြီးတော့ မနက်စာစားတယ်။",
+        "After that, I went to work. = အဲဒီနောက် အလုပ်သွားတယ်။",
+        "Finally, I came home. = နောက်ဆုံး အိမ်ပြန်လာတယ်။"
+      ],
+      examples:[
+        {en:"First, she bought some food. Then, she cooked dinner.",mm:"ပထမဆုံး အစားအစာဝယ်တယ်။ ပြီးတော့ ညစာချက်တယ်။"},
+        {en:"Finally, we watched a movie.",mm:"နောက်ဆုံးမှာ ရုပ်ရှင်ကြည့်ခဲ့ကြတယ်။"}
+      ],
+      mistakes:[
+        {wrong:"Finally, first I slept.",right:"First, I ate dinner. Finally, I went to bed.",why:"Sequence words တွေကို ဖြစ်ရပ်အစဉ်အလိုက် သုံးပါ။"}
+      ],
+      practice:[
+        {q:"နောက်ဆုံးမှာ အိမ်ပြန်ခဲ့တယ်။",a:"Finally, I went home.",options:["First, I went home.","Finally, I went home.","Then, I home went."],explain:"Finally က နောက်ဆုံးဖြစ်ရပ်ကို ဖော်ပြပါတယ်။"}
+      ]
+    }    ,
+    {
+      id:"ele-r-01",
+      level:"elementary",
+      subject:"reading",
+      title:"Reading Short Stories",
+      description:"စာပိုဒ်တိုများနှင့် ဇာတ်လမ်းတိုများ ဖတ်ရှုနားလည်ခြင်း",
+      objectives:["စာပိုဒ်တိုများ ဖတ်နိုင်ရန်","အဓိကအကြောင်းအရာကို ရှာဖွေနိုင်ရန်","မေးခွန်းများ ဖြေနိုင်ရန်"],
+      explanation:"စာဖတ်တဲ့အခါ စကားလုံးတိုင်းကို ဘာသာပြန်ဖို့ မလိုပါဘူး။ အဓိကအကြောင်းအရာ၊ အရေးကြီးတဲ့စကားလုံးနဲ့ ဝါကျအဓိပ္ပာယ်ကို နားလည်အောင် ကြိုးစားပါ။",
+      formula:"Read → Find the main idea → Find details → Answer questions",
+      steps:[
+        "Main idea ဆိုတာ စာပိုဒ်တစ်ခုလုံးရဲ့ အဓိကအကြောင်းအရာပါ။",
+        "Detail ဆိုတာ အကြောင်းအရာကို ထောက်ခံပေးတဲ့ အသေးစိတ်အချက်အလက်ပါ။",
+        "Who = ဘယ်သူ၊ Where = ဘယ်နေရာ၊ When = ဘယ်အချိန်။",
+        "Why = ဘာကြောင့်၊ How = ဘယ်လို။",
+        "စာပိုဒ်ကို အရင်တစ်ခေါက် အမြန်ဖတ်ပြီး အဓိကအကြောင်းအရာကို ခန့်မှန်းပါ။",
+        "ဒုတိယအကြိမ်ဖတ်တဲ့အခါ အမည်၊ နေရာ၊ အချိန်နဲ့ အကြောင်းပြချက်တွေကို ရှာပါ။"
+      ],
+      reading:{
+        passage:"Maya lives in a small town. Every morning, she gets up at six o'clock. She walks to a nearby shop and buys bread. After breakfast, she goes to school by bus. She enjoys learning English because she wants to travel around the world.",
+        translation:"Maya သည် မြို့ငယ်လေးတစ်မြို့တွင် နေထိုင်သည်။ မနက်တိုင်း ခြောက်နာရီတွင် အိပ်ရာထသည်။ အနီးအနားရှိဆိုင်သို့ လမ်းလျှောက်သွားပြီး ပေါင်မုန့်ဝယ်သည်။ မနက်စာစားပြီးနောက် ဘတ်စ်ကားဖြင့် ကျောင်းသွားသည်။ ကမ္ဘာပတ်ခရီးသွားချင်သောကြောင့် အင်္ဂလိပ်စာလေ့လာရတာကို နှစ်သက်သည်။"
+      },
+      examples:[
+        {en:"Maya gets up at six o'clock.",mm:"Maya က ခြောက်နာရီမှာ အိပ်ရာထတယ်။"},
+        {en:"She goes to school by bus.",mm:"သူမ ဘတ်စ်ကားနဲ့ ကျောင်းသွားတယ်။"}
+      ],
+      mistakes:[
+        {wrong:"Reading every word without understanding the main idea.",right:"Read for the main idea first.",why:"စာပိုဒ်ရဲ့ အဓိကအကြောင်းအရာကို အရင်နားလည်ဖို့ အရေးကြီးပါတယ်။"}
+      ],
+      practice:[
+        {q:"Where does Maya live?",a:"In a small town.",options:["In a big city.","In a small town.","In a village."],explain:"စာပိုဒ်အစမှာ Maya lives in a small town လို့ ဖော်ပြထားပါတယ်။"},
+        {q:"Why does Maya learn English?",a:"Because she wants to travel around the world.",options:["Because she wants to cook.","Because she wants to travel around the world.","Because she wants to sleep."],explain:"သူမ ကမ္ဘာပတ်ခရီးသွားချင်လို့ အင်္ဂလိပ်စာလေ့လာတာပါ။"}
+      ]
+    },
+    {
+      id:"ele-r-02",
+      level:"elementary",
+      subject:"reading",
+      title:"Writing a Daily Routine",
+      description:"နေ့စဉ်လုပ်ဆောင်မှုများအကြောင်း စာပိုဒ်ရေးသားခြင်း",
+      objectives:["နေ့စဉ်လုပ်ဆောင်မှုများကို ဝါကျဖြင့်ရေးရန်","စာပိုဒ်တစ်ပိုဒ် တည်ဆောက်ရန်"],
+      explanation:"နေ့စဉ်လုပ်ဆောင်မှုအကြောင်း ရေးတဲ့အခါ Present Simple ကို အသုံးများပါတယ်။ အချိန်အစဉ်လိုက်ရေးပြီး First, Then, After that စတဲ့ စကားလုံးတွေကို သုံးနိုင်ပါတယ်။",
+      formula:"Introduction + Morning activities + Afternoon activities + Evening activities",
+      steps:[
+        "ပထမဆုံး ကိုယ့်အကြောင်း မိတ်ဆက်ပါ။",
+        "မနက်ခင်းလုပ်ဆောင်မှုတွေကို Present Simple နဲ့ ရေးပါ။",
+        "နေ့လယ်ပိုင်းလုပ်ဆောင်မှုတွေကို ဆက်ရေးပါ။",
+        "ညနေပိုင်းနဲ့ အိပ်ရာဝင်ချိန်ကို ရေးပါ။",
+        "အချိန်ဖော်ပြရာမှာ at 6 o'clock, in the morning စတာတွေ သုံးပါ။",
+        "He/She အကြောင်းရေးရင် verb မှာ s/es ထည့်ဖို့ သတိပြုပါ။"
+      ],
+      examples:[
+        {en:"I wake up at six every morning.",mm:"မနက်တိုင်း ခြောက်နာရီမှာ အိပ်ရာထတယ်။"},
+        {en:"I go to work at eight.",mm:"ရှစ်နာရီမှာ အလုပ်သွားတယ်။"},
+        {en:"In the evening, I read a book.",mm:"ညနေပိုင်းမှာ စာအုပ်ဖတ်တယ်။"}
+      ],
+      mistakes:[
+        {wrong:"I wakes up at six.",right:"I wake up at six.",why:"I နဲ့ဆို wake ကို သုံးပြီး wakes မသုံးပါဘူး။"}
+      ],
+      practice:[
+        {q:"မနက်တိုင်း ခုနစ်နာရီမှာ အိပ်ရာထတယ်။",a:"I wake up at seven every morning.",options:["I wakes up at seven every morning.","I wake up at seven every morning.","I waking up at seven every morning."],explain:"I နဲ့ Present Simple မှာ wake ကို သုံးပါတယ်။"}
+      ]
+    },
+    {
+      id:"ele-l-01",
+      level:"elementary",
+      subject:"listening",
+      title:"Understanding Everyday Questions",
+      description:"နေ့စဉ်သုံး မေးခွန်းများနှင့် အဖြေများကို နားလည်ခြင်း",
+      objectives:["ရိုးရှင်းသော မေးခွန်းများ နားလည်ရန်","သင့်တော်သော အဖြေများ ပြန်ပြောနိုင်ရန်"],
+      explanation:"နေ့စဉ်စကားပြောရာမှာ မေးခွန်းတစ်ခုလုံးကို နားလည်ဖို့ အဓိကစကားလုံးတွေကို နားထောင်ပါ။",
+      formula:"Listen for: Who / What / Where / When / Why / How",
+      steps:[
+        "What do you do? = ဘာအလုပ်လုပ်လဲ။",
+        "Where do you live? = ဘယ်မှာနေသလဲ။",
+        "When do you start work? = ဘယ်အချိန် အလုပ်စသလဲ။",
+        "Why are you learning English? = ဘာကြောင့် အင်္ဂလိပ်စာလေ့လာနေတာလဲ။",
+        "How do you go to work? = အလုပ်ကို ဘယ်လိုသွားသလဲ။",
+        "မေးခွန်းထဲက Question word ကို အရင်သိအောင် နားထောင်ပါ။",
+        "အဖြေကို မေးခွန်းနဲ့ ကိုက်ညီအောင် ပြန်ဖြေပါ။"
+      ],
+      examples:[
+        {en:"Where do you live? — I live in Bangkok.",mm:"ဘယ်မှာနေသလဲ။ — ဘန်ကောက်မှာ နေပါတယ်။"},
+        {en:"How do you go to work? — I go by bus.",mm:"အလုပ်ကို ဘယ်လိုသွားသလဲ။ — ဘတ်စ်ကားနဲ့ သွားပါတယ်။"}
+      ],
+      mistakes:[
+        {wrong:"Where do you live? — I am twenty.",right:"Where do you live? — I live in Bangkok.",why:"Where က နေရာကို မေးတာဖြစ်လို့ နေရာနဲ့ ဖြေရပါတယ်။"}
+      ],
+      practice:[
+        {q:"မေးခွန်း 'When do you wake up?' က ဘာကို မေးတာလဲ။",a:"အိပ်ရာထချိန်",options:["နေရာ","အိပ်ရာထချိန်","အကြောင်းပြချက်"],explain:"When ဆိုတာ အချိန်ကို မေးတာပါ။"}
+      ]
+    },
+    {
+      id:"ele-l-02",
+      level:"elementary",
+      subject:"listening",
+      title:"Making Plans & Invitations",
+      description:"အစီအစဉ်များနှင့် ဖိတ်ခေါ်မှုများ ပြောဆိုခြင်း",
+      objectives:["အစီအစဉ်တစ်ခု ပြောနိုင်ရန်","ဖိတ်ခေါ်မှုကို လက်ခံ/ငြင်းဆိုနိုင်ရန်"],
+      explanation:"သူငယ်ချင်းတွေနဲ့ တွေ့ဆုံဖို့၊ အပြင်သွားဖို့ စီစဉ်တဲ့အခါ အသုံးပြုတဲ့ စကားပြောပုံတွေကို လေ့လာပါမယ်။",
+      formula:"Would you like to + verb?\nLet's + base verb.\nHow about + verb-ing?",
+      steps:[
+        "Would you like to join us? = ကျွန်တော်တို့နဲ့ လိုက်ခဲ့ချင်လား။",
+        "Let's go shopping. = ဈေးဝယ်သွားကြရအောင်။",
+        "How about watching a movie? = ရုပ်ရှင်ကြည့်ရင် ဘယ်လိုလဲ။",
+        "That sounds great! = ကောင်းသားပဲ။",
+        "Sorry, I can't. = စိတ်မကောင်းပါဘူး၊ မလိုက်နိုင်ဘူး။",
+        "What time shall we meet? = ဘယ်အချိန် တွေ့ကြမလဲ။"
+      ],
+      examples:[
+        {en:"A: Would you like to have dinner? B: Yes, I'd love to.",mm:"A: ညစာအတူစားချင်လား။ B: ဟုတ်ကဲ့၊ စားချင်ပါတယ်။"},
+        {en:"A: Let's go tomorrow. B: Sounds good!",mm:"A: မနက်ဖြန် သွားကြရအောင်။ B: ကောင်းသားပဲ။"}
+      ],
+      mistakes:[
+        {wrong:"How about watch a movie?",right:"How about watching a movie?",why:"How about နောက်မှာ verb-ing ပုံစံကို သုံးပါတယ်။"}
+      ],
+      practice:[
+        {q:"ရုပ်ရှင်ကြည့်ရင် ဘယ်လိုလဲ။",a:"How about watching a movie?",options:["How about watch a movie?","How about watching a movie?","How about to watch a movie?"],explain:"How about နောက်မှာ watching လို verb-ing ပုံစံ သုံးပါတယ်။"}
+      ]
+    },
+    {
+      id:"int-g-01",
+      level:"intermediate",
+      subject:"grammar",
+      title:"Present Perfect Tense",
+      description:"အတိတ်က စတင်ခဲ့ပြီး လက်ရှိနဲ့ ဆက်စပ်နေသော အတွေ့အကြုံနှင့် လုပ်ဆောင်မှုများ",
+      objectives:["Present Perfect ပုံစံတည်ဆောက်ရန်","Past Simple နဲ့ ကွာခြားချက် နားလည်ရန်","အတွေ့အကြုံများ ဖော်ပြရန်"],
+      explanation:"Present Perfect ကို အတိတ်မှာ ဖြစ်ခဲ့ပေမဲ့ လက်ရှိအချိန်နဲ့ ဆက်စပ်မှုရှိတဲ့ အတွေ့အကြုံ၊ ရလဒ်၊ အခုထိ ဆက်ဖြစ်နေတဲ့ အခြေအနေတွေမှာ သုံးပါတယ်။",
+      formula:"Positive: Subject + have/has + V3.\nNegative: Subject + have/has + not + V3.\nQuestion: Have/Has + subject + V3?",
+      steps:[
+        "I/You/We/They နဲ့ have ကို သုံးပါ။",
+        "He/She/It နဲ့ has ကို သုံးပါ။",
+        "V3 ဆိုတာ Past Participle ဖြစ်ပါတယ်။ ဥပမာ: go → gone, eat → eaten, see → seen။",
+        "Positive: I have finished my homework. = အိမ်စာပြီးသွားပြီ။",
+        "Negative: I haven't finished my homework. = အိမ်စာ မပြီးသေးဘူး။",
+        "Question: Have you finished your homework? = အိမ်စာပြီးပြီလား။",
+        "Ever ကို ဘဝအတွေ့အကြုံ မေးရာမှာ သုံးနိုင်ပါတယ်။",
+        "Never ကို တစ်ခါမှ မဖြစ်ဖူးတာ ဖော်ပြရာမှာ သုံးပါတယ်။",
+        "Already = ပြီးနှင့်ပြီးပြီ၊ Yet = မပြီးသေး/ပြီးပြီလား၊ Just = ခုလေးတင်။",
+        "အတိတ်က အချိန်တိတိကျကျ ဖော်ပြရင် Past Simple ကို ပိုသုံးပါတယ်။"
+      ],
+      examples:[
+        {en:"She has visited Singapore.",mm:"သူမ စင်ကာပူကို သွားဖူးတယ်။"},
+        {en:"I have never eaten sushi.",mm:"ဆူရှီ တစ်ခါမှ မစားဖူးဘူး။"},
+        {en:"Have you ever seen snow?",mm:"နှင်းကို မြင်ဖူးလား။"},
+        {en:"He has just arrived.",mm:"သူ အခုလေးတင် ရောက်လာပြီ။"}
+      ],
+      mistakes:[
+        {wrong:"I have went there.",right:"I have gone there.",why:"Have နောက်မှာ V2 မဟုတ်ဘဲ V3 သုံးရပါတယ်။"},
+        {wrong:"She have finished.",right:"She has finished.",why:"She နဲ့ has ကို သုံးရပါတယ်။"}
+      ],
+      practice:[
+        {q:"She ____ finished her work.",a:"has",options:["have","has","having"],explain:"She နဲ့ Present Perfect မှာ has သုံးပါတယ်။"},
+        {q:"I have ____ my breakfast.",a:"eaten",options:["eat","ate","eaten"],explain:"Have နောက်မှာ eat ရဲ့ V3 ဖြစ်တဲ့ eaten သုံးပါတယ်။"}
+      ]
+    },
+    {
+      id:"int-g-02",
+      level:"intermediate",
+      subject:"grammar",
+      title:"Past Continuous Tense",
+      description:"အတိတ်အချိန်တစ်ခုတွင် လုပ်ဆောင်နေဆဲဖြစ်သော အရာများ",
+      objectives:["Past Continuous ပုံစံတည်ဆောက်ရန်","Past Simple နဲ့ တွဲသုံးတတ်ရန်"],
+      explanation:"Past Continuous ကို အတိတ်က သတ်မှတ်ထားတဲ့အချိန်တစ်ခုမှာ လုပ်ဆောင်နေဆဲဖြစ်တဲ့ အရာကို ဖော်ပြရာမှာ သုံးပါတယ်။",
+      formula:"Positive: Subject + was/were + V-ing.\nNegative: Subject + was/were + not + V-ing.\nQuestion: Was/Were + subject + V-ing?",
+      steps:[
+        "I/He/She/It နဲ့ was ကို သုံးပါ။",
+        "You/We/They နဲ့ were ကို သုံးပါ။",
+        "I was studying at 8 p.m. = ည ၈ နာရီမှာ စာလေ့လာနေခဲ့တယ်။",
+        "She wasn't sleeping. = သူမ အိပ်မနေခဲ့ဘူး။",
+        "Were they playing football? = သူတို့ ဘောလုံးကစားနေခဲ့ကြလား။",
+        "အတိတ်မှာ လုပ်ဆောင်နေစဉ် အခြားဖြစ်ရပ်တစ်ခု ဖြစ်လာရင် Past Continuous + when + Past Simple ကို သုံးနိုင်ပါတယ်။",
+        "I was cooking when he called. = သူဖုန်းဆက်တဲ့အချိန် ကျွန်တော် ချက်ပြုတ်နေခဲ့တယ်။",
+        "While ကို လုပ်ဆောင်မှုနှစ်ခု တစ်ချိန်တည်း ဖြစ်နေတဲ့အခါ သုံးနိုင်ပါတယ်။"
+      ],
+      examples:[
+        {en:"They were watching TV at 9 p.m.",mm:"ည ၉ နာရီမှာ သူတို့ တီဗီကြည့်နေခဲ့ကြတယ်။"},
+        {en:"I was walking when it started to rain.",mm:"မိုးစရွာတဲ့အချိန် ကျွန်တော် လမ်းလျှောက်နေခဲ့တယ်။"}
+      ],
+      mistakes:[
+        {wrong:"I were sleeping.",right:"I was sleeping.",why:"I နဲ့ was ကို သုံးရပါတယ်။"},
+        {wrong:"She was cook dinner.",right:"She was cooking dinner.",why:"Was နောက်မှာ verb-ing သုံးရပါတယ်။"}
+      ],
+      practice:[
+        {q:"They ____ playing football.",a:"were",options:["was","were","are"],explain:"They နဲ့ Past Continuous မှာ were သုံးပါတယ်။"},
+        {q:"I was ____ when you called.",a:"sleeping",options:["sleep","slept","sleeping"],explain:"Was နောက်မှာ sleeping လို V-ing သုံးရပါတယ်။"}
+      ]
+    },
+    {
+      id:"int-g-03",
+      level:"intermediate",
+      subject:"grammar",
+      title:"First & Second Conditional",
+      description:"ဖြစ်နိုင်သော အခြေအနေများနှင့် စိတ်ကူးယဉ်အခြေအနေများ",
+      objectives:["First Conditional တည်ဆောက်ရန်","Second Conditional တည်ဆောက်ရန်","အခြေအနေနှင့် ရလဒ် ဆက်စပ်ပြောရန်"],
+      explanation:"Conditional sentences တွေမှာ အခြေအနေတစ်ခုနဲ့ အဲဒီအခြေအနေကြောင့် ဖြစ်လာနိုင်တဲ့ ရလဒ်ကို ဖော်ပြပါတယ်။",
+      formula:"First: If + Present Simple, will + base verb.\nSecond: If + Past Simple, would + base verb.",
+      steps:[
+        "First Conditional ကို အနာဂတ်မှာ တကယ်ဖြစ်နိုင်တဲ့ အခြေအနေတွေအတွက် သုံးပါတယ်။",
+        "If it rains, I will stay home. = မိုးရွာရင် အိမ်မှာနေမယ်။",
+        "If you study, you will improve. = စာလေ့လာရင် တိုးတက်လာမယ်။",
+        "Second Conditional ကို စိတ်ကူးယဉ်ခြင်း သို့မဟုတ် လက်ရှိမှာ မဖြစ်နိုင်သေးတဲ့ အခြေအနေတွေအတွက် သုံးပါတယ်။",
+        "If I had money, I would travel. = ငွေရှိရင် ခရီးသွားမယ်။",
+        "If I were you, I would apologize. = မင်းနေရာမှာဆို တောင်းပန်မယ်။",
+        "If clause ကို အရင်ရေးရင် comma သုံးပါ။",
+        "First Conditional ရဲ့ If clause ထဲမှာ အနာဂတ်အဓိပ္ပာယ်ဖြစ်ပေမဲ့ will ကို ပုံမှန်မသုံးပါဘူး။"
+      ],
+      examples:[
+        {en:"If she calls me, I will answer.",mm:"သူမ ဖုန်းဆက်ရင် ကျွန်တော် ဖြေမယ်။"},
+        {en:"If I lived near the beach, I would swim every day.",mm:"ကမ်းခြေအနီးမှာ နေခဲ့ရင် နေ့တိုင်း ရေကူးမယ်။"}
+      ],
+      mistakes:[
+        {wrong:"If it will rain, I will stay home.",right:"If it rains, I will stay home.",why:"First Conditional မှာ If clause ထဲ Present Simple သုံးပါတယ်။"},
+        {wrong:"If I have money, I would travel.",right:"If I had money, I would travel.",why:"Second Conditional မှာ If clause ထဲ Past Simple သုံးပါတယ်။"}
+      ],
+      practice:[
+        {q:"If you study hard, you ____ pass.",a:"will",options:["will","would","are"],explain:"ဖြစ်နိုင်တဲ့ အနာဂတ်အခြေအနေဖြစ်လို့ First Conditional သုံးပါတယ်။"},
+        {q:"If I ____ rich, I would buy a house.",a:"were",options:["am","was/were","will be"],explain:"Second Conditional မှာ be ရဲ့ past form ကို သုံးပါတယ်။"}
+      ]
+    },
+    {
+      id:"int-g-04",
+      level:"intermediate",
+      subject:"grammar",
+      title:"Passive Voice",
+      description:"လုပ်ဆောင်သူထက် လုပ်ဆောင်ခံရသည့်အရာကို အလေးပေးဖော်ပြခြင်း",
+      objectives:["Active နဲ့ Passive ကွာခြားချက် နားလည်ရန်","Passive ဝါကျတည်ဆောက်ရန်","Tense အလိုက် be verb ပြောင်းလဲရန်"],
+      explanation:"Active Voice မှာ subject က အလုပ်လုပ်သူဖြစ်ပါတယ်။ Passive Voice မှာတော့ အလုပ်လုပ်ခံရတဲ့အရာကို subject နေရာမှာထားပြီး ဖော်ပြပါတယ်။",
+      formula:"Active: Subject + Verb + Object.\nPassive: Object + be + V3 (+ by + doer).",
+      steps:[
+        "Active: The chef cooks the meal. = စားဖိုမှူးက အစားအစာချက်တယ်။",
+        "Passive: The meal is cooked by the chef. = အစားအစာကို စားဖိုမှူးက ချက်တယ်။",
+        "Present Simple Passive: am/is/are + V3။",
+        "Past Simple Passive: was/were + V3။",
+        "Future Passive: will be + V3။",
+        "Present Continuous Passive: am/is/are being + V3။",
+        "လုပ်ဆောင်သူကို မသိရင် သို့မဟုတ် မလိုအပ်ရင် by + doer ကို ချန်ထားနိုင်ပါတယ်။",
+        "The window was broken. = ပြတင်းပေါက် ကွဲသွားခဲ့တယ်။"
+      ],
+      examples:[
+        {en:"English is spoken in many countries.",mm:"နိုင်ငံများစွာမှာ အင်္ဂလိပ်စကား ပြောကြတယ်။"},
+        {en:"The bridge was built in 2010.",mm:"တံတားကို ၂၀၁၀ ခုနှစ်မှာ တည်ဆောက်ခဲ့တယ်။"},
+        {en:"The work will be finished tomorrow.",mm:"အလုပ်ကို မနက်ဖြန် အပြီးသတ်မယ်။"}
+      ],
+      mistakes:[
+        {wrong:"The room cleaned every day.",right:"The room is cleaned every day.",why:"Present Simple Passive မှာ be verb လိုအပ်ပါတယ်။"},
+        {wrong:"The letter was wrote.",right:"The letter was written.",why:"Passive မှာ V3 ကို သုံးရပါတယ်။"}
+      ],
+      practice:[
+        {q:"The cake ____ made by my mother.",a:"was",options:["were","was","is being"],explain:"Past Simple Passive ဖြစ်လို့ was + V3 ကို သုံးပါတယ်။"},
+        {q:"English ____ spoken here.",a:"is",options:["are","is","be"],explain:"English ကို singular subject အဖြစ်ယူပြီး is spoken သုံးပါတယ်။"}
+      ]
+    }    ,
+    {
+      id:"int-g-05",
+      level:"intermediate",
+      subject:"grammar",
+      title:"Relative Clauses",
+      description:"Who, Which, That, Where တို့ဖြင့် ဝါကျများကို ပိုမိုပြည့်စုံစွာ ဆက်စပ်ခြင်း",
+      objectives:["Relative pronouns အသုံးပြုရန်","လူ၊ အရာဝတ္ထု၊ နေရာများကို အသေးစိတ်ဖော်ပြရန်"],
+      explanation:"Relative clauses က နာမ်တစ်ခုအကြောင်း ထပ်မံရှင်းပြပေးတဲ့ ဝါကျခွဲတွေ ဖြစ်ပါတယ်။",
+      formula:"Who = people\nWhich = things\nThat = people/things\nWhere = places",
+      steps:[
+        "The man who lives here is my uncle. = ဒီမှာနေတဲ့လူက ကျွန်တော့်ဦးလေးပါ။",
+        "The book which I bought is interesting. = ကျွန်တော်ဝယ်ခဲ့တဲ့စာအုပ်က စိတ်ဝင်စားစရာကောင်းတယ်။",
+        "The phone that I use is new. = ကျွန်တော်သုံးတဲ့ဖုန်းက အသစ်ပါ။",
+        "This is the school where I studied. = ဒါက ကျွန်တော်ပညာသင်ခဲ့တဲ့ကျောင်းပါ။",
+        "Who ကို လူအကြောင်းရှင်းပြရာမှာ သုံးပါတယ်။",
+        "Which ကို အရာဝတ္ထုအကြောင်းရှင်းပြရာမှာ သုံးပါတယ်။",
+        "That ကို လူနဲ့ အရာဝတ္ထု နှစ်မျိုးလုံးအတွက် သုံးနိုင်ပါတယ်။",
+        "Where ကို နေရာအကြောင်းရှင်းပြရာမှာ သုံးပါတယ်။"
+      ],
+      examples:[
+        {en:"I know a woman who speaks five languages.",mm:"ဘာသာစကားငါးမျိုးပြောတတ်တဲ့ အမျိုးသမီးတစ်ယောက်ကို ကျွန်တော်သိတယ်။"},
+        {en:"This is the restaurant where we met.",mm:"ဒါက ကျွန်တော်တို့ တွေ့ခဲ့တဲ့စားသောက်ဆိုင်ပါ။"}
+      ],
+      mistakes:[
+        {wrong:"The girl which lives here is kind.",right:"The girl who lives here is kind.",why:"လူအကြောင်းဆို who ကို သုံးတာ ပိုသင့်တော်ပါတယ်။"}
+      ],
+      practice:[
+        {q:"The boy ____ is running is my brother.",a:"who",options:["which","who","where"],explain:"လူတစ်ယောက်အကြောင်း ဖော်ပြတာဖြစ်လို့ who သုံးပါတယ်။"}
+      ]
+    },
+    {
+      id:"int-v-01",
+      level:"intermediate",
+      subject:"vocabulary",
+      title:"Education & Academic Vocabulary",
+      description:"ပညာရေးနှင့် သင်ကြားရေးဆိုင်ရာ ဝေါဟာရများ",
+      objectives:["ပညာရေးဆိုင်ရာ ဝေါဟာရများ သိရှိရန်","ပညာရေးအကြောင်း ဆွေးနွေးနိုင်ရန်"],
+      explanation:"Academic vocabulary တွေဟာ ကျောင်း၊ တက္ကသိုလ်၊ စာမေးပွဲနဲ့ သုတေသနလုပ်ငန်းတွေမှာ အသုံးများပါတယ်။",
+      formula:"Learn the word → Understand its meaning → Use it in a sentence",
+      steps:[
+        "Assignment = လုပ်ငန်းတာဝန် / အိမ်စာ",
+        "Research = သုတေသန",
+        "Knowledge = အသိပညာ",
+        "Skill = ကျွမ်းကျင်မှု",
+        "Improve = တိုးတက်စေသည်",
+        "Achieve = အောင်မြင်ရရှိသည်",
+        "Analyze = ခွဲခြမ်းစိတ်ဖြာသည်",
+        "Explain = ရှင်းပြသည်",
+        "My goal is to improve my English. = ကျွန်တော့်ရည်မှန်းချက်က အင်္ဂလိပ်စာတိုးတက်ဖို့ပါ။"
+      ],
+      examples:[
+        {en:"Students must complete the assignment.",mm:"ကျောင်းသားတွေ အိမ်စာပြီးအောင် လုပ်ရမယ်။"},
+        {en:"Research helps us gain knowledge.",mm:"သုတေသနက အသိပညာရရှိဖို့ ကူညီပေးတယ်။"}
+      ],
+      mistakes:[
+        {wrong:"I want improve my skill.",right:"I want to improve my skill.",why:"Want နောက်မှာ to + verb သုံးရပါတယ်။"}
+      ],
+      practice:[
+        {q:"သုတေသန ဆိုတာ ဘာလဲ။",a:"Research",options:["Knowledge","Research","Assignment"],explain:"Research ဆိုတာ သုတေသန ဖြစ်ပါတယ်။"}
+      ]
+    },
+    {
+      id:"int-s-01",
+      level:"intermediate",
+      subject:"sentence",
+      title:"Giving Opinions & Supporting Reasons",
+      description:"ကိုယ်ပိုင်အမြင်နှင့် အကြောင်းပြချက်များ ဖော်ပြခြင်း",
+      objectives:["ကိုယ်ပိုင်အမြင်ပြောနိုင်ရန်","အကြောင်းပြချက်နှင့် ဥပမာပေးနိုင်ရန်"],
+      explanation:"ဆွေးနွေးမှုတွေမှာ ကိုယ့်အမြင်ကို ပြောပြီး ဘာကြောင့် အဲဒီလိုထင်တယ်ဆိုတာ အကြောင်းပြချက်နဲ့ ဥပမာပေးနိုင်ဖို့ လိုပါတယ်။",
+      formula:"In my opinion, + idea.\nI believe that + idea.\nThis is because + reason.\nFor example, + example.",
+      steps:[
+        "In my opinion = ကျွန်တော့်အမြင်အရ",
+        "I believe that = ကျွန်တော်ယုံကြည်တာက",
+        "I agree with = သဘောတူပါတယ်",
+        "I disagree because = သဘောမတူပါဘူး၊ ဘာကြောင့်လဲဆိုတော့",
+        "This is because = ဒါက ဘာကြောင့်လဲဆိုတော့",
+        "For example = ဥပမာအားဖြင့်",
+        "In conclusion = နိဂုံးချုပ်ရရင်",
+        "အမြင် → အကြောင်းပြချက် → ဥပမာ → နိဂုံးချုပ် အစဉ်လိုက်ပြောပါ။"
+      ],
+      examples:[
+        {en:"In my opinion, learning English is important because it creates opportunities.",mm:"ကျွန်တော့်အမြင်အရ အင်္ဂလိပ်စာလေ့လာခြင်းက အခွင့်အလမ်းတွေ ဖန်တီးပေးလို့ အရေးကြီးပါတယ်။"},
+        {en:"I agree because education helps people improve their lives.",mm:"ပညာရေးက လူတွေရဲ့ဘဝကို တိုးတက်စေလို့ သဘောတူပါတယ်။"}
+      ],
+      mistakes:[
+        {wrong:"In my opinion I am agree.",right:"In my opinion, I agree.",why:"Agree က verb ဖြစ်လို့ am agree လို့ မသုံးပါဘူး။"}
+      ],
+      practice:[
+        {q:"ကျွန်တော့်အမြင်အရ အင်္ဂလိပ်စာက အရေးကြီးတယ်။",a:"In my opinion, English is important.",options:["In my opinion, English is important.","In my opinion English important.","I am opinion English is important."],explain:"In my opinion နောက်မှာ subject + verb ပါတဲ့ ဝါကျလိုက်ပါတယ်။"}
+      ]
+    },
+    {
+      id:"int-r-01",
+      level:"intermediate",
+      subject:"reading",
+      title:"Reading for Inference",
+      description:"စာပိုဒ်ထဲတွင် တိုက်ရိုက်မဖော်ပြထားသော အဓိပ္ပာယ်ကို ခန့်မှန်းဖတ်ရှုခြင်း",
+      objectives:["အဓိပ္ပာယ်ကို အခြေအနေအရ ခန့်မှန်းရန်","စာရေးသူရဲ့ ရည်ရွယ်ချက် နားလည်ရန်"],
+      explanation:"Inference ဆိုတာ စာထဲမှာ တိုက်ရိုက်မရေးထားတဲ့ အချက်ကို ပေးထားတဲ့ သက်သေ၊ အခြေအနေ၊ စကားလုံးတွေအပေါ် အခြေခံပြီး ခန့်မှန်းနားလည်ခြင်း ဖြစ်ပါတယ်။",
+      formula:"Text clues + What you know = Inference",
+      steps:[
+        "စာထဲမှာ တိုက်ရိုက်ဖော်ပြထားတဲ့ သက်သေတွေကို ရှာပါ။",
+        "အဲဒီသက်သေတွေကို ကိုယ်သိထားတဲ့ အချက်တွေနဲ့ ပေါင်းစပ်ပါ။",
+        "သက်သေမရှိဘဲ ကိုယ့်စိတ်ကူးနဲ့ မခန့်မှန်းပါနဲ့။",
+        "စာရေးသူရဲ့ ခံစားချက်နဲ့ ရည်ရွယ်ချက်ကို သတိထားဖတ်ပါ။",
+        "အဖြေရွေးတဲ့အခါ စာထဲက သက်သေကို ပြန်ရှာပါ။"
+      ],
+      reading:{
+        passage:"When Anna arrived at the station, the platform was empty. She looked at her watch, sighed, and sat down. A few minutes later, she called her brother.",
+        translation:"Anna ဘူတာရုံကို ရောက်တဲ့အခါ ပလက်ဖောင်းမှာ လူမရှိဘူး။ သူမ နာရီကိုကြည့်ပြီး သက်ပြင်းချကာ ထိုင်လိုက်တယ်။ မိနစ်အနည်းငယ်ကြာပြီးနောက် အစ်ကို/မောင်ကို ဖုန်းဆက်လိုက်တယ်။"
+      },
+      examples:[
+        {en:"She looked at her watch and sighed.",mm:"သူမ နာရီကြည့်ပြီး သက်ပြင်းချတယ်။"},
+        {en:"We can infer that she may be waiting for someone or something.",mm:"သူမ တစ်စုံတစ်ယောက် သို့မဟုတ် တစ်စုံတစ်ရာကို စောင့်နေနိုင်တယ်လို့ ခန့်မှန်းနိုင်ပါတယ်။"}
+      ],
+      mistakes:[
+        {wrong:"Guessing without using details from the text.",right:"Use clues from the passage to support your inference.",why:"Inference မှာ စာထဲက သက်သေတွေကို အခြေခံဖို့ လိုပါတယ်။"}
+      ],
+      practice:[
+        {q:"Anna က နာရီကြည့်ပြီး သက်ပြင်းချတယ်။ ဘာကို ခန့်မှန်းနိုင်သလဲ။",a:"She may be waiting and feeling impatient.",options:["She is cooking.","She may be waiting and feeling impatient.","She is sleeping."],explain:"နာရီကြည့်ပြီး သက်ပြင်းချတာက စောင့်ဆိုင်းနေရပြီး စိတ်မရှည်ဖြစ်နေနိုင်တယ်ဆိုတဲ့ သဲလွန်စပါ။"}
+      ]
+    },
+    {
+      id:"int-l-01",
+      level:"intermediate",
+      subject:"listening",
+      title:"Explaining Problems & Solutions",
+      description:"ပြဿနာတစ်ခုကို ရှင်းပြပြီး ဖြေရှင်းနည်း အကြံပြုခြင်း",
+      objectives:["ပြဿနာကို ရှင်းလင်းစွာ ပြောနိုင်ရန်","ဖြေရှင်းနည်း အကြံပြုနိုင်ရန်"],
+      explanation:"လုပ်ငန်းခွင်နဲ့ နေ့စဉ်ဘဝမှာ ပြဿနာတစ်ခုကို ရှင်းပြပြီး ဖြစ်နိုင်တဲ့ ဖြေရှင်းနည်းတွေကို အကြံပြုဖို့ လိုအပ်ပါတယ်။",
+      formula:"The problem is + problem.\nOne possible solution is + solution.\nWe should + base verb.",
+      steps:[
+        "The problem is that... = ပြဿနာကတော့...",
+        "One possible solution is... = ဖြစ်နိုင်တဲ့ ဖြေရှင်းနည်းတစ်ခုက...",
+        "We could... = ကျွန်တော်တို့ ... လုပ်နိုင်ပါတယ်။",
+        "We should... = ကျွန်တော်တို့ ... လုပ်သင့်ပါတယ်။",
+        "I suggest that... = ကျွန်တော် အကြံပြုတာက...",
+        "The main reason is... = အဓိကအကြောင်းရင်းက...",
+        "ပထမဆုံး ပြဿနာကို ရှင်းပြပြီးနောက် ဖြေရှင်းနည်းကို တင်ပြပါ။"
+      ],
+      examples:[
+        {en:"The problem is that the internet is slow.",mm:"ပြဿနာက အင်တာနက်နှေးနေတာပါ။"},
+        {en:"One possible solution is to restart the router.",mm:"ဖြစ်နိုင်တဲ့ ဖြေရှင်းနည်းတစ်ခုက router ကို ပြန်စတာပါ။"}
+      ],
+      mistakes:[
+        {wrong:"We should to restart it.",right:"We should restart it.",why:"Should နောက်မှာ to မထည့်ဘဲ verb မူရင်းပုံစံ သုံးပါတယ်။"}
+      ],
+      practice:[
+        {q:"ကျွန်တော်တို့ အနားယူသင့်တယ်။",a:"We should take a break.",options:["We should to take a break.","We should take a break.","We should taking a break."],explain:"Should နောက်မှာ base verb သုံးပါတယ်။"}
+      ]
+    },
+    {
+      id:"adv-g-01",
+      level:"advanced",
+      subject:"grammar",
+      title:"Advanced Tense Review & Time Relationships",
+      description:"Tense များကို အချိန်ဆက်စပ်မှုအလိုက် မှန်ကန်စွာ ရွေးချယ်အသုံးပြုခြင်း",
+      objectives:["Tense များကို နှိုင်းယှဉ်နားလည်ရန်","အချိန်ဆက်စပ်မှုကို ဖော်ပြရန်","ရှုပ်ထွေးသော ဝါကျများ တည်ဆောက်ရန်"],
+      explanation:"Advanced အဆင့်မှာ tense တစ်ခုချင်းစီကို သီးခြားမှတ်မိရုံသာမက အဖြစ်အပျက်နှစ်ခုရဲ့ အချိန်ဆက်စပ်မှုအပေါ် မူတည်ပြီး မှန်ကန်တဲ့ tense ကို ရွေးချယ်တတ်ဖို့ လိုပါတယ်။",
+      formula:"Past event before another past event: Past Perfect.\nAction continuing until a past time: Past Perfect Continuous.\nAction continuing until now: Present Perfect Continuous.",
+      steps:[
+        "Past Perfect: had + V3။ အတိတ်ဖြစ်ရပ်တစ်ခုမတိုင်မီ ပြီးဆုံးခဲ့တဲ့ အလုပ်ကို ဖော်ပြပါတယ်။",
+        "She had left before I arrived. = ကျွန်တော်မရောက်ခင် သူမ ထွက်သွားခဲ့ပြီ။",
+        "Past Perfect Continuous: had been + V-ing။ အတိတ်အချိန်တစ်ခုအထိ ဆက်လုပ်နေခဲ့တာကို ဖော်ပြပါတယ်။",
+        "He had been working for three hours before lunch. = နေ့လယ်စာမစားခင် သုံးနာရီကြာ အလုပ်လုပ်နေခဲ့တယ်။",
+        "Present Perfect Continuous: have/has been + V-ing။ အတိတ်ကစပြီး ယခုအချိန်အထိ ဆက်လုပ်နေမှုကို ဖော်ပြပါတယ်။",
+        "I have been studying English for two years. = အင်္ဂလိပ်စာကို နှစ်နှစ်ကြာ လေ့လာနေပါတယ်။",
+        "For ကို ကြာချိန်နဲ့၊ Since ကို စတင်ချိန်နဲ့ သုံးပါတယ်။"
+      ],
+      examples:[
+        {en:"By the time we arrived, the movie had started.",mm:"ကျွန်တော်တို့ရောက်တဲ့အချိန်မှာ ရုပ်ရှင်စပြီးနေပြီ။"},
+        {en:"She has been learning English since 2022.",mm:"သူမ ၂၀၂၂ ခုနှစ်ကတည်းက အင်္ဂလိပ်စာလေ့လာနေပါတယ်။"}
+      ],
+      mistakes:[
+        {wrong:"I have been study for two years.",right:"I have been studying for two years.",why:"Perfect Continuous မှာ been နောက် V-ing သုံးရပါတယ်။"}
+      ],
+      practice:[
+        {q:"By the time I arrived, they ____ left.",a:"had",options:["have","had","has"],explain:"အတိတ်ဖြစ်ရပ်တစ်ခုမတိုင်မီ ပြီးဆုံးခဲ့တာဖြစ်လို့ Past Perfect သုံးပါတယ်။"},
+        {q:"She has been ____ English since 2020.",a:"studying",options:["study","studied","studying"],explain:"Has been နောက်မှာ V-ing သုံးပါတယ်။"}
+      ]
+    },
+    {
+      id:"adv-g-02",
+      level:"advanced",
+      subject:"grammar",
+      title:"Reported Speech",
+      description:"တစ်စုံတစ်ယောက်ပြောခဲ့သော စကားကို ပြန်လည်ဖော်ပြခြင်း",
+      objectives:["Direct နဲ့ Reported Speech ကွာခြားချက် နားလည်ရန်","Tense ပြောင်းလဲပုံ သိရှိရန်","မေးခွန်းများကို ပြန်လည်ဖော်ပြရန်"],
+      explanation:"Reported Speech မှာ တစ်စုံတစ်ယောက်ရဲ့ ပြောစကားကို quotation mark မသုံးဘဲ ပြန်လည်ဖော်ပြပါတယ်။ Reporting verb က past ဖြစ်တဲ့အခါ tense နောက်ဆုတ်ပြောင်းလဲတတ်ပါတယ်။",
+      formula:"Direct: He said, 'I am tired.'\nReported: He said (that) he was tired.",
+      steps:[
+        "Present Simple → Past Simple။",
+        "Present Continuous → Past Continuous။",
+        "Past Simple → Past Perfect (အခြေအနေအရ)။",
+        "Will → Would။",
+        "Can → Could။",
+        "May → Might။",
+        "Pronoun နဲ့ အချိန်/နေရာ စကားလုံးတွေကို အခြေအနေအလိုက် ပြောင်းပါ။",
+        "Direct: She said, 'I will come.'",
+        "Reported: She said that she would come.",
+        "Yes/No question ကို if/whether နဲ့ ပြန်ဖော်ပြနိုင်ပါတယ်။",
+        "Reported question မှာ statement word order ကို သုံးပါ။"
+      ],
+      examples:[
+        {en:"He said, 'I am busy.' → He said that he was busy.",mm:"သူက အလုပ်များနေတယ်လို့ ပြောခဲ့တယ်။"},
+        {en:"She asked, 'Do you like coffee?' → She asked if I liked coffee.",mm:"ကော်ဖီကြိုက်လားလို့ သူမ မေးခဲ့တယ်။"}
+      ],
+      mistakes:[
+        {wrong:"He said that he is tired. (when backshift is needed)",right:"He said that he was tired.",why:"Reporting verb က past ဖြစ်တဲ့အခါ ပုံမှန်အားဖြင့် tense နောက်ဆုတ်ပြောင်းပါတယ်။ အမှန်တရားအမြဲမှန်နေဆဲဆိုရင် မပြောင်းဘဲထားနိုင်တဲ့အခြေအနေတွေလည်း ရှိပါတယ်။"}
+      ],
+      practice:[
+        {q:"She said, 'I am happy.' → She said that she ____ happy.",a:"was",options:["is","was","were"],explain:"Am ကို reported speech မှာ was ပြောင်းပါတယ်။"}
+      ]
+    },
+    {
+      id:"adv-v-01",
+      level:"advanced",
+      subject:"vocabulary",
+      title:"Collocations & Natural English",
+      description:"စကားလုံးများကို သဘာဝကျကျ တွဲဖက်အသုံးပြုခြင်း",
+      objectives:["Collocation များ သိရှိရန်","သဘာဝကျသော အင်္ဂလိပ်စကားအသုံးအနှုန်း ရရှိရန်"],
+      explanation:"Collocation ဆိုတာ အင်္ဂလိပ်ဘာသာစကားမှာ သဘာဝကျကျ အတူတွဲသုံးလေ့ရှိတဲ့ စကားလုံးအတွဲတွေ ဖြစ်ပါတယ်။ စကားလုံးတစ်လုံးချင်း ဘာသာပြန်တာထက် တွဲဖက်ပုံကို မှတ်သားပါ။",
+      formula:"Verb + Noun\nAdjective + Noun\nAdverb + Adjective",
+      steps:[
+        "Make a decision = ဆုံးဖြတ်ချက်ချသည်။",
+        "Do homework = အိမ်စာလုပ်သည်။",
+        "Take a break = ခဏနားသည်။",
+        "Pay attention = အာရုံစိုက်သည်။",
+        "Heavy rain = မိုးသည်းထန်စွာရွာခြင်း။",
+        "Strong coffee = ကော်ဖီပြင်းပြင်း။",
+        "Highly recommended = အထူးအကြံပြုထားသည်။",
+        "Deeply concerned = အလွန်စိုးရိမ်နေသည်။",
+        "စကားလုံးတစ်လုံးတည်းမဟုတ်ဘဲ collocation အစုလိုက် မှတ်သားပါ။"
+      ],
+      examples:[
+        {en:"We need to make a decision.",mm:"ကျွန်တော်တို့ ဆုံးဖြတ်ချက်ချဖို့ လိုတယ်။"},
+        {en:"Please pay attention to the instructions.",mm:"ကျေးဇူးပြုပြီး ညွှန်ကြားချက်တွေကို အာရုံစိုက်ပါ။"},
+        {en:"Let's take a short break.",mm:"ခဏလောက် နားကြရအောင်။"}
+      ],
+      mistakes:[
+        {wrong:"Do a decision.",right:"Make a decision.",why:"Decision နဲ့ သဘာဝကျကျ တွဲသုံးတာ make ဖြစ်ပါတယ်။"}
+      ],
+      practice:[
+        {q:"Make a ____.",a:"decision",options:["homework","decision","attention"],explain:"Make a decision ဆိုတာ ဆုံးဖြတ်ချက်ချသည်လို့ အဓိပ္ပာယ်ရပါတယ်။"}
+      ]
+    },
+    {
+      id:"adv-s-01",
+      level:"advanced",
+      subject:"sentence",
+      title:"Complex Sentences & Clause Control",
+      description:"Dependent နှင့် Independent Clauses များကို ပေါင်းစပ်တည်ဆောက်ခြင်း",
+      objectives:["Clause အမျိုးအစားများ ခွဲခြားရန်","Complex sentence တည်ဆောက်ရန်","အဓိပ္ပာယ်ဆက်စပ်မှု မှန်ကန်စေရန်"],
+      explanation:"Independent clause တစ်ခုဟာ တစ်ကြောင်းတည်းနဲ့ အဓိပ္ပာယ်ပြည့်စုံပါတယ်။ Dependent clause ကတော့ တစ်ခုတည်းနဲ့ အဓိပ္ပာယ်မပြည့်စုံဘဲ အခြား clause တစ်ခုကို လိုအပ်ပါတယ်။",
+      formula:"Independent clause + subordinating conjunction + dependent clause.",
+      steps:[
+        "Although = သော်လည်း။ ဆန့်ကျင်ဘက်အဓိပ္ပာယ်ကို ဆက်ပါတယ်။",
+        "Although it was raining, we went out. = မိုးရွာနေပေမဲ့ အပြင်ထွက်ခဲ့တယ်။",
+        "Because = အကြောင်းပြချက်။",
+        "We stayed inside because it was cold. = အေးလို့ အိမ်ထဲမှာနေခဲ့တယ်။",
+        "Unless = မဟုတ်လျှင် / မလုပ်လျှင်။",
+        "Unless you hurry, you will miss the bus. = မြန်မြန်မလုပ်ရင် ဘတ်စ်ကားမမီဘူး။",
+        "Even though = ... ပေမဲ့။",
+        "Even though he was tired, he continued working. = ပင်ပန်းနေပေမဲ့ ဆက်အလုပ်လုပ်ခဲ့တယ်။",
+        "Dependent clause ကို အရင်ထားရင် comma သုံးပြီး independent clause ကို နောက်မှာထားနိုင်ပါတယ်။"
+      ],
+      examples:[
+        {en:"Although she was nervous, she gave a great presentation.",mm:"စိတ်လှုပ်ရှားနေပေမဲ့ သူမ တင်ပြမှုကောင်းကောင်း လုပ်နိုင်ခဲ့တယ်။"},
+        {en:"You won't improve unless you practice regularly.",mm:"ပုံမှန်လေ့ကျင့်မှသာ တိုးတက်လာမယ်။"}
+      ],
+      mistakes:[
+        {wrong:"Although it was raining, but we went out.",right:"Although it was raining, we went out.",why:"Although နဲ့ but ကို ဒီပုံစံတစ်ခုတည်းမှာ ပုံမှန်အားဖြင့် တွဲမသုံးပါဘူး။"}
+      ],
+      practice:[
+        {q:"____ he was tired, he finished the work.",a:"Although",options:["Because","Although","Unless"],explain:"ပင်ပန်းပေမဲ့ အလုပ်ပြီးအောင်လုပ်ခဲ့တယ်ဆိုတဲ့ ဆန့်ကျင်ဘက်အဓိပ္ပာယ်ဖြစ်လို့ Although သုံးပါတယ်။"}
+      ]
+    },
+    {
+      id:"adv-r-01",
+      level:"advanced",
+      subject:"reading",
+      title:"Critical Reading & Author's Purpose",
+      description:"စာရေးသူ၏ ရည်ရွယ်ချက်၊ အမြင်နှင့် အထောက်အထားများကို ခွဲခြမ်းစိတ်ဖြာခြင်း",
+      objectives:["စာရေးသူရဲ့ ရည်ရွယ်ချက် ခွဲခြားရန်","Fact နဲ့ Opinion ခွဲခြားရန်","အထောက်အထားကို အကဲဖြတ်ရန်"],
+      explanation:"Advanced reading မှာ စာကိုဖတ်ပြီး အချက်အလက်ကို နားလည်ရုံသာမက စာရေးသူက ဘာကြောင့်ရေးထားသလဲ၊ ဘယ်အမြင်ကို တင်ပြထားသလဲ၊ အထောက်အထားက ခိုင်လုံသလားဆိုတာပါ စဉ်းစားရပါတယ်။",
+      formula:"Identify purpose → Find the claim → Evaluate evidence → Draw a conclusion",
+      steps:[
+        "Inform = သတင်းအချက်အလက်ပေးရန်။",
+        "Persuade = ယုံကြည်လာအောင် စည်းရုံးရန်။",
+        "Entertain = ဖျော်ဖြေရန်။",
+        "Fact ဆိုတာ စစ်ဆေးအတည်ပြုနိုင်တဲ့ အချက်ဖြစ်ပါတယ်။",
+        "Opinion ဆိုတာ ကိုယ်ပိုင်အမြင် သို့မဟုတ် ယုံကြည်ချက် ဖြစ်ပါတယ်။",
+        "Claim ဆိုတာ စာရေးသူ တင်ပြထားတဲ့ အဓိကအဆို ဖြစ်ပါတယ်။",
+        "Evidence ဆိုတာ အဆိုကို ထောက်ခံပေးတဲ့ အထောက်အထား ဖြစ်ပါတယ်။",
+        "အထောက်အထားက အဆိုနဲ့ ကိုက်ညီသလား စစ်ဆေးပါ။",
+        "စာရေးသူရဲ့ ဘက်လိုက်မှု ရှိနိုင်သလား စဉ်းစားပါ။"
+      ],
+      reading:{
+        passage:"Many people believe that public libraries are no longer necessary because information is available online. However, libraries provide more than books and internet access. They offer quiet study spaces, community programs, and support for people who cannot afford digital devices. For these reasons, public libraries continue to play an important role in society.",
+        translation:"အချက်အလက်တွေ အွန်လိုင်းမှာ ရနိုင်တဲ့အတွက် အများပြည်သူစာကြည့်တိုက်တွေ မလိုအပ်တော့ဘူးလို့ လူအများက ယုံကြည်ကြတယ်။ သို့သော် စာကြည့်တိုက်တွေက စာအုပ်နဲ့ အင်တာနက်အသုံးပြုခွင့်ထက် ပိုတဲ့အရာတွေ ပေးပါတယ်။ တိတ်ဆိတ်တဲ့ စာလေ့လာရာနေရာ၊ လူမှုအသိုင်းအဝိုင်းအစီအစဉ်နဲ့ ဒစ်ဂျစ်တယ်ပစ္စည်း မတတ်နိုင်သူတွေအတွက် အကူအညီတွေ ပေးပါတယ်။ ဒါကြောင့် အများပြည်သူစာကြည့်တိုက်တွေဟာ လူ့အဖွဲ့အစည်းမှာ အရေးပါတဲ့အခန်းကဏ္ဍ ဆက်လက်ရှိနေပါတယ်။"
+      },
+      examples:[
+        {en:"The author argues that libraries remain important.",mm:"စာရေးသူက စာကြည့်တိုက်တွေ အရေးပါနေဆဲဖြစ်ကြောင်း တင်ပြထားတယ်။"},
+        {en:"The examples of study spaces and community programs support the claim.",mm:"စာလေ့လာရာနေရာနဲ့ လူမှုအစီအစဉ်တွေက အဲဒီအဆိုကို ထောက်ခံပေးပါတယ်။"}
+      ],
+      mistakes:[
+        {wrong:"Treating every statement as a fact.",right:"Check whether a statement can be verified or expresses an opinion.",why:"Fact နဲ့ Opinion ကို ခွဲခြားတတ်ဖို့ လိုပါတယ်။"}
+      ],
+      practice:[
+        {q:"စာပိုဒ်ရဲ့ အဓိကရည်ရွယ်ချက်က ဘာလဲ။",a:"To explain why public libraries are still important.",options:["To explain why public libraries are still important.","To advertise a bookstore.","To teach people how to use computers."],explain:"စာပိုဒ်တစ်ခုလုံးက စာကြည့်တိုက်တွေရဲ့ ဆက်လက်အရေးပါမှုကို ရှင်းပြထားပါတယ်။"}
+      ]
+    },
+    {
+      id:"adv-l-01",
+      level:"advanced",
+      subject:"listening",
+      title:"Fluent Discussion & Presentation Skills",
+      description:"အကြောင်းအရာတစ်ခုကို ကျွမ်းကျင်စွာ ဆွေးနွေးခြင်းနှင့် တင်ပြခြင်း",
+      objectives:["အမြင်များကို ချိတ်ဆက်ပြောနိုင်ရန်","ဆွေးနွေးမှုတွင် ယဉ်ကျေးစွာ ပါဝင်ရန်","တင်ပြမှုကို အစီအစဉ်တကျ ပြုလုပ်ရန်"],
+      explanation:"Advanced speaking နဲ့ listening မှာ စကားလုံးသိရုံမက အမြင်ကို အစီအစဉ်တကျ တင်ပြခြင်း၊ အခြားသူပြောတာကို တုံ့ပြန်ခြင်းနဲ့ သဘောမတူတဲ့အခါ ယဉ်ကျေးစွာ ပြောဆိုခြင်းတွေ လိုအပ်ပါတယ်။",
+      formula:"Opening → Main point → Supporting reasons → Example → Conclusion",
+      steps:[
+        "I'd like to begin by... = ... နဲ့ စတင်ချင်ပါတယ်။",
+        "The main point is that... = အဓိကအချက်ကတော့...",
+        "Furthermore = ထို့အပြင်။",
+        "On the other hand = အခြားတစ်ဖက်မှာတော့။",
+        "For instance = ဥပမာအားဖြင့်။",
+        "I see your point, but... = သင့်အမြင်ကို နားလည်ပါတယ်၊ ဒါပေမဲ့...",
+        "Could you clarify what you mean? = ဘာကိုဆိုလိုတာလဲ ရှင်းပြပေးနိုင်မလား။",
+        "To sum up = အကျဉ်းချုပ်ရရင်။",
+        "တင်ပြတဲ့အခါ အဓိကအချက်တစ်ခုစီကို ဥပမာနဲ့ ထောက်ခံပါ။"
+      ],
+      examples:[
+        {en:"I'd like to begin by explaining the main problem.",mm:"အဓိကပြဿနာကို ရှင်းပြခြင်းနဲ့ စတင်ချင်ပါတယ်။"},
+        {en:"Furthermore, we should consider the long-term effects.",mm:"ထို့အပြင် ရေရှည်အကျိုးဆက်တွေကိုလည်း ထည့်စဉ်းစားသင့်ပါတယ်။"},
+        {en:"To sum up, education creates opportunities.",mm:"အကျဉ်းချုပ်ရရင် ပညာရေးက အခွင့်အလမ်းတွေ ဖန်တီးပေးပါတယ်။"}
+      ],
+      mistakes:[
+        {wrong:"I am agree with your opinion.",right:"I agree with your opinion.",why:"Agree က verb ဖြစ်တဲ့အတွက် am မလိုပါဘူး။"}
+      ],
+      practice:[
+        {q:"အကျဉ်းချုပ်ရရင် ဆိုတဲ့ အင်္ဂလိပ်အသုံးအနှုန်းက ဘာလဲ။",a:"To sum up",options:["On the other hand","To sum up","For instance"],explain:"To sum up က အကြောင်းအရာကို အကျဉ်းချုပ်တဲ့အခါ သုံးပါတယ်။"}
+      ]
+    }
+  ],
+
+  getLessons(level, subject) {
+    return this.lessons.filter(lesson => {
+      const levelMatch = !level || lesson.level === level;
+      const subjectMatch = !subject || lesson.subject === subject;
+      return levelMatch && subjectMatch;
+    });
+  },
+
+  getLesson(id) {
+    return this.lessons.find(lesson => lesson.id === id) || null;
+  },
+
+  getLevels() {
+    return this.levels;
+  },
+
+  getSubjects() {
+    return this.subjects;
+  }
+};
+
+window.AEA_CURRICULUM_VERSION = "1.0.0";
