@@ -7,11 +7,12 @@
 <title>AI English Academy</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07100e;--surface:#0d1915;--surface2:#12221a;--text:#f4f7f1;--muted:#a7b5aa;--line:rgba(190,225,198,.15);--accent:#baff4a;--accent2:#8dff70;--danger:#ff8292;--radius:18px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 85% 0%,#193326 0,transparent 34%),var(--bg);color:var(--text);font-family:'DM Sans','Noto Sans Myanmar',sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.hidden{display:none!important}
-header{position:sticky;top:0;z-index:20;background:#07100ef2;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:12px max(4%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font:700 20px 'Space Grotesk';color:var(--accent);white-space:nowrap}.brand span{color:#fff}.nav{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.nav button,.secondary{background:transparent;border:1px solid var(--line);color:var(--text);padding:10px 13px;border-radius:11px}.nav button{font-size:13px}.nav button.active{border-color:var(--accent);color:var(--accent)}.primary{background:var(--accent);color:#10200b;border:0;padding:12px 18px;border-radius:12px;font-weight:800}.primary:hover{filter:brightness(1.06)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-main{max-width:1120px;margin:auto;padding:28px 4% 70px}.hero{padding:34px 0 24px}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1.5px}.hero h1{font:700 clamp(32px,6vw,58px)/1.13 'Space Grotesk';margin:14px 0}.hero h1 span{color:var(--accent)}h2,h3{line-height:1.35}.hero p,.muted,p{color:var(--muted);line-height:1.8}.hero p{max-width:680px;font-size:16px}.section-head{margin:30px 0 14px}.section-head p{margin:5px 0}.panel,.tile{background:linear-gradient(145deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:var(--radius);padding:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}.tile{min-height:150px}.tile .emoji{font-size:28px}.tile h3{margin:10px 0 5px}.tile p{margin:5px 0 14px;font-size:14px}.tile button{margin-top:5px}.tag{display:inline-block;padding:5px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px}.auth{max-width:450px;margin:28px auto}.auth input{margin:7px 0 14px}.field-label{display:block;color:var(--muted);font-size:13px;margin-top:10px}.field{width:100%;background:#07100e;border:1px solid var(--line);padding:13px 14px;color:var(--text);border-radius:11px;margin:7px 0}.msg{font-size:13px;color:var(--accent);min-height:22px;margin-top:9px;white-space:pre-wrap;overflow-wrap:anywhere}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.statbox{background:var(--surface);border:1px solid var(--line);padding:16px;border-radius:15px}.stat{font:700 27px 'Space Grotesk';color:var(--accent)}.level-select{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-top:12px}.level-option{padding:12px;border:1px solid var(--line);border-radius:12px;background:#07100e;color:var(--text);text-align:left}.level-option.selected{border-color:var(--accent);background:#172716}.level-option strong{display:block;margin-bottom:4px}.level-option small{color:var(--muted)}.ai-answer{background:#07100e;border:1px solid var(--line);border-radius:13px;padding:17px;margin-top:15px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;min-height:70px;color:var(--text)}textarea{min-height:125px;resize:vertical}.button-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.button-row>*{flex:1;min-width:130px}.quiz-option{width:100%;text-align:left;padding:14px;border:1px solid var(--line);border-radius:12px;background:#07100e;color:var(--text);margin:5px 0}.quiz-option:hover{border-color:var(--accent)}.word{font:700 22px 'Space Grotesk';color:var(--accent)}a{color:var(--accent)}footer{text-align:center;padding:26px 15px;color:var(--muted);border-top:1px solid var(--line);font-size:13px}
-@media(max-width:650px){header{padding:10px 4%;align-items:flex-start}.brand{font-size:17px;padding-top:7px}.nav{gap:5px}.nav button{padding:8px;font-size:12px}.nav #logoutBtn{font-size:12px}main{padding:18px 4% 55px}.hero{padding:22px 0 16px}.panel,.tile{padding:16px}.stats{grid-template-columns:1fr 1fr}.stats .statbox:last-child{grid-column:span 2}.hero p{font-size:15px}}
+:root{--bg:#08110e;--surface:#0e1b14;--surface2:#13231a;--text:#f2f5ef;--muted:#a2b0a5;--line:rgba(190,225,198,.13);--accent:#baff4a;--accent2:#8dff70;--danger:#ff8292;--radius:15px;--shadow:0 14px 40px rgba(0,0,0,.18)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% 0%,rgba(42,73,51,.23),transparent 35%),var(--bg);color:var(--text);font-family:'DM Sans','Noto Sans Myanmar',sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer;transition:border-color .18s,background .18s,transform .18s}button:disabled{opacity:.55;cursor:not-allowed}.hidden{display:none!important}a{color:var(--accent)}
+header{position:sticky;top:0;z-index:20;background:rgba(8,17,14,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:13px max(4%,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font:800 17px 'Space Grotesk';color:var(--accent);letter-spacing:.4px;white-space:nowrap}.brand span{color:var(--text)}.nav{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.nav button,.secondary{background:transparent;border:1px solid var(--line);color:var(--text);padding:9px 13px;border-radius:9px}.nav button{font-size:12px}.nav button:hover,.secondary:hover{border-color:rgba(186,255,74,.55);background:rgba(186,255,74,.05)}.nav button.active{border-color:rgba(186,255,74,.55);color:var(--accent);background:rgba(186,255,74,.07)}.primary{background:var(--accent);color:#14200e;border:1px solid var(--accent);padding:11px 17px;border-radius:9px;font-weight:800;font-size:13px}.primary:hover{filter:brightness(1.06);transform:translateY(-1px)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{max-width:1160px;margin:auto;padding:32px 4% 70px}.hero{padding:22px 0 26px}.eyebrow{color:var(--accent);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font:700 clamp(30px,5vw,52px)/1.15 'Space Grotesk','Noto Sans Myanmar';letter-spacing:-1.1px;margin:13px 0}.hero h1 span{color:var(--accent)}h2,h3{line-height:1.4;font-family:'DM Sans','Noto Sans Myanmar',sans-serif}.hero p,.muted,p{color:var(--muted);line-height:1.85}.hero p{max-width:720px;font-size:14px}.section-head{margin:30px 0 14px}.section-head h2{font-size:20px;margin-bottom:4px}.section-head p{margin:5px 0;font-size:12px}.panel,.tile{background:linear-gradient(145deg,rgba(19,35,26,.96),rgba(13,25,19,.98));border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:13px}.tile{min-height:148px;transition:transform .18s,border-color .18s}.tile:hover{transform:translateY(-2px);border-color:rgba(186,255,74,.3)}.tile .emoji{font-size:19px;display:inline-grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:#0a160f}.tile h3{font-size:15px;margin:12px 0 6px}.tile p{margin:5px 0 13px;font-size:12px}.tile button{margin-top:5px}.tag{display:inline-block;padding:5px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:10px;letter-spacing:.2px}.auth{max-width:440px;margin:30px auto}.auth h2{font-size:23px}.auth input{margin:7px 0 13px}.field-label{display:block;color:var(--muted);font-size:11px;margin-top:12px}.field{width:100%;background:#09140e;border:1px solid var(--line);padding:13px 14px;color:var(--text);border-radius:9px;margin:7px 0}.field:focus{border-color:rgba(186,255,74,.65)}.msg{font-size:12px;color:var(--accent);min-height:22px;margin-top:9px;white-space:pre-wrap;overflow-wrap:anywhere}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.statbox{background:linear-gradient(145deg,var(--surface2),var(--surface));border:1px solid var(--line);padding:17px;border-radius:13px}.stat{font:700 27px 'Space Grotesk';color:var(--accent);margin-top:7px}.level-select{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-top:12px}.level-option{padding:12px;border:1px solid var(--line);border-radius:10px;background:#09140e;color:var(--text);text-align:left}.level-option:hover,.level-option.selected{border-color:var(--accent);background:rgba(186,255,74,.07)}.level-option strong{display:block;margin-bottom:4px;font-size:12px}.level-option small{color:var(--muted);font-size:10px}.ai-answer{background:#09140e;border:1px solid var(--line);border-radius:11px;padding:17px;margin-top:15px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;min-height:80px;color:var(--text);font-size:13px}textarea{min-height:125px;resize:vertical}.button-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.button-row>*{min-width:120px}.quiz-option{width:100%;text-align:left;padding:13px;border:1px solid var(--line);border-radius:9px;background:#09140e;color:var(--text);margin:5px 0;font-size:13px}.quiz-option:hover{border-color:var(--accent)}.word{font:700 21px 'Space Grotesk';color:var(--accent)}footer{text-align:center;padding:25px 15px;color:var(--muted);border-top:1px solid var(--line);font-size:11px;letter-spacing:.2px}
+@media(max-width:700px){header{padding:11px 4%;align-items:center}.brand{font-size:15px}.nav{gap:5px}.nav button{padding:8px 9px;font-size:11px}main{padding:20px 4% 55px}.hero{padding:17px 0 20px}.panel,.tile{padding:16px}.stats{grid-template-columns:1fr 1fr}.stats .statbox:last-child{grid-column:span 2}.hero p{font-size:13px}.section-head h2{font-size:18px}}
+@media(max-width:430px){.brand{font-size:13px}.nav button{padding:7px;font-size:10px}.stats{gap:8px}.statbox{padding:13px}.stat{font-size:23px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -21,24 +22,33 @@ main{max-width:1120px;margin:auto;padding:28px 4% 70px}.hero{padding:34px 0 24px
   <nav class="nav" aria-label="Main navigation">
     <button id="homeNav" class="active" onclick="showPage('home')">Home</button>
     <button id="loginNav" onclick="showPage('auth')">Login</button>
+    <button id="dashboardNav" class="hidden" onclick="showPage('dashboard')">Dashboard</button>
+    <button id="aiNav" class="hidden" onclick="showPage('ai')">AI Teacher</button>
     <button id="logoutBtn" class="hidden" onclick="logout()">Logout</button>
   </nav>
 </header>
 <main>
 <section id="homePage">
   <div class="hero">
-    <div class="eyebrow">ENGLISH FOR EVERYONE</div>
-    <h1>Learn English.<br><span>At your own pace.</span></h1>
+    <div class="eyebrow">A PRACTICAL ENGLISH LEARNING PLATFORM</div>
+    <h1>Build your English.<br><span>With confidence.</span></h1>
     <p>အသက်အရွယ်မရွေး၊ English အဆင့်မရွေး ကိုယ့်အချိန်နဲ့ကိုယ် လေ့လာနိုင်ပါတယ်။ အခြေခံကစပြီး တဖြည်းဖြည်း တိုးတက်အောင် သင်ယူကြမယ်။</p>
-    <button class="primary" onclick="showPage(currentUser?'dashboard':'auth')">စတင်လေ့လာမယ် →</button>
-    <span class="tag">Beginner to Advanced · မြန်မာလိုရှင်းပြချက်</span>
+    <button class="primary" onclick="showPage(currentUser?'dashboard':'auth')">Start learning →</button>
+    <span class="tag">Beginner to Advanced · Burmese support</span>
   </div>
   <div class="section-head"><h2>ဘာတွေ လေ့လာနိုင်မလဲ?</h2><p>လိုအပ်တဲ့အပိုင်းကို ရွေးပြီး စတင်နိုင်ပါတယ်။</p></div>
   <div class="grid">
-    <article class="tile"><div class="emoji">🤖</div><h3>AI Teacher</h3><p>Grammar၊ စကားလုံး၊ ဘာသာပြန်ခြင်းနဲ့ မေးခွန်းတွေကို AI ဆရာကို မေးပါ။</p></article>
-    <article class="tile"><div class="emoji">📘</div><h3>Grammar</h3><p>အခြေခံသဒ္ဒါကနေ အဆင့်မြင့်သဒ္ဒါအထိ လေ့လာပါ။</p></article>
-    <article class="tile"><div class="emoji">🔤</div><h3>Vocabulary</h3><p>စကားလုံးအဓိပ္ပာယ်၊ အသုံးပြုပုံနဲ့ ဥပမာတွေကို လေ့လာပါ။</p></article>
-    <article class="tile"><div class="emoji">✍️</div><h3>Practice</h3><p>Quiz လေးတွေဖြေပြီး ကိုယ့်နားလည်မှုကို စစ်ဆေးပါ။</p></article>
+    <article class="tile"><div class="emoji">AI</div><h3>AI Teacher</h3><p>Grammar၊ စကားလုံး၊ ဘာသာပြန်ခြင်းနဲ့ မေးခွန်းတွေကို AI ဆရာကို မေးပါ။</p></article>
+    <article class="tile"><div class="emoji">Aa</div><h3>Grammar</h3><p>အခြေခံသဒ္ဒါကနေ အဆင့်မြင့်သဒ္ဒါအထိ လေ့လာပါ။</p></article>
+    <article class="tile"><div class="emoji">V</div><h3>Vocabulary</h3><p>စကားလုံးအဓိပ္ပာယ်၊ အသုံးပြုပုံနဲ့ ဥပမာတွေကို လေ့လာပါ။</p></article>
+    <article class="tile"><div class="emoji">W</div><h3>Practice</h3><p>Quiz လေးတွေဖြေပြီး ကိုယ့်နားလည်မှုကို စစ်ဆေးပါ။</p></article>
+  </div>
+  <div class="section-head"><h2>Learning pathway</h2><p>Develop the four core English skills with guided practice.</p></div>
+  <div class="grid">
+    <article class="tile"><div class="emoji">L</div><h3>Listening</h3><p>Train your ear with everyday English phrases and audio practice.</p></article>
+    <article class="tile"><div class="emoji">S</div><h3>Speaking</h3><p>Build confidence with pronunciation and conversation exercises.</p></article>
+    <article class="tile"><div class="emoji">R</div><h3>Reading</h3><p>Improve comprehension through useful passages and vocabulary.</p></article>
+    <article class="tile"><div class="emoji">W</div><h3>Writing</h3><p>Practice sentences and learn how to correct common mistakes.</p></article>
   </div>
   <div class="panel" style="margin-top:18px"><h2>ဘယ်သူတွေ အသုံးပြုနိုင်သလဲ?</h2><p>ကျောင်းသား၊ ကျောင်းသူများ၊ အလုပ်လုပ်ကိုင်သူများ၊ ခရီးသွားရန် ပြင်ဆင်သူများနဲ့ English ကို ကိုယ်တိုင်လေ့လာလိုသူ မည်သူမဆို အသုံးပြုနိုင်ပါတယ်။ အသက်အရွယ်ကို မတောင်းဆိုဘဲ English အဆင့်ကိုသာ ရွေးချယ်နိုင်ပါတယ်။</p><button class="primary" onclick="showPage('auth')">အခမဲ့ စတင်အသုံးပြုမယ်</button></div>
 </section>
@@ -59,13 +69,13 @@ main{max-width:1120px;margin:auto;padding:28px 4% 70px}.hero{padding:34px 0 24px
 </section>
 
 <section id="dashboardPage" class="hidden">
-  <div class="hero"><div class="eyebrow">YOUR LEARNING SPACE</div><h1>မင်္ဂလာပါ၊ <span id="welcomeName">Learner</span></h1><p>ဒီနေ့ ဘာကို လေ့လာချင်ပါသလဲ။ ကိုယ့်အဆင့်နဲ့ကိုက်ညီတဲ့ သင်ခန်းစာကို ရွေးချယ်ပါ။</p></div>
+  <div class="hero"><div class="eyebrow">YOUR LEARNING SPACE</div><h1>Welcome back, <span id="welcomeName">Learner</span></h1><p>ဒီနေ့ ဘာကို လေ့လာချင်ပါသလဲ။ ကိုယ့်အဆင့်နဲ့ကိုက်ညီတဲ့ သင်ခန်းစာကို ရွေးချယ်ပါ။</p></div>
   <div class="stats">
     <div class="statbox"><div class="muted">စုစုပေါင်း XP</div><div class="stat" id="xp">0</div></div>
     <div class="statbox"><div class="muted">ပြီးမြောက်သင်ခန်းစာ</div><div class="stat" id="lessons">0</div></div>
     <div class="statbox"><div class="muted">လက်ရှိအဆင့်</div><div class="stat" id="levelStat" style="font-size:19px">Beginner</div></div>
   </div>
-  <div class="panel" style="margin-top:16px"><h2>ကျွန်ုပ်၏ English အဆင့်</h2><p>သင့်အဆင့်ကို အချိန်မရွေး ပြောင်းလဲနိုင်ပါတယ်။ အသက်အရွယ်ကို မရွေးချယ်ရပါ။</p><div class="level-select" id="levelChoices">
+  <div class="panel" style="margin-top:16px"><h2>ကျွန်ုပ်၏ English အဆင့်</h2><p>သင့်အဆင့်ကို အချိန်မရွေး ပြောင်းလဲနိုင်ပါတယ်။ အသက်အရွယ်ကို မရွေးချယ်ရပါ။</p><p class="muted" style="font-size:11px">Login session ကို ဒီ Browser မှာ သိမ်းထားပါတယ်။ Sign out မလုပ်ပါက ပုံမှန်အားဖြင့် ပြန်ဝင်ရန် မလိုပါ။</p><div class="level-select" id="levelChoices">
     <button class="level-option" data-level="Beginner" onclick="chooseLevel('Beginner')"><strong>Beginner</strong><small>အခြေခံမှ စတင်မယ်</small></button>
     <button class="level-option" data-level="Elementary" onclick="chooseLevel('Elementary')"><strong>Elementary</strong><small>အခြေခံသုံးနိုင်ပြီ</small></button>
     <button class="level-option" data-level="Intermediate" onclick="chooseLevel('Intermediate')"><strong>Intermediate</strong><small>အလယ်အလတ်</small></button>
@@ -73,10 +83,10 @@ main{max-width:1120px;margin:auto;padding:28px 4% 70px}.hero{padding:34px 0 24px
   </div><p id="levelMessage" class="msg" role="status"></p></div>
   <div class="section-head"><h2>Learning Center</h2><p>လေ့လာလိုတဲ့အပိုင်းကို ရွေးပါ။</p></div>
   <div class="grid">
-    <article class="tile"><div class="emoji">🤖</div><h3>AI Teacher</h3><p>မေးခွန်းမေးပြီး မြန်မာလို ရှင်းပြချက်ရယူပါ။</p><button class="primary" onclick="showPage('ai')">AI Teacher ဖွင့်မယ်</button></article>
-    <article class="tile"><div class="emoji">📚</div><h3>Vocabulary</h3><p>နေ့စဉ်သုံး English စကားလုံးများ။</p><button class="secondary" onclick="showPage('words')">စကားလုံးလေ့လာမယ်</button></article>
-    <article class="tile"><div class="emoji">🧠</div><h3>Practice Quiz</h3><p>မေးခွန်းလေးတွေ ဖြေပြီး လေ့ကျင့်ပါ။</p><button class="secondary" onclick="showPage('games')">Quiz ဖြေမယ်</button></article>
-    <article class="tile"><div class="emoji">📝</div><h3>Grammar Help</h3><p>Grammar အကြောင်း AI Teacher ကို မေးနိုင်ပါတယ်။</p><button class="secondary" onclick="openPrompt('Explain English grammar step by step in Burmese for my level. Give examples and a short exercise.')">Grammar လေ့လာမယ်</button></article>
+    <article class="tile"><div class="emoji">AI</div><h3>AI Teacher</h3><p>မေးခွန်းမေးပြီး မြန်မာလို ရှင်းပြချက်ရယူပါ။</p><button class="primary" onclick="showPage('ai')">AI Teacher ဖွင့်မယ်</button></article>
+    <article class="tile"><div class="emoji">V</div><h3>Vocabulary</h3><p>နေ့စဉ်သုံး English စကားလုံးများ။</p><button class="secondary" onclick="showPage('words')">စကားလုံးလေ့လာမယ်</button></article>
+    <article class="tile"><div class="emoji">Q</div><h3>Practice Quiz</h3><p>မေးခွန်းလေးတွေ ဖြေပြီး လေ့ကျင့်ပါ။</p><button class="secondary" onclick="showPage('games')">Quiz ဖြေမယ်</button></article>
+    <article class="tile"><div class="emoji">G</div><h3>Grammar Help</h3><p>Grammar အကြောင်း AI Teacher ကို မေးနိုင်ပါတယ်။</p><button class="secondary" onclick="openPrompt('Explain English grammar step by step in Burmese for my level. Give examples and a short exercise.')">Grammar လေ့လာမယ်</button></article>
   </div>
 </section>
 
@@ -86,7 +96,7 @@ main{max-width:1120px;margin:auto;padding:28px 4% 70px}.hero{padding:34px 0 24px
     <label class="field-label" for="aiQuestion">ဘာကို လေ့လာချင်ပါသလဲ?</label>
     <textarea class="field" id="aiQuestion" maxlength="1200" placeholder="ဥပမာ - Present Perfect Tense ကို မြန်မာလို ဥပမာ ၃ ခုနဲ့ ရှင်းပြပါ။"></textarea>
     <div class="button-row"><button class="primary" id="askButton" onclick="askAI()">မေးမြန်းမယ် 🤖</button><button class="secondary" onclick="clearAI()">ရှင်းလင်းမယ်</button></div>
-    <div id="aiReply" class="ai-answer" aria-live="polite">မင်္ဂလာပါ။ သင်ယူချင်တဲ့အကြောင်းအရာကို ရေးထည့်လိုက်ပါ။ 😊</div>
+    <div id="aiReply" class="ai-answer" aria-live="polite">မင်္ဂလာပါ။ သင်ယူချင်တဲ့အကြောင်းအရာကို ရေးထည့်လိုက်ပါ။</div>
     <p class="muted" style="font-size:12px">AI အသုံးပြုရန် Login ဝင်ထားရပါမယ်။ AI အဖြေများကို သင်ခန်းစာအဖြစ် အသုံးပြုပြီး လိုအပ်ပါက ထပ်မေးနိုင်ပါတယ်။</p>
   </div>
 </section>
@@ -106,11 +116,11 @@ main{max-width:1120px;margin:auto;padding:28px 4% 70px}.hero{padding:34px 0 24px
 </section>
 
 <section id="gamesPage" class="hidden">
-  <div class="hero"><div class="eyebrow">PRACTICE BY DOING</div><h1>Quick <span>Quiz</span></h1><p>အမှားလုပ်မိလည်း စိတ်မပူပါနဲ့။ အဖြေမှန်ကို လေ့လာပြီး ဆက်ကြိုးစားပါ။</p></div>
-  <div class="panel"><div class="tag" id="quizCount">Question 1</div><h2 id="question">Choose the correct meaning</h2><div id="answers"></div><p id="gameMessage" class="msg" aria-live="polite"></p><p>Score: <b id="gameScore">0</b></p><button class="secondary" onclick="restartQuiz()">Quiz ပြန်စမယ်</button></div>
+  <div class="hero"><div class="eyebrow">SKILL CHECK</div><h1>Knowledge <span>Check</span></h1><p>အမှားလုပ်မိလည်း စိတ်မပူပါနဲ့။ အဖြေမှန်ကို လေ့လာပြီး ဆက်ကြိုးစားပါ။</p></div>
+  <div class="panel"><div class="tag" id="quizCount">Question 1</div><h2 id="question">Choose the correct meaning</h2><div id="answers"></div><p id="gameMessage" class="msg" aria-live="polite"></p><p>Score: <b id="gameScore">0</b></p><button class="secondary" onclick="restartQuiz()">Restart practice</button></div>
 </section>
 </main>
-<footer>AI English Academy · English learning for everyone 🌱</footer>
+<footer>AI English Academy · English learning for everyone </footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -121,6 +131,8 @@ const firebaseConfig={apiKey:"AIzaSyAGhGEM3H0sU9ZgMp7tbk4mJqETWySwJmc",authDomai
 const AI_WORKER_URL="https://ai-english-api.kyawkolatt179822.workers.dev/ask";
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.firestore();
+// Keep the signed-in session on this browser across refreshes and normal revisits.
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(error=>console.error("Could not enable local sign-in persistence:",error));
 let currentUser=null,isRegister=false,aiBusy=false,score=0,questionIndex=0,currentLevel="Beginner";
 const pageNames=["home","auth","dashboard","ai","words","games"];
 function showPage(page){
@@ -145,7 +157,7 @@ async function logout(){try{await auth.signOut();showPage("home");}catch(error){
 async function resetPassword(e){e.preventDefault();const email=document.getElementById("email").value.trim();if(!email){alert("Email အရင်ထည့်ပါ။");return;}try{await auth.sendPasswordResetEmail(email);alert("Password reset email ပို့ပြီးပါပြီ။");}catch(error){alert(friendlyError(error));}}
 function friendlyError(error){const messages={"auth/email-already-in-use":"ဒီ Email နဲ့ အကောင့်ရှိပြီးသားပါ။","auth/invalid-email":"Email မှားယွင်းနေပါတယ်။","auth/weak-password":"Password အနည်းဆုံး ၆ လုံး ထည့်ပါ။","auth/user-not-found":"ဒီအကောင့်ကို မတွေ့ပါ။","auth/wrong-password":"Password မှားနေပါတယ်။","auth/invalid-credential":"Email သို့မဟုတ် Password မှားနေပါတယ်။","auth/popup-closed-by-user":"Login Popup ကို ပိတ်လိုက်ပါတယ်။","auth/network-request-failed":"Internet ချိတ်ဆက်မှုကို စစ်ဆေးပါ။"};return messages[error.code]||error.message||"တစ်ခုခု မှားယွင်းနေပါတယ်။";}
 auth.onAuthStateChanged(async user=>{
- currentUser=user;document.getElementById("logoutBtn").classList.toggle("hidden",!user);document.getElementById("loginNav").classList.toggle("hidden",!!user);
+ currentUser=user;document.getElementById("logoutBtn").classList.toggle("hidden",!user);document.getElementById("loginNav").classList.toggle("hidden",!!user);document.getElementById("dashboardNav").classList.toggle("hidden",!user);document.getElementById("aiNav").classList.toggle("hidden",!user);
  if(!user){showPage("home");return;}
  document.getElementById("welcomeName").textContent=user.displayName||"Learner";
  try{
@@ -173,7 +185,7 @@ async function askAI(){
  }catch(error){console.error(error);reply.textContent="ချိတ်ဆက်မှု အဆင်မပြေပါ။\n"+error.message;}
  finally{aiBusy=false;button.disabled=false;button.textContent="မေးမြန်းမယ် 🤖";}
 }
-function clearAI(){document.getElementById("aiQuestion").value="";document.getElementById("aiReply").textContent="မင်္ဂလာပါ။ သင်ယူချင်တဲ့အကြောင်းအရာကို ရေးထည့်လိုက်ပါ။ 😊";}
+function clearAI(){document.getElementById("aiQuestion").value="";document.getElementById("aiReply").textContent="မင်္ဂလာပါ။ သင်ယူချင်တဲ့အကြောင်းအရာကို ရေးထည့်လိုက်ပါ။";}
 document.getElementById("aiQuestion").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();askAI();}});
 const questions=[
  {q:"'Improve' ရဲ့ အဓိပ္ပာယ်က ဘာလဲ?",a:["တိုးတက်စေသည်","မေ့လျော့သည်","ရပ်တန့်သည်"],correct:0},
