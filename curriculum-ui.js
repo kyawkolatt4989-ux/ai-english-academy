@@ -3,7 +3,7 @@
 /* AI ENGLISH ACADEMY — ADAPTIVE LEARNING SYSTEM */
 
 (function () {
-  const API = "https://ai-english-api.kyawkolatt179822.workers.dev/ask";
+  const API = "https://ai-english-academy-new.kyawkolatt179822.workers.dev/ask";
 
   const LEVELS = ["Beginner", "Elementary", "Intermediate", "Advanced"];
   const SUBJECTS = [
