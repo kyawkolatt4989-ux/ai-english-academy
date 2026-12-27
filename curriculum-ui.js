@@ -1,461 +1,224 @@
 
 "use strict";
 
-/* AI ENGLISH ACADEMY — CURRICULUM UI V9.1 */
+/* AI ENGLISH ACADEMY — AI LEARNING SYSTEM V10 */
 
 (function () {
-  const API = "https://ai-english-academy-new.kyawkolatt179822.workers.dev/ask";
-
-  const LEVELS = [
-    "Beginner",
-    "Elementary",
-    "Intermediate",
-    "Upper Intermediate",
-    "Advanced"
-  ];
-
-  let roadmap = null;
-  let currentLesson = null;
-  let currentLessonMeta = null;
-  let completedLessonIds = [];
-  let busy = false;
-  let placementQuestions = [];
+  const Core = window.AEACore;
+  if (!Core) return;
 
   const $ = id => document.getElementById(id);
 
+  let roadmap = null;
+  let currentLesson = null;
+  let completedIds = [];
+  let placementQuestions = [];
+  let busy = false;
+
   function profile() {
-    return window.profile || {};
+    return Core.getProfile();
   }
 
-  function userAccount() {
-    return window.user || null;
-  }
-
-  function firestore() {
-    const account = userAccount();
-
-    if (!window.db || !account) {
-      throw new Error("အကောင့်ဝင်ထားရန် လိုအပ်ပါတယ်။");
-    }
-
-    return window.db.collection("users").doc(account.uid);
-  }
-
-  function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    })[char]);
-  }
-
-  function parseJSON(value) {
-    if (typeof value !== "string") return value;
-
-    const cleaned = value
-      .replace(/```json/gi, "")
-      .replace(/```/g, "")
-      .trim();
-
-    try {
-      return JSON.parse(cleaned);
-    } catch (_) {
-      const start = cleaned.indexOf("{");
-      const end = cleaned.lastIndexOf("}");
-
-      if (start !== -1 && end > start) {
-        return JSON.parse(cleaned.slice(start, end + 1));
-      }
-
-      throw new Error("AI JSON ဖော်မတ် မမှန်ပါ။");
-    }
-  }
-
-  async function callAI(payload) {
-    const account = userAccount();
-    const headers = {
-      "Content-Type": "application/json"
-    };
-
-    if (account && typeof account.getIdToken === "function") {
-      headers.Authorization = "Bearer " + await account.getIdToken();
-    }
-
-    const response = await fetch(API, {
-      method: "POST",
-      headers,
-      body: JSON.stringify(payload)
-    });
-
-    const result = await response.json().catch(() => ({}));
-
-    if (!response.ok || result.status === "error") {
-      throw new Error(
-        result.error ||
-        result.message ||
-        "AI Server ချိတ်ဆက်မှု မအောင်မြင်ပါ။"
-      );
-    }
-
-    return result;
+  function userRef() {
+    return Core.userRef();
   }
 
   function status(message, error = false) {
-    const target = $("aea-status");
-    if (!target) return;
+    const el = $("aea-status");
+    if (!el) return;
 
-    target.textContent = message;
-    target.className = error ? "aea-error" : "aea-muted";
+    el.textContent = message;
+    el.style.color = error ? "#dc2626" : "#16834a";
   }
 
-  function styles() {
-    if ($("aea-v9-style")) return;
+  function setBusy(value) {
+    busy = value;
 
-    const style = document.createElement("style");
-    style.id = "aea-v9-style";
-
-    style.textContent = `
-      #aea-adaptive { margin:18px 0 24px; }
-
-      #aea-adaptive .aea-card {
-        background:var(--card,#fff);
-        border:1px solid var(--line,#e5e7eb);
-        border-radius:16px;
-        padding:18px;
-        margin:14px 0;
-      }
-
-      #aea-adaptive .aea-title {
-        font-size:20px;
-        font-weight:800;
-        margin:5px 0 12px;
-      }
-
-      #aea-adaptive .aea-muted {
-        color:var(--muted,#667085);
-        font-size:13px;
-        line-height:1.8;
-      }
-
-      #aea-adaptive .aea-field {
-        box-sizing:border-box;
-        width:100%;
-        padding:12px;
-        border:1px solid var(--line,#ddd);
-        border-radius:10px;
-        background:var(--bg,#fff);
-        color:inherit;
-        font:inherit;
-        margin:7px 0 13px;
-      }
-
-      #aea-adaptive input[type="radio"] {
-        width:auto;
-        padding:0;
-        margin:0 8px 0 0;
-        box-shadow:none;
-      }
-
-      #aea-adaptive .aea-section-title {
-        font-weight:800;
-        font-size:16px;
-        margin:20px 0 9px;
-      }
-
-      #aea-adaptive .aea-unit {
-        border:1px solid var(--line,#ddd);
-        border-radius:12px;
-        padding:13px;
-        margin:12px 0;
-      }
-
-      #aea-adaptive .aea-lesson-row {
-        display:flex;
-        align-items:center;
-        justify-content:space-between;
-        gap:10px;
-        padding:12px 0;
-        border-bottom:1px solid var(--line,#eee);
-      }
-
-      #aea-adaptive .aea-lesson-info {
-        flex:1;
-        min-width:0;
-      }
-
-      #aea-adaptive .aea-lesson-button {
-        border:1px solid var(--line,#ddd);
-        border-radius:9px;
-        padding:9px 12px;
-        background:transparent;
-        color:inherit;
-        flex-shrink:0;
-      }
-
-      #aea-adaptive .aea-lesson-button:disabled {
-        opacity:.4;
-      }
-
-      #aea-adaptive .aea-progress {
-        height:8px;
-        background:var(--line,#eee);
-        border-radius:20px;
-        overflow:hidden;
-        margin:12px 0;
-      }
-
-      #aea-adaptive .aea-progress div {
-        height:100%;
-        background:var(--primary,#6478ff);
-        transition:width .3s;
-      }
-
-      #aea-adaptive .aea-example {
-        padding:12px;
-        border-left:3px solid var(--primary,#6478ff);
-        background:rgba(100,120,255,.06);
-        border-radius:8px;
-        margin:8px 0;
-      }
-
-      #aea-adaptive .aea-result {
-        padding:13px;
-        border-radius:10px;
-        margin:10px 0;
-        background:rgba(30,160,100,.08);
-      }
-
-      #aea-adaptive .aea-error {
-        padding:13px;
-        border-radius:10px;
-        margin:10px 0;
-        background:rgba(220,60,60,.09);
-        color:#c33;
-      }
-
-      #aea-adaptive button:disabled {
-        opacity:.5;
-        cursor:not-allowed;
-      }
-
-      #aea-adaptive .aea-content {
-        white-space:pre-wrap;
-        line-height:1.9;
-        overflow-wrap:anywhere;
-      }
-
-      #aea-adaptive .aea-placement-option {
-        display:flex;
-        align-items:center;
-        padding:9px;
-        margin:5px 0;
-        border-radius:8px;
-        cursor:pointer;
-      }
-
-      #aea-adaptive .aea-placement-option:hover {
-        background:rgba(100,120,255,.06);
-      }
-
-      @media(max-width:520px) {
-        #aea-adaptive .aea-card {
-          padding:14px;
-        }
-
-        #aea-adaptive .aea-lesson-row {
-          align-items:flex-start;
-        }
-      }
-    `;
-
-    document.head.appendChild(style);
+    document.querySelectorAll("[data-aea-action]").forEach(button => {
+      button.disabled = value;
+    });
   }
-
-  /* =====================================
-     INITIALIZATION
-  ===================================== */
 
   function initialize() {
-    styles();
-
     const page = $("page-lessons");
-    if (!page) return;
+    if (!page || $("aea-learning-system")) return;
 
-    let panel = $("aea-adaptive");
+    page.insertAdjacentHTML("beforeend", `
+      <section id="aea-learning-system">
+        <style>
+          #aea-learning-system {
+            margin: 16px 0;
+            color: inherit;
+          }
+          #aea-learning-system .aea-panel {
+            background: var(--card-bg, #fff);
+            border: 1px solid var(--border-color, #e5e7eb);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+          }
+          #aea-learning-system input,
+          #aea-learning-system select,
+          #aea-learning-system textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            font: inherit;
+          }
+          #aea-learning-system button {
+            border: 0;
+            border-radius: 10px;
+            padding: 11px 15px;
+            margin: 5px 4px 5px 0;
+            cursor: pointer;
+            background: #2563eb;
+            color: white;
+            font: inherit;
+          }
+          #aea-learning-system button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+          }
+          #aea-learning-system .aea-secondary {
+            background: #64748b;
+          }
+          #aea-learning-system .aea-lesson {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            color: inherit;
+            border: 1px solid #d1d5db;
+            margin: 8px 0;
+          }
+          #aea-learning-system .aea-lesson:disabled {
+            opacity: .45;
+          }
+          #aea-learning-system .aea-answer {
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+          }
+          #aea-learning-system .aea-question {
+            padding: 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            margin: 12px 0;
+          }
+          #aea-learning-system .aea-question label {
+            display: block;
+            margin: 9px 0;
+          }
+          #aea-learning-system input[type="radio"] {
+            width: auto;
+            margin-right: 8px;
+          }
+          #aea-learning-system .aea-muted {
+            color: #64748b;
+            font-size: 13px;
+          }
+        </style>
 
-    if (!panel) {
-      panel = document.createElement("div");
-      panel.id = "aea-adaptive";
+        <div class="aea-panel">
+          <h2>🤖 AI English Course</h2>
+          <p>AI က သင့်အဆင့်အလိုက် သင်ရိုးနဲ့ သင်ခန်းစာတွေကို ဖန်တီးပေးမယ်။</p>
 
-      const oldList = $("lessonList");
+          <label>သင့်ရဲ့ English Level</label>
+          <select id="aea-level">
+            ${Core.LEVELS.map(level =>
+              `<option value="${Core.escapeHTML(level)}">${Core.escapeHTML(level)}</option>`
+            ).join("")}
+          </select>
 
-      if (oldList) {
-        page.insertBefore(panel, oldList);
-      } else {
-        page.appendChild(panel);
-      }
-    }
+          <label>သင်ယူလိုတဲ့ ရည်မှန်းချက်</label>
+          <input id="aea-goal"
+            placeholder="ဥပမာ - Speaking, Grammar, Business English">
 
-    panel.innerHTML = `
-      <div class="aea-card">
-        <div class="eyebrow">PERSONALIZED AI LEARNING</div>
+          <button data-aea-action="roadmap">✨ Generate My AI Course</button>
+          <button class="aea-secondary" data-aea-action="load">Load Saved Course</button>
+          <button class="aea-secondary" data-aea-action="placement">Take Placement Test</button>
 
-        <div class="aea-title">
-          AI English Academy 🎓
+          <p id="aea-status" class="aea-muted"></p>
         </div>
 
-        <p class="aea-muted">
-          သင့်အဆင့်နဲ့ ကိုက်ညီတဲ့ English သင်ခန်းစာတွေကို
-          AI က အဆင့်လိုက် ဖန်တီးပေးပါမယ်။
-        </p>
+        <div id="aea-progress" class="aea-panel" hidden></div>
+        <div id="aea-roadmap" class="aea-panel" hidden></div>
+        <div id="aea-lesson" class="aea-panel" hidden></div>
+        <div id="aea-placement" class="aea-panel" hidden></div>
+      </section>
+    `);
 
-        <div class="aea-section-title">
-          English Level စစ်ဆေးခြင်း
-        </div>
+    $("aea-level").value = Core.getLevel();
 
-        <p class="aea-muted" id="aea-level-status">
-          လက်ရှိအဆင့် —
-          ${escapeHTML(profile().academyLevel || "Beginner")}
-        </p>
-
-        <button class="btn blue" id="aea-placement-btn">
-          English Level စစ်ဆေးမယ်
-        </button>
-
-        <div class="aea-section-title">
-          ကိုယ်ပိုင် Course ဖန်တီးရန်
-        </div>
-
-        <label class="label">လက်ရှိ English Level</label>
-
-        <select class="aea-field" id="aea-level">
-          ${LEVELS.map(level =>
-            `<option value="${escapeHTML(level)}">${escapeHTML(level)}</option>`
-          ).join("")}
-        </select>
-
-        <label class="label">သင်ယူလိုသော ရည်မှန်းချက်</label>
-
-        <select class="aea-field" id="aea-goal">
-          <option value="Complete English from Beginner to Advanced">
-            အခြေခံမှ အဆင့်မြင့်အထိ အားလုံးသင်ယူမယ်
-          </option>
-
-          <option value="Daily conversation and speaking">
-            နေ့စဉ်စကားပြော ကျွမ်းကျင်ချင်တယ်
-          </option>
-
-          <option value="Academic English">
-            Academic English
-          </option>
-
-          <option value="Business English">
-            Business English
-          </option>
-
-          <option value="IELTS preparation">
-            IELTS Preparation
-          </option>
-        </select>
-
-        <button class="btn" id="aea-roadmap-btn">
-          AI က Course ဖန်တီးပေးမယ် ✨
-        </button>
-
-        <p>
-          <button class="btn blue" id="aea-load-btn">
-            သိမ်းထားတဲ့ Course ပြန်ဖွင့်မယ်
-          </button>
-        </p>
-
-        <div id="aea-status" class="aea-muted"></div>
-      </div>
-
-      <div id="aea-roadmap-area"></div>
-      <div id="aea-lesson-area"></div>
-    `;
-
-    $("aea-level").value = LEVELS.includes(profile().academyLevel)
-      ? profile().academyLevel
-      : "Beginner";
-
-    $("aea-placement-btn").onclick = startPlacement;
-    $("aea-roadmap-btn").onclick = generateRoadmap;
-    $("aea-load-btn").onclick = loadRoadmap;
-
-    loadProfileProgress();
+    loadProgress();
   }
 
-  async function loadProfileProgress() {
-    try {
-      const doc = await firestore().get();
+  async function loadProgress() {
+    const ref = userRef();
+    if (!ref) return;
 
+    try {
+      const doc = await ref.get();
       if (!doc.exists) return;
 
       const data = doc.data() || {};
-
-      roadmap = data.aiCourseRoadmap || null;
-
-      completedLessonIds = Array.isArray(data.aiCompletedLessonIds)
-        ? data.aiCompletedLessonIds.map(String)
+      completedIds = Array.isArray(data.aiCompletedLessonIds)
+        ? data.aiCompletedLessonIds
         : [];
 
-      if (roadmap) {
+      const saved = data.aiCourseRoadmap;
+      if (saved && saved.levels) {
+        roadmap = saved;
         renderRoadmap();
       }
+
+      renderProgress(data.aiLessonsCompleted || completedIds.length);
     } catch (error) {
-      console.warn("Course progress loading:", error);
+      console.error("Progress load:", error);
     }
   }
 
-  /* =====================================
-     ROADMAP
-  ===================================== */
+  function renderProgress(count = completedIds.length) {
+    const el = $("aea-progress");
+    if (!el) return;
 
-  function normalizeRoadmap(response) {
-    let result = response.data || response;
+    el.hidden = false;
+    el.innerHTML = `
+      <h3>📈 Your Learning Progress</h3>
+      <p>Completed Lessons: <strong>${Number(count) || 0}</strong></p>
+      <p>Completed Lesson Records: ${completedIds.length}</p>
+    `;
+  }
 
-    if (result.roadmap) {
-      result = result.roadmap;
+  function normalizeRoadmap(data) {
+    let result = data?.data || data?.roadmap || data;
+
+    if (typeof result === "string") {
+      result = JSON.parse(result);
     }
 
-    if (!Array.isArray(result.levels) && result.answer) {
-      result = parseJSON(result.answer);
+    if (!result || !Array.isArray(result.levels)) {
+      throw new Error("AI က သင်ရိုးကို မှန်ကန်စွာ မထုတ်ပေးနိုင်ပါ။ ထပ်ကြိုးစားပါ။");
     }
 
-    if (!Array.isArray(result.levels)) {
-      throw new Error("AI က Course Roadmap မထုတ်ပေးနိုင်ပါ။");
-    }
+    let index = 0;
 
-    let count = 0;
-
-    result.levels.forEach((level, levelIndex) => {
-      if (!Array.isArray(level.units)) {
-        level.units = [];
-      }
-
-      level.units.forEach((unit, unitIndex) => {
-        if (!Array.isArray(unit.lessons)) {
-          unit.lessons = [];
-        }
-
-        unit.lessons.forEach((lesson, lessonIndex) => {
-          lesson.lessonId = String(
-            lesson.lessonId ||
-            lesson.id ||
-            `L${levelIndex + 1}-${unitIndex + 1}-${lessonIndex + 1}`
-          );
-
-          count++;
-        });
-      });
-    });
-
-    if (!count) {
-      throw new Error("Course ထဲတွင် သင်ခန်းစာ မပါဝင်ပါ။");
-    }
+    result.levels = result.levels.map((level, li) => ({
+      ...level,
+      name: level.name || `Level ${li + 1}`,
+      units: (level.units || []).map((unit, ui) => ({
+        ...unit,
+        name: unit.name || `Unit ${ui + 1}`,
+        lessons: (unit.lessons || []).map(lesson => ({
+          ...lesson,
+          id: String(lesson.id || `lesson-${li}-${ui}-${index++}`),
+          title: lesson.title || "Untitled Lesson",
+          topic: lesson.topic || lesson.title || "English"
+        }))
+      }))
+    }));
 
     return result;
   }
@@ -463,712 +226,349 @@
   async function generateRoadmap() {
     if (busy) return;
 
-    if (!$("aea-roadmap-btn")) return;
-
-    busy = true;
-
-    const button = $("aea-roadmap-btn");
-    button.disabled = true;
-
-    $("aea-roadmap-area").innerHTML = "";
-    $("aea-lesson-area").innerHTML = "";
-
-    status("AI က သင့်အတွက် Course ဖန်တီးနေပါတယ်။");
+    setBusy(true);
+    status("AI က သင့်အတွက် သင်ရိုးဖန်တီးနေပါတယ်...");
 
     try {
-      const p = profile();
-      const level = $("aea-level").value;
-      const goal = $("aea-goal").value;
+      const level = $("aea-level")?.value || Core.getLevel();
+      const goal = $("aea-goal")?.value.trim() || "Complete English";
 
-      const response = await callAI({
-        type: "roadmap",
+      const result = await Core.request("roadmap", {
         level,
         topic: goal,
-
-        studentProfile: {
-          name: p.displayName || p.name || "",
-          level,
-          strengths: p.learningStrengths || [],
-          weaknesses: p.learningWeaknesses || [],
-          completedLessons: p.aiCompletedLessonIds || []
-        }
+        goal
       });
 
-      roadmap = normalizeRoadmap(response);
-
-      completedLessonIds = Array.isArray(p.aiCompletedLessonIds)
-        ? p.aiCompletedLessonIds.map(String)
-        : [];
-
+      roadmap = normalizeRoadmap(result);
       await saveRoadmap();
 
       renderRoadmap();
-
-      status("သင့်ရဲ့ AI Course ဖန်တီးပြီးပါပြီ။");
+      status("AI Course ဖန်တီးပြီးပါပြီ။");
 
     } catch (error) {
-      console.error("Roadmap error:", error);
       status(error.message, true);
-
     } finally {
-      busy = false;
-      button.disabled = false;
+      setBusy(false);
     }
   }
 
   async function saveRoadmap() {
-    await firestore().set({
+    const ref = userRef();
+    if (!ref || !roadmap) return;
+
+    await ref.set({
       aiCourseRoadmap: roadmap,
-      aiCompletedLessonIds: completedLessonIds,
+      aiCompletedLessonIds: completedIds,
       aiCourseUpdatedAt:
         firebase.firestore.FieldValue.serverTimestamp()
     }, { merge: true });
-
-    profile().aiCourseRoadmap = roadmap;
-    profile().aiCompletedLessonIds = completedLessonIds;
   }
 
   async function loadRoadmap() {
     if (busy) return;
 
-    const button = $("aea-load-btn");
-    if (!button) return;
-
-    busy = true;
-    button.disabled = true;
+    setBusy(true);
+    status("Saved course ကို ဖတ်နေပါတယ်...");
 
     try {
-      const doc = await firestore().get();
+      const ref = userRef();
+      if (!ref) throw new Error("အရင် Login ဝင်ပေးပါ။");
 
-      if (!doc.exists || !doc.data().aiCourseRoadmap) {
-        throw new Error("သိမ်းထားတဲ့ Course မတွေ့ပါ။");
+      const doc = await ref.get();
+      const data = doc.data() || {};
+
+      if (!data.aiCourseRoadmap) {
+        throw new Error("Saved Course မရှိသေးပါ။ Generate လုပ်ပေးပါ။");
       }
 
-      const data = doc.data();
-
-      roadmap = data.aiCourseRoadmap;
-
-      completedLessonIds = Array.isArray(data.aiCompletedLessonIds)
-        ? data.aiCompletedLessonIds.map(String)
-        : [];
-
-      profile().aiCourseRoadmap = roadmap;
-      profile().aiCompletedLessonIds = completedLessonIds;
+      roadmap = normalizeRoadmap(data.aiCourseRoadmap);
+      completedIds = data.aiCompletedLessonIds || [];
 
       renderRoadmap();
-
-      status("သိမ်းထားတဲ့ Course ပြန်ဖွင့်ပြီးပါပြီ။");
+      renderProgress(data.aiLessonsCompleted || completedIds.length);
+      status("Saved course ဖွင့်ပြီးပါပြီ။");
 
     } catch (error) {
       status(error.message, true);
-
     } finally {
-      busy = false;
-      button.disabled = false;
+      setBusy(false);
     }
   }
 
-  function flattenLessons() {
-    const list = [];
+  function allLessons() {
+    if (!roadmap) return [];
 
-    if (!roadmap || !Array.isArray(roadmap.levels)) {
-      return list;
-    }
+    const lessons = [];
 
-    roadmap.levels.forEach((level, levelIndex) => {
-      (level.units || []).forEach((unit, unitIndex) => {
-        (unit.lessons || []).forEach((lesson, lessonIndex) => {
-          list.push({
+    roadmap.levels.forEach((level, li) => {
+      (level.units || []).forEach((unit, ui) => {
+        (unit.lessons || []).forEach(lesson => {
+          lessons.push({
             ...lesson,
-
-            lessonId: String(
-              lesson.lessonId ||
-              lesson.id ||
-              `L${levelIndex + 1}-${unitIndex + 1}-${lessonIndex + 1}`
-            ),
-
-            levelName: level.name || level.level || "Beginner",
-            unitTitle: unit.title || ""
+            levelName: level.name,
+            unitName: unit.name,
+            index: lessons.length,
+            levelIndex: li,
+            unitIndex: ui
           });
         });
       });
     });
 
-    return list;
+    return lessons;
   }
 
   function renderRoadmap() {
-    const area = $("aea-roadmap-area");
+    const el = $("aea-roadmap");
+    if (!el || !roadmap) return;
 
-    if (!area || !roadmap) return;
-
-    const lessons = flattenLessons();
-
-    const completed = lessons.filter(lesson =>
-      completedLessonIds.includes(lesson.lessonId)
+    const lessons = allLessons();
+    const completed = lessons.filter(item =>
+      completedIds.includes(item.id)
     ).length;
 
-    const percent = lessons.length
-      ? Math.round(completed / lessons.length * 100)
-      : 0;
+    el.hidden = false;
 
     let html = `
-      <div class="aea-card">
-        <div class="aea-title">
-          ${escapeHTML(
-            roadmap.title ||
-            roadmap.courseTitle ||
-            "My English Course"
-          )}
-        </div>
-
-        <p class="aea-muted">
-          ${escapeHTML(roadmap.description || "")}
-        </p>
-
-        <div class="aea-section-title">
-          သင်ယူမှုတိုးတက်မှု
-        </div>
-
-        <div class="aea-progress">
-          <div style="width:${percent}%"></div>
-        </div>
-
-        <p class="aea-muted">
-          ${completed} / ${lessons.length} Lessons (${percent}%)
-        </p>
-      </div>
+      <h2>${Core.escapeHTML(roadmap.title || "My AI Course")}</h2>
+      <p>${Core.escapeHTML(roadmap.description || "")}</p>
+      <p>Progress: ${completed} / ${lessons.length} lessons</p>
     `;
 
-    let index = 0;
-
     roadmap.levels.forEach(level => {
-      html += `
-        <div class="aea-card">
-          <div class="aea-title">
-            ${escapeHTML(level.name || level.level || "Level")}
-          </div>
-
-          <p class="aea-muted">
-            ${escapeHTML(level.description || "")}
-          </p>
-      `;
+      html += `<h3>${Core.escapeHTML(level.name)}</h3>`;
 
       (level.units || []).forEach(unit => {
-        html += `
-          <div class="aea-unit">
-            <b>${escapeHTML(unit.title || "Unit")}</b>
-
-            <p class="aea-muted">
-              ${escapeHTML(unit.description || "")}
-            </p>
-        `;
+        html += `<h4>${Core.escapeHTML(unit.name)}</h4>`;
 
         (unit.lessons || []).forEach(lesson => {
-          const id = String(lesson.lessonId || lesson.id || "");
+          const index = lessons.findIndex(item => item.id === lesson.id);
+          const done = completedIds.includes(lesson.id);
+          const previousDone = index === 0 ||
+            completedIds.includes(lessons[index - 1]?.id);
 
-          const done = completedLessonIds.includes(id);
-
-          const unlocked = index === 0 ||
-            lessons.slice(0, index).every(item =>
-              completedLessonIds.includes(item.lessonId)
-            );
+          const locked = !done && !previousDone;
 
           html += `
-            <div class="aea-lesson-row">
-              <div class="aea-lesson-info">
-                <b>
-                  ${index + 1}. ${escapeHTML(lesson.title || "Lesson")}
-                </b>
-
-                <div class="aea-muted">
-                  ${escapeHTML(lesson.subject || "English")}
-                </div>
-              </div>
-
-              <button
-                class="aea-lesson-button"
-                data-lesson-index="${index}"
-                ${unlocked ? "" : "disabled"}
-              >
-                ${done
-                  ? "ပြန်လေ့လာမယ်"
-                  : unlocked
-                    ? "စတင်မယ် →"
-                    : "🔒"}
-              </button>
-            </div>
+            <button class="aea-lesson"
+              data-aea-action="lesson"
+              data-lesson-id="${Core.escapeHTML(lesson.id)}"
+              ${locked ? "disabled" : ""}>
+              ${done ? "✅" : locked ? "🔒" : "📘"}
+              ${Core.escapeHTML(lesson.title)}
+              <br>
+              <span class="aea-muted">
+                ${Core.escapeHTML(lesson.description || lesson.skill || "")}
+              </span>
+            </button>
           `;
-
-          index++;
         });
-
-        html += `</div>`;
       });
-
-      html += `</div>`;
     });
 
-    area.innerHTML = html;
-
-    area.querySelectorAll("[data-lesson-index]").forEach(button => {
-      button.onclick = () => {
-        const lesson = flattenLessons()[
-          Number(button.dataset.lessonIndex)
-        ];
-
-        if (lesson) {
-          generateLesson(lesson);
-        }
-      };
-    });
+    el.innerHTML = html;
   }
 
-  /* =====================================
-     LESSON GENERATION
-  ===================================== */
-
-  async function generateLesson(meta) {
+  async function generateLesson(id) {
     if (busy) return;
 
-    busy = true;
-    currentLessonMeta = meta;
+    const meta = allLessons().find(item => item.id === id);
+    if (!meta) return;
 
-    $("aea-lesson-area").innerHTML = "";
-
-    status("AI က သင်ခန်းစာအသေးစိတ် ရှင်းပြနေပါတယ်...");
+    currentLesson = meta;
+    setBusy(true);
+    status("AI က သင်ခန်းစာ ပြင်ဆင်နေပါတယ်...");
 
     try {
-      const p = profile();
-
-      const response = await callAI({
-        type: "lesson",
-
-        level: meta.levelName || p.academyLevel || "Beginner",
-
-        topic: meta.title,
-
-        studentProfile: {
-          name: p.displayName || p.name || "",
-
-          level: meta.levelName || p.academyLevel || "Beginner",
-
-          strengths: p.learningStrengths || [],
-          weaknesses: p.learningWeaknesses || [],
-
-          completedLessons: completedLessonIds
-        },
-
-        message: [
-          "Lesson: " + meta.title,
-          "Subject: " + (meta.subject || "English"),
-          "Objective: " + (meta.objective || ""),
-
-          "Explain in detail in both Burmese and English.",
-
-          "Include:",
-          "1. Clear lesson objectives.",
-          "2. Detailed grammar explanations.",
-          "3. Grammar patterns and formulas.",
-          "4. Positive, negative and question forms.",
-          "5. Word order and sentence structures.",
-          "6. Vocabulary with Burmese meanings.",
-          "7. Many English examples with Burmese translations.",
-          "8. Common mistakes and corrections.",
-          "9. Real-life usage.",
-          "10. Exercises with different question types.",
-          "11. Speaking and writing practice."
-        ].join("\n")
+      const result = await Core.request("lesson", {
+        level: $("aea-level")?.value || Core.getLevel(),
+        topic: `${meta.title}. ${meta.topic}`,
+        previousLesson: meta.description || "",
+        lessonId: meta.id
       });
 
-      const answer =
-        response.answer ||
-        response.data?.answer ||
-        response.data?.content ||
-        response.content ||
-        "";
-
-      if (!answer) {
-        throw new Error("သင်ခန်းစာ မရရှိပါ။");
-      }
-
-      currentLesson = {
-        title: meta.title,
-        level: meta.levelName,
-        subject: meta.subject,
-        explanation: answer,
-        exercises: []
-      };
-
-      renderLesson(currentLesson);
-
+      renderLesson(result.answer || "Lesson content unavailable.");
       status("သင်ခန်းစာ အသင့်ဖြစ်ပါပြီ။");
 
-    } catch (error) {
-      console.error("Lesson error:", error);
-      status(error.message, true);
+      $("aea-lesson")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
 
+    } catch (error) {
+      status(error.message, true);
     } finally {
-      busy = false;
+      setBusy(false);
     }
   }
 
-  function renderLesson(lesson) {
-    const area = $("aea-lesson-area");
-    if (!area) return;
+  function renderLesson(answer) {
+    const el = $("aea-lesson");
+    if (!el) return;
 
-    area.innerHTML = `
-      <div class="aea-card">
-        <div class="aea-title">
-          ${escapeHTML(lesson.title)}
-        </div>
+    el.hidden = false;
 
-        <p class="aea-muted">
-          ${escapeHTML(lesson.level || "")}
-          ·
-          ${escapeHTML(lesson.subject || "")}
-        </p>
+    el.innerHTML = `
+      <h2>📖 ${Core.escapeHTML(currentLesson?.title || "AI Lesson")}</h2>
+      <div class="aea-answer">${Core.formatText(answer)}</div>
 
-        <div class="aea-content">
-          ${escapeHTML(lesson.explanation || "")}
-        </div>
+      <hr>
 
-        <div class="aea-section-title">
-          ကိုယ်တိုင်လေ့ကျင့်ကြည့်ပါ
-        </div>
+      <h3>✍️ Practice Your English</h3>
+      <p>AI သင်ခန်းစာထဲက လေ့ကျင့်ခန်းကို ဖြေဆိုပါ။</p>
 
-        <p class="aea-muted">
-          ဒီသင်ခန်းစာနဲ့ပတ်သက်ပြီး ကိုယ်တိုင်ရေးထားတဲ့
-          English ဝါကျ ၃ ကြောင်း သို့မဟုတ်
-          လေ့ကျင့်ခန်းအဖြေကို ထည့်ပါ။
-          AI က စစ်ဆေးပေးပါမယ်။
-        </p>
+      <textarea id="aea-student-answer"
+        rows="6"
+        placeholder="Write your answer here..."></textarea>
 
-        <textarea
-          id="aea-student-answer"
-          class="aea-field"
-          rows="5"
-          placeholder="Write your English answers here..."
-        ></textarea>
-
-        <button class="btn" id="aea-check-answer">
-          AI နဲ့ အဖြေစစ်မယ်
-        </button>
-
-        <div id="aea-feedback"></div>
-      </div>
+      <button data-aea-action="evaluate">Check My Answer</button>
+      <div id="aea-evaluation"></div>
     `;
-
-    $("aea-check-answer").onclick = evaluateAnswer;
-
-    area.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
   }
-
-  /* =====================================
-     ANSWER EVALUATION
-  ===================================== */
 
   async function evaluateAnswer() {
     if (busy || !currentLesson) return;
 
-    const input = $("aea-student-answer");
-    const feedbackArea = $("aea-feedback");
-    const button = $("aea-check-answer");
-
-    const answer = input.value.trim();
-
+    const answer = $("aea-student-answer")?.value.trim();
     if (!answer) {
-      feedbackArea.innerHTML = `
-        <div class="aea-error">
-          အဖြေကို အရင်ရေးပေးပါ။
-        </div>
-      `;
+      status("အဖြေကို အရင်ရေးပေးပါ။", true);
       return;
     }
 
-    busy = true;
-    button.disabled = true;
-
+    setBusy(true);
     status("AI က သင့်အဖြေကို စစ်ဆေးနေပါတယ်...");
 
     try {
-      const response = await callAI({
-        type: "evaluate",
-
-        level: currentLesson.level || profile().academyLevel || "Beginner",
-
+      const result = await Core.request("evaluate", {
         topic: currentLesson.title,
-
-        message: [
-          "Lesson: " + currentLesson.title,
-
-          "Student answer:",
-          answer,
-
-          "Evaluate the answer carefully.",
-          "Give a score from 0 to 100.",
-          "Explain mistakes in Burmese.",
-          "Provide corrected English examples.",
-          "Explain grammar and word order errors.",
-          "Clearly include the final score as Score: NN/100."
-        ].join("\n"),
-
-        studentProfile: {
-          level: profile().academyLevel || "Beginner",
-          weaknesses: profile().learningWeaknesses || []
-        }
+        question: currentLesson.topic,
+        answer,
+        expectedAnswer: currentLesson.description || ""
       });
 
-      const feedback =
-        response.answer ||
-        response.data?.answer ||
-        "အဖြေစစ်ဆေးမှု ပြီးပါပြီ။";
+      const text = result.answer || "";
+      const scoreMatch = text.match(/(?:score|အမှတ်)\s*[:：]?\s*(\d{1,3})\s*\/\s*100/i);
+      const score = scoreMatch ? Math.min(100, Number(scoreMatch[1])) : 0;
 
-      const scoreMatch = feedback.match(
-        /(?:score|ရမှတ်)\s*[:：-]?\s*(\d{1,3})\s*(?:\/\s*100|%)/i
-      );
-
-      const score = scoreMatch
-        ? Math.min(100, Number(scoreMatch[1]))
-        : 0;
-
-      const passed = !!scoreMatch && score >= 80;
-
-      feedbackArea.innerHTML = `
-        <div class="${passed ? "aea-result" : "aea-error"}">
-          <b>
-            ${passed
-              ? "ကောင်းပါတယ်! 🎉"
-              : "ထပ်လေ့ကျင့်ကြည့်ပါ။"}
-          </b>
-
-          ${
-            scoreMatch
-              ? `<div class="aea-title">${score}/100</div>`
-              : `<p class="aea-muted">ရမှတ်ကို အတည်မပြုနိုင်သေးပါ။</p>`
-          }
-
-          <div class="aea-content">
-            ${escapeHTML(feedback)}
-          </div>
+      const output = $("aea-evaluation");
+      output.innerHTML = `
+        <div class="aea-panel">
+          <h3>AI Feedback</h3>
+          ${scoreMatch ? `<h2>${score}/100</h2>` : ""}
+          <div class="aea-answer">${Core.formatText(text)}</div>
         </div>
       `;
 
-      if (passed && currentLessonMeta) {
-        await completeLessonOnce(currentLessonMeta);
+      if (score >= 80) {
+        await completeLessonOnce(currentLesson);
+        status("အောင်မြင်ပါတယ်။ သင်ခန်းစာပြီးမြောက်ပါပြီ။");
+      } else {
+        status("ထပ်မံလေ့ကျင့်ပါ။ 80 မှတ်ရမှ သင်ခန်းစာပြီးမြောက်ပါမယ်။");
       }
-
-      status("AI အဖြေစစ်ဆေးမှု ပြီးပါပြီ။");
 
     } catch (error) {
-      console.error("Evaluation error:", error);
-
-      feedbackArea.innerHTML = `
-        <div class="aea-error">
-          ${escapeHTML(error.message)}
-        </div>
-      `;
-
       status(error.message, true);
-
     } finally {
-      busy = false;
-
-      if ($("aea-check-answer")) {
-        $("aea-check-answer").disabled = false;
-      }
+      setBusy(false);
     }
   }
 
-  /* =====================================
-     ATOMIC LESSON COMPLETION + XP
-  ===================================== */
-
   async function completeLessonOnce(meta) {
-    const id = String(meta.lessonId || "");
+    const ref = userRef();
+    if (!ref) return;
 
-    if (!id) {
-      throw new Error("Lesson ID မရှိပါ။");
-    }
+    const lessonId = String(meta.id);
+    let newlyCompleted = false;
 
-    const ref = firestore();
+    await firebase.firestore().runTransaction(async transaction => {
+      const doc = await transaction.get(ref);
+      const data = doc.exists ? doc.data() : {};
 
-    const result = await window.db.runTransaction(async transaction => {
-      const snapshot = await transaction.get(ref);
-      const data = snapshot.exists ? snapshot.data() || {} : {};
-
-      const existingIds = Array.isArray(data.aiCompletedLessonIds)
-        ? data.aiCompletedLessonIds.map(String)
+      const ids = Array.isArray(data.aiCompletedLessonIds)
+        ? data.aiCompletedLessonIds
         : [];
 
-      // Already completed: do not add XP again.
-      if (existingIds.includes(id)) {
-        return {
-          alreadyCompleted: true,
-          xp: Number(data.xp || 0),
-          lessons: Number(data.aiLessonsCompleted || 0),
-          ids: existingIds
-        };
+      if (ids.includes(lessonId)) {
+        completedIds = ids;
+        return;
       }
 
-      const nextIds = [...existingIds, id];
-
-      const nextXP = Number(data.xp || 0) + 20;
-      const nextCount = Number(data.aiLessonsCompleted || 0) + 1;
+      const nextIds = [...ids, lessonId];
 
       transaction.set(ref, {
         aiCompletedLessonIds: nextIds,
-        aiLessonsCompleted: nextCount,
-        xp: nextXP,
-
-        lastLessonTitle: meta.title || "",
-        lastLessonScore: 80,
-        lastLessonPassed: true,
-
-        lastLessonDate:
-          firebase.firestore.FieldValue.serverTimestamp()
+        aiLessonsCompleted: nextIds.length,
+        lastCompletedLesson: {
+          id: lessonId,
+          title: meta.title || "",
+          completedAt: new Date().toISOString()
+        }
       }, { merge: true });
 
-      return {
-        alreadyCompleted: false,
-        xp: nextXP,
-        lessons: nextCount,
-        ids: nextIds
-      };
+      completedIds = nextIds;
+      newlyCompleted = true;
     });
 
-    completedLessonIds = result.ids;
-
-    const p = profile();
-
-    p.aiCompletedLessonIds = result.ids;
-    p.aiLessonsCompleted = result.lessons;
-    p.xp = result.xp;
-
-    window.profile = p;
-
-    if (typeof window.renderProfile === "function") {
-      window.renderProfile();
+    if (newlyCompleted) {
+      if (typeof window.addXP === "function") {
+        await window.addXP(20, true);
+      }
     }
 
     renderRoadmap();
-
-    if (result.alreadyCompleted) {
-      $("aea-feedback").insertAdjacentHTML(
-        "beforeend",
-        `
-          <p class="aea-muted">
-            ဒီသင်ခန်းစာကို အရင်က ပြီးမြောက်ထားပြီးဖြစ်လို့
-            XP ထပ်မတိုးပါ။
-          </p>
-        `
-      );
-
-      return;
-    }
-
-    $("aea-feedback").insertAdjacentHTML(
-      "beforeend",
-      `
-        <p class="aea-result">
-          သင်ခန်းစာပြီးမြောက်ပါပြီ။
-          XP +20 ရရှိပါပြီ။
-          နောက်သင်ခန်းစာ ဖွင့်နိုင်ပါပြီ။
-        </p>
-      `
-    );
+    renderProgress(completedIds.length);
   }
-
-  /* =====================================
-     PLACEMENT TEST
-  ===================================== */
 
   async function startPlacement() {
     if (busy) return;
 
-    const button = $("aea-placement-btn");
-    if (!button) return;
-
-    busy = true;
-    button.disabled = true;
-
-    status("Placement Test ဖန်တီးနေပါတယ်...");
+    setBusy(true);
+    status("AI က Placement Test ဖန်တီးနေပါတယ်...");
 
     try {
-      const response = await callAI({
-        type: "placement",
-        level: "Beginner to Advanced",
-
-        message: [
-          "Create a comprehensive English placement test.",
-          "Include grammar, vocabulary, sentence structure and usage.",
-          "Create 20 multiple-choice questions.",
-          "Each question must have four options.",
-          "Include the correctAnswer for every question.",
-          "Return valid JSON with a questions array.",
-          "Each question must have question, options and correctAnswer."
-        ].join("\n")
-      });
-
-      let data = response.data || response;
-
-      if (!Array.isArray(data.questions) && response.answer) {
-        data = parseJSON(response.answer);
-      }
+      const result = await Core.request("placement", {});
+      const data = result.data || JSON.parse(result.answer || "{}");
 
       placementQuestions = Array.isArray(data.questions)
         ? data.questions
         : [];
 
       if (!placementQuestions.length) {
-        throw new Error("Placement မေးခွန်း မရရှိပါ။");
+        throw new Error("Placement questions မရရှိပါ။");
       }
 
       renderPlacement();
-
-      status("မေးခွန်းများ အသင့်ဖြစ်ပါပြီ။");
+      status("Placement Test အသင့်ဖြစ်ပါပြီ။");
 
     } catch (error) {
-      console.error("Placement error:", error);
       status(error.message, true);
-
     } finally {
-      busy = false;
-      button.disabled = false;
+      setBusy(false);
     }
   }
 
   function renderPlacement() {
-    let html = `
-      <div class="aea-card" id="aea-placement-area">
-        <div class="aea-title">
-          English Placement Test
-        </div>
+    const el = $("aea-placement");
+    if (!el) return;
 
-        <p class="aea-muted">
-          မေးခွန်းများကို ဖြေဆိုပြီး Submit လုပ်ပါ။
-        </p>
+    el.hidden = false;
+
+    let html = `
+      <h2>📝 AI Placement Test</h2>
+      <p>မေးခွန်းအားလုံးကို ဖြေဆိုပြီး Submit လုပ်ပါ။</p>
+      <form id="aea-placement-form">
     `;
 
-    placementQuestions.forEach((question, index) => {
+    placementQuestions.forEach((q, index) => {
       html += `
-        <div class="aea-unit">
-          <b>
-            ${index + 1}. ${escapeHTML(question.question)}
-          </b>
-
-          ${(question.options || []).map(option => `
-            <label class="aea-placement-option">
-              <input
-                type="radio"
-                name="aea-place-${index}"
-                value="${escapeHTML(option)}"
-              >
-
-              ${escapeHTML(option)}
+        <div class="aea-question">
+          <strong>${index + 1}. ${Core.escapeHTML(q.question)}</strong>
+          ${(q.options || []).map(option => `
+            <label>
+              <input type="radio"
+                name="aea-q-${index}"
+                value="${Core.escapeHTML(option)}">
+              ${Core.escapeHTML(option)}
             </label>
           `).join("")}
         </div>
@@ -1176,174 +576,104 @@
     });
 
     html += `
-        <button class="btn" id="aea-submit-placement">
-          အဖြေတင်မယ်
-        </button>
-
-        <div id="aea-placement-result"></div>
-      </div>
+        <button type="submit">Submit Placement Test</button>
+      </form>
+      <div id="aea-placement-result"></div>
     `;
 
-    $("aea-lesson-area").innerHTML = html;
+    el.innerHTML = html;
 
-    $("aea-submit-placement").onclick = submitPlacement;
+    $("aea-placement-form").addEventListener("submit", submitPlacement);
   }
 
-  async function submitPlacement() {
-    const button = $("aea-submit-placement");
-    const resultArea = $("aea-placement-result");
+  async function submitPlacement(event) {
+    event.preventDefault();
+    if (busy) return;
 
-    if (!button || button.disabled) return;
-
-    const answers = placementQuestions.map((question, index) => {
-      const selected = document.querySelector(
-        `input[name="aea-place-${index}"]:checked`
-      );
-
-      return {
-        question: question.question,
-        selected: selected ? selected.value : null,
-        correct: question.correctAnswer
-      };
+    const form = event.currentTarget;
+    const answers = placementQuestions.map((q, index) => {
+      return form.querySelector(
+        `input[name="aea-q-${index}"]:checked`
+      )?.value || "";
     });
 
-    if (answers.some(answer => answer.selected === null)) {
-      resultArea.innerHTML = `
-        <div class="aea-error">
-          မေးခွန်းအားလုံး ဖြေဆိုပါ။
-        </div>
-      `;
+    if (answers.some(answer => !answer)) {
+      status("မေးခွန်းအားလုံး ဖြေဆိုပေးပါ။", true);
       return;
     }
 
-    button.disabled = true;
+    setBusy(true);
+    status("သင့်အဖြေတွေကို စစ်ဆေးနေပါတယ်...");
 
     try {
-      // Calculate the score from the answer key.
-      let correctCount = 0;
-      let hasAnswerKey = true;
-
-      answers.forEach(answer => {
-        if (answer.correct === undefined || answer.correct === null) {
-          hasAnswerKey = false;
-          return;
-        }
-
-        if (
-          String(answer.selected).trim().toLowerCase() ===
-          String(answer.correct).trim().toLowerCase()
-        ) {
-          correctCount++;
-        }
-      });
-
-      if (!hasAnswerKey) {
-        throw new Error(
-          "Placement မေးခွန်းများတွင် အဖြေမှန် မပါဝင်ပါ။ Test အသစ်ပြန်လုပ်ပါ။"
-        );
-      }
+      const correct = placementQuestions.filter((q, index) =>
+        String(q.correctAnswer).trim().toLowerCase() ===
+        String(answers[index]).trim().toLowerCase()
+      ).length;
 
       const score = Math.round(
-        correctCount / placementQuestions.length * 100
+        correct / placementQuestions.length * 100
       );
 
-      const level = score >= 90
-        ? "Advanced"
-        : score >= 75
-          ? "Upper Intermediate"
-          : score >= 60
-            ? "Intermediate"
-            : score >= 40
-              ? "Elementary"
-              : "Beginner";
+      let level = "Beginner A1";
+      if (score >= 90) level = "Advanced C1";
+      else if (score >= 75) level = "Upper Intermediate B2";
+      else if (score >= 55) level = "Intermediate B1";
+      else if (score >= 35) level = "Elementary A2";
 
-      const evaluation = await callAI({
-        type: "evaluate",
-        topic: "English Placement Test",
+      const ref = userRef();
 
-        message: [
-          "The student's placement test has been scored.",
-          "Score: " + score + "/100",
-          "Correct answers: " + correctCount,
-          "Total questions: " + placementQuestions.length,
-          "Recommended level: " + level,
-          "Explain the student's level in Burmese.",
-          "Give recommendations for improvement."
-        ].join("\n"),
-
-        studentProfile: {
+      if (ref) {
+        await ref.set({
+          academyLevel: level,
           placementScore: score,
-          recommendedLevel: level
-        }
-      });
-
-      const explanation =
-        evaluation.answer ||
-        evaluation.data?.answer ||
-        "သင့်အဖြေများကို အခြေခံပြီး အဆင့်သတ်မှတ်ထားပါတယ်။";
-
-      await firestore().set({
-        academyLevel: level,
-        placementScore: score,
-        placementCompleted: true
-      }, { merge: true });
-
-      profile().academyLevel = level;
-      profile().placementScore = score;
-      profile().placementCompleted = true;
-
-      window.profile = profile();
-
-      $("aea-level").value = level;
-
-      $("aea-level-status").textContent =
-        "သတ်မှတ်ထားသောအဆင့် — " + level;
-
-      if (typeof window.renderProfile === "function") {
-        window.renderProfile();
+          placementCompleted: true,
+          placementUpdatedAt:
+            firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
       }
 
-      resultArea.innerHTML = `
-        <div class="aea-result">
-          <div class="aea-title">
-            ${escapeHTML(level)}
-          </div>
+      if (window.profile) {
+        window.profile.academyLevel = level;
+        window.profile.placementScore = score;
+        window.profile.placementCompleted = true;
+      }
 
-          <div class="aea-title">
-            ${score}/100
-          </div>
+      if ($("aea-level")) $("aea-level").value = level;
 
-          <div class="aea-content">
-            ${escapeHTML(explanation)}
-          </div>
-
-          <button class="btn" id="aea-placement-course">
-            ဒီအဆင့်နဲ့ Course ဖန်တီးမယ်
+      $("aea-placement-result").innerHTML = `
+        <div class="aea-panel">
+          <h3>Placement Result</h3>
+          <h2>${score}/100</h2>
+          <p>Your estimated level: <strong>${Core.escapeHTML(level)}</strong></p>
+          <p>သင့်အဆင့်အလိုက် သင်ရိုးအသစ် ဖန်တီးနိုင်ပါပြီ။</p>
+          <button type="button" data-aea-action="roadmap">
+            Generate My Course
           </button>
         </div>
       `;
 
-      $("aea-placement-course").onclick = generateRoadmap;
-
       status("Placement Test ပြီးပါပြီ။");
 
     } catch (error) {
-      console.error("Placement submission:", error);
-
-      resultArea.innerHTML = `
-        <div class="aea-error">
-          ${escapeHTML(error.message)}
-        </div>
-      `;
-
+      status(error.message, true);
     } finally {
-      button.disabled = false;
+      setBusy(false);
     }
   }
 
-  /* =====================================
-     PUBLIC API
-  ===================================== */
+  document.addEventListener("click", event => {
+    const button = event.target.closest("[data-aea-action]");
+    if (!button || button.disabled) return;
+
+    const action = button.dataset.aeaAction;
+
+    if (action === "roadmap") generateRoadmap();
+    if (action === "load") loadRoadmap();
+    if (action === "placement") startPlacement();
+    if (action === "lesson") generateLesson(button.dataset.lessonId);
+    if (action === "evaluate") evaluateAnswer();
+  });
 
   window.AEA = {
     init: initialize,
@@ -1351,18 +681,12 @@
     loadRoadmap,
     generateLesson,
     startPlacement,
-    renderRoadmap,
-    evaluateAnswer
+    renderRoadmap
   };
-
-  /* =====================================
-     FIRST INITIALIZATION
-  ===================================== */
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initialize);
   } else {
     initialize();
   }
-
 })();
