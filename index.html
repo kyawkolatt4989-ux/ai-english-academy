@@ -29,13 +29,9 @@
   --shadow:0 8px 28px rgba(30,50,90,.06);
 }
 
-* {
-  box-sizing:border-box;
-}
+* { box-sizing:border-box; }
 
-html {
-  scroll-behavior:smooth;
-}
+html { scroll-behavior:smooth; }
 
 body {
   margin:0;
@@ -46,22 +42,10 @@ body {
   line-height:1.7;
 }
 
-button,input,textarea,select {
-  font:inherit;
-}
-
-button {
-  cursor:pointer;
-}
-
-button:disabled {
-  opacity:.55;
-  cursor:not-allowed;
-}
-
-.hidden {
-  display:none !important;
-}
+button,input,textarea,select { font:inherit; }
+button { cursor:pointer; }
+button:disabled { opacity:.55; cursor:not-allowed; }
+.hidden { display:none !important; }
 
 .topbar {
   height:70px;
@@ -76,11 +60,7 @@ button:disabled {
   border-bottom:1px solid var(--border);
 }
 
-.brand {
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
+.brand { display:flex; align-items:center; gap:12px; }
 
 .brand-logo {
   width:42px;
@@ -94,22 +74,10 @@ button:disabled {
   background:linear-gradient(135deg,#3157d5,#6d8bff);
 }
 
-.brand strong {
-  display:block;
-  font-size:16px;
-}
+.brand strong { display:block; font-size:16px; }
+.brand small { display:block; color:var(--muted); font-size:11px; }
 
-.brand small {
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-}
-
-.top-actions {
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
+.top-actions { display:flex; align-items:center; gap:12px; }
 
 .xp-badge {
   background:#fff5dc;
@@ -137,39 +105,13 @@ button:disabled {
   transition:.2s;
 }
 
-.btn:hover {
-  transform:translateY(-1px);
-}
-
-.btn-primary {
-  background:var(--primary);
-  color:#fff;
-}
-
-.btn-primary:hover {
-  background:var(--primary-dark);
-}
-
-.btn-outline {
-  background:#fff;
-  border:1px solid var(--border);
-  color:var(--text);
-}
-
-.btn-success {
-  background:var(--success);
-  color:#fff;
-}
-
-.btn-google {
-  background:#fff;
-  border:1px solid var(--border);
-  color:#333;
-}
-
-.full {
-  width:100%;
-}
+.btn:hover { transform:translateY(-1px); }
+.btn-primary { background:var(--primary); color:#fff; }
+.btn-primary:hover { background:var(--primary-dark); }
+.btn-outline { background:#fff; border:1px solid var(--border); color:var(--text); }
+.btn-success { background:var(--success); color:#fff; }
+.btn-google { background:#fff; border:1px solid var(--border); color:#333; }
+.full { width:100%; }
 
 .text-btn {
   border:0;
@@ -214,16 +156,8 @@ button:disabled {
   margin:auto;
 }
 
-.auth-card h1 {
-  text-align:center;
-  font-size:23px;
-  margin:15px 0 5px;
-}
-
-.auth-card>p {
-  text-align:center;
-  color:var(--muted);
-}
+.auth-card h1 { text-align:center; font-size:23px; margin:15px 0 5px; }
+.auth-card>p { text-align:center; color:var(--muted); }
 
 .auth-tabs {
   display:flex;
@@ -249,11 +183,7 @@ button:disabled {
   box-shadow:0 2px 8px #0000000c;
 }
 
-label {
-  display:block;
-  font-weight:600;
-  margin:13px 0 6px;
-}
+label { display:block; font-weight:600; margin:13px 0 6px; }
 
 input,textarea,select {
   width:100%;
@@ -270,19 +200,10 @@ input:focus,textarea:focus,select:focus {
   box-shadow:0 0 0 3px #3157d51a;
 }
 
-.auth-card .btn {
-  margin-top:14px;
-}
+.auth-card .btn { margin-top:14px; }
+.error-text { color:var(--danger); font-size:13px; }
 
-.error-text {
-  color:var(--danger);
-  font-size:13px;
-}
-
-.app-shell {
-  min-height:calc(100vh - 70px);
-  display:flex;
-}
+.app-shell { min-height:calc(100vh - 70px); display:flex; }
 
 .sidebar {
   width:245px;
@@ -314,21 +235,10 @@ input:focus,textarea:focus,select:focus {
   font-size:18px;
 }
 
-.sidebar-user strong,
-.sidebar-user small {
-  display:block;
-}
+.sidebar-user strong,.sidebar-user small { display:block; }
+.sidebar-user small { color:var(--muted); }
 
-.sidebar-user small {
-  color:var(--muted);
-}
-
-.side-nav {
-  display:flex;
-  flex-direction:column;
-  gap:5px;
-  margin-top:20px;
-}
+.side-nav { display:flex; flex-direction:column; gap:5px; margin-top:20px; }
 
 .nav-item {
   border:0;
@@ -344,19 +254,14 @@ input:focus,textarea:focus,select:focus {
   width:100%;
 }
 
-.nav-item span {
-  font-size:18px;
-}
+.nav-item span { font-size:18px; }
 
-.nav-item:hover,
-.nav-item.active {
+.nav-item:hover,.nav-item.active {
   color:var(--primary);
   background:var(--primary-light);
 }
 
-.sidebar-bottom {
-  margin-top:auto;
-}
+.sidebar-bottom { margin-top:auto; }
 
 .sidebar-xp {
   display:flex;
@@ -367,9 +272,7 @@ input:focus,textarea:focus,select:focus {
   margin-bottom:12px;
 }
 
-.logout-link {
-  color:var(--danger);
-}
+.logout-link { color:var(--danger); }
 
 .main-content {
   flex:1;
@@ -379,28 +282,16 @@ input:focus,textarea:focus,select:focus {
   padding:30px;
 }
 
-.page {
-  animation:fadeIn .25s ease;
-}
+.page { animation:fadeIn .25s ease; }
 
 @keyframes fadeIn {
   from {opacity:0;transform:translateY(5px)}
   to {opacity:1;transform:translateY(0)}
 }
 
-.page-heading {
-  margin-bottom:24px;
-}
-
-.page-heading h1 {
-  font-size:29px;
-  margin:5px 0;
-}
-
-.page-heading p {
-  color:var(--muted);
-  margin:0;
-}
+.page-heading { margin-bottom:24px; }
+.page-heading h1 { font-size:29px; margin:5px 0; }
+.page-heading p { color:var(--muted); margin:0; }
 
 .eyebrow {
   color:var(--primary);
@@ -429,29 +320,11 @@ input:focus,textarea:focus,select:focus {
   overflow:hidden;
 }
 
-.welcome-banner .eyebrow {
-  color:#d8e2ff;
-}
-
-.welcome-banner h1 {
-  font-size:27px;
-  margin:8px 0;
-}
-
-.welcome-banner p {
-  color:#e0e8ff;
-}
-
-.welcome-art {
-  font-size:80px;
-  padding:10px;
-}
-
-.welcome-banner .btn {
-  background:white;
-  color:var(--primary);
-  margin-top:10px;
-}
+.welcome-banner .eyebrow { color:#d8e2ff; }
+.welcome-banner h1 { font-size:27px; margin:8px 0; }
+.welcome-banner p { color:#e0e8ff; }
+.welcome-art { font-size:80px; padding:10px; }
+.welcome-banner .btn { background:white; color:var(--primary); margin-top:10px; }
 
 .stats-grid {
   display:grid;
@@ -470,23 +343,10 @@ input:focus,textarea:focus,select:focus {
   gap:14px;
 }
 
-.stat-card>span {
-  font-size:27px;
-}
-
-.stat-card small,
-.stat-card strong {
-  display:block;
-}
-
-.stat-card small {
-  color:var(--muted);
-}
-
-.stat-card strong {
-  font-size:21px;
-  margin-top:3px;
-}
+.stat-card>span { font-size:27px; }
+.stat-card small,.stat-card strong { display:block; }
+.stat-card small { color:var(--muted); }
+.stat-card strong { font-size:21px; margin-top:3px; }
 
 .section-heading {
   display:flex;
@@ -495,21 +355,10 @@ input:focus,textarea:focus,select:focus {
   margin:28px 0 15px;
 }
 
-.section-heading h2 {
-  margin:0;
-  font-size:19px;
-}
+.section-heading h2 { margin:0; font-size:19px; }
+.section-heading p { color:var(--muted); margin:3px 0; }
 
-.section-heading p {
-  color:var(--muted);
-  margin:3px 0;
-}
-
-.progress-info {
-  display:flex;
-  justify-content:space-between;
-  margin-bottom:12px;
-}
+.progress-info { display:flex; justify-content:space-between; margin-bottom:12px; }
 
 .progress-track {
   height:11px;
@@ -547,18 +396,9 @@ input:focus,textarea:focus,select:focus {
   box-shadow:var(--shadow);
 }
 
-.feature-icon {
-  font-size:32px;
-}
-
-.feature-card h3 {
-  margin:10px 0 5px;
-}
-
-.feature-card p {
-  color:var(--muted);
-  margin:0;
-}
+.feature-icon { font-size:32px; }
+.feature-card h3 { margin:10px 0 5px; }
+.feature-card p { color:var(--muted); margin:0; }
 
 .course-intro {
   display:flex;
@@ -567,34 +407,13 @@ input:focus,textarea:focus,select:focus {
   background:linear-gradient(120deg,#fff,#f0f4ff);
 }
 
-.course-intro-icon {
-  font-size:45px;
-}
+.course-intro-icon { font-size:45px; }
+.course-intro h2 { margin:0 0 5px; }
+.course-intro p { color:var(--muted); margin:0; }
 
-.course-intro h2 {
-  margin:0 0 5px;
-}
-
-.course-intro p {
-  color:var(--muted);
-  margin:0;
-}
-
-.speaking-card {
-  max-width:800px;
-  text-align:center;
-  padding:35px;
-}
-
-.speaking-icon {
-  font-size:55px;
-}
-
-.speak-phrase {
-  font-size:23px;
-  font-weight:700;
-  margin:25px 0;
-}
+.speaking-card { max-width:800px; text-align:center; padding:35px; }
+.speaking-icon { font-size:55px; }
+.speak-phrase { font-size:23px; font-weight:700; margin:25px 0; }
 
 .speaking-actions {
   display:flex;
@@ -611,32 +430,10 @@ input:focus,textarea:focus,select:focus {
   text-align:left;
 }
 
-.game-header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
+.game-header { display:flex; align-items:center; justify-content:space-between; }
+.game-choice { display:block; margin:10px 0; text-align:left; }
 
-.game-choice {
-  display:block;
-  margin:10px 0;
-  text-align:left;
-}
-
-.match-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
-}
-
-.match-grid button.selected {
-  border-color:var(--primary);
-  background:var(--primary-light);
-}
-
-.chat-card {
-  max-width:900px;
-}
+.chat-card { max-width:900px; }
 
 .chat-messages {
   height:390px;
@@ -655,16 +452,8 @@ input:focus,textarea:focus,select:focus {
   overflow-wrap:anywhere;
 }
 
-.chat-message.assistant {
-  background:white;
-  border:1px solid var(--border);
-}
-
-.chat-message.user {
-  background:var(--primary);
-  color:white;
-  margin-left:auto;
-}
+.chat-message.assistant { background:white; border:1px solid var(--border); }
+.chat-message.user { background:var(--primary); color:white; margin-left:auto; }
 
 .chat-input-area {
   display:flex;
@@ -673,23 +462,12 @@ input:focus,textarea:focus,select:focus {
   align-items:flex-end;
 }
 
-.chat-input-area textarea {
-  flex:1;
-  resize:vertical;
-}
+.chat-input-area textarea { flex:1; resize:vertical; }
 
-.community-posts {
-  margin-top:20px;
-}
+.community-posts { margin-top:20px; }
+.community-post small { display:block; color:var(--muted); }
 
-.community-post small {
-  display:block;
-  color:var(--muted);
-}
-
-.profile-card {
-  max-width:600px;
-}
+.profile-card { max-width:600px; }
 
 .profile-avatar {
   width:75px;
@@ -710,132 +488,54 @@ input:focus,textarea:focus,select:focus {
   margin:22px 0;
 }
 
-.profile-details div {
-  background:#f6f8fc;
-  border-radius:12px;
-  padding:12px;
-}
+.profile-details div { background:#f6f8fc; border-radius:12px; padding:12px; }
+.profile-details span,.profile-details strong { display:block; }
+.profile-details span { color:var(--muted); font-size:12px; }
+.profile-details strong { margin-top:5px; }
 
-.profile-details span,
-.profile-details strong {
-  display:block;
-}
-
-.profile-details span {
-  color:var(--muted);
-  font-size:12px;
-}
-
-.profile-details strong {
-  margin-top:5px;
-}
-
-.app-footer {
-  text-align:center;
-  padding:20px;
-  color:var(--muted);
-  font-size:12px;
-}
+.app-footer { text-align:center; padding:20px; color:var(--muted); font-size:12px; }
 
 @media(max-width:900px) {
-  .sidebar {
-    width:205px;
-  }
-  .main-content {
-    padding:22px;
-  }
+  .sidebar { width:205px; }
+  .main-content { padding:22px; }
 }
 
 @media(max-width:650px) {
-  .topbar {
-    height:62px;
-    padding:0 13px;
-  }
-  .brand-logo {
-    width:36px;
-    height:36px;
-  }
-  .brand strong {
-    font-size:13px;
-  }
-  .brand small {
-    font-size:10px;
-  }
-  .top-actions {
-    gap:6px;
-  }
-  .top-actions .btn {
-    padding:8px;
-    font-size:11px;
-  }
-  .app-shell {
-    display:block;
-  }
+  .topbar { height:62px; padding:0 13px; }
+  .brand-logo { width:36px; height:36px; }
+  .brand strong { font-size:13px; }
+  .brand small { font-size:10px; }
+  .top-actions { gap:6px; }
+  .top-actions .btn { padding:8px; font-size:11px; }
+  .app-shell { display:block; }
   .sidebar {
     width:100%;
     border-right:0;
     border-bottom:1px solid var(--border);
     padding:8px;
   }
-  .sidebar-user,
-  .sidebar-bottom {
-    display:none;
-  }
-  .side-nav {
-    flex-direction:row;
-    overflow-x:auto;
-    margin:0;
-    gap:5px;
-  }
-  .nav-item {
-    width:auto;
-    flex-shrink:0;
-    padding:9px 12px;
-    font-size:12px;
-  }
-  .nav-item span {
-    font-size:15px;
-  }
-  .main-content {
-    padding:17px 13px;
-  }
-  .welcome-banner {
-    padding:22px;
-  }
-  .welcome-banner h1 {
-    font-size:21px;
-  }
-  .welcome-art {
-    font-size:48px;
-  }
-  .stats-grid {
-    grid-template-columns:1fr;
-    gap:9px;
-  }
-  .feature-grid {
-    grid-template-columns:1fr;
-  }
-  .page-heading h1 {
-    font-size:23px;
-  }
-  .auth-card {
-    padding:25px 20px;
-  }
-  .chat-input-area {
-    flex-direction:column;
-  }
-  .chat-input-area button {
-    width:100%;
-  }
-  .profile-details {
-    grid-template-columns:1fr;
-  }
-  .speaking-card {
-    padding:22px 15px;
-  }
+  .sidebar-user,.sidebar-bottom { display:none; }
+  .side-nav { flex-direction:row; overflow-x:auto; margin:0; gap:5px; }
+  .nav-item { width:auto; flex-shrink:0; padding:9px 12px; font-size:12px; }
+  .nav-item span { font-size:15px; }
+  .main-content { padding:17px 13px; }
+  .welcome-banner { padding:22px; }
+  .welcome-banner h1 { font-size:21px; }
+  .welcome-art { font-size:48px; }
+  .stats-grid { grid-template-columns:1fr; gap:9px; }
+  .feature-grid { grid-template-columns:1fr; }
+  .page-heading h1 { font-size:23px; }
+  .auth-card { padding:25px 20px; }
+  .chat-input-area { flex-direction:column; }
+  .chat-input-area button { width:100%; }
+  .profile-details { grid-template-columns:1fr; }
+  .speaking-card { padding:22px 15px; }
 }
 </style>
 </head>
+
+<body>
+
 <header class="topbar">
   <div class="brand">
     <div class="brand-logo">A</div>
@@ -918,7 +618,6 @@ input:focus,textarea:focus,select:focus {
 
   <main class="main-content">
 
-    <!-- HOME -->
     <section id="page-home" class="page">
       <div class="welcome-banner">
         <div>
@@ -956,7 +655,6 @@ input:focus,textarea:focus,select:focus {
       </div>
     </section>
 
-    <!-- AI COURSE -->
     <section id="page-lessons" class="page hidden">
       <div class="page-heading">
         <div class="eyebrow">PERSONALIZED LEARNING</div>
@@ -971,7 +669,6 @@ input:focus,textarea:focus,select:focus {
       <div id="lessonList" class="hidden"></div>
     </section>
 
-    <!-- SPEAKING -->
     <section id="page-speaking" class="page hidden">
       <div class="page-heading"><div class="eyebrow">SPEAKING & LISTENING</div><h1>Speaking Practice</h1><p>Listen, Speak and Improve your pronunciation.</p></div>
       <div class="card speaking-card">
@@ -990,7 +687,6 @@ input:focus,textarea:focus,select:focus {
       </div>
     </section>
 
-    <!-- GAMES -->
     <section id="page-games" class="page hidden">
       <div class="page-heading"><div class="eyebrow">PRACTICE WITH FUN</div><h1>English Learning Games</h1><p>လေ့ကျင့်ရင်း သင်ယူပါ။</p></div>
       <div class="feature-grid">
@@ -1006,9 +702,12 @@ input:focus,textarea:focus,select:focus {
       </div>
     </section>
 
-    <!-- AI TEACHER -->
     <section id="page-teacher" class="page hidden">
-      <div class="page-heading"><div class="eyebrow">YOUR PERSONAL AI TEACHER</div><h1>AI English Teacher</h1><p>Grammar, Vocabulary, Translation နဲ့ English မေးခွန်းတွေကို မေးနိုင်ပါတယ်။</p></div>
+      <div class="page-heading">
+        <div class="eyebrow">YOUR PERSONAL AI TEACHER</div>
+        <h1>AI English Teacher</h1>
+        <p>Grammar, Vocabulary, Translation နဲ့ English မေးခွန်းတွေကို မေးနိုင်ပါတယ်။ သင့်ရဲ့ သင်ယူမှုမှတ်တမ်းကိုလည်း အသုံးပြုပါမယ်။</p>
+      </div>
       <div class="card chat-card">
         <div id="chatMessages" class="chat-messages">
           <div class="chat-message assistant">မင်္ဂလာပါ။ ကျွန်တော်က သင့်ရဲ့ AI English Teacher ပါ။ ဘာကို လေ့လာချင်ပါသလဲ။</div>
@@ -1017,10 +716,13 @@ input:focus,textarea:focus,select:focus {
           <textarea id="chatInput" rows="2" placeholder="Ask your English question..."></textarea>
           <button class="btn btn-primary" id="chatSend" onclick="sendTeacherMessage()">Send ➤</button>
         </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap">
+          <small style="color:var(--muted)">သင့်စကားပြောမှတ်တမ်းကို သင့်အကောင့်ထဲမှာ သိမ်းထားပါမယ်။</small>
+          <button class="text-btn" type="button" onclick="clearTeacherHistory()">Clear Chat History</button>
+        </div>
       </div>
     </section>
 
-    <!-- COMMUNITY -->
     <section id="page-community" class="page hidden">
       <div class="page-heading"><div class="eyebrow">LEARN TOGETHER</div><h1>Student Community</h1><p>အခြားကျောင်းသားတွေနဲ့ အတွေ့အကြုံမျှဝေပါ။</p></div>
       <div class="card">
@@ -1031,7 +733,6 @@ input:focus,textarea:focus,select:focus {
       <div id="communityPosts" class="community-posts"></div>
     </section>
 
-    <!-- PARENT -->
     <section id="page-parent" class="page hidden">
       <div class="page-heading"><div class="eyebrow">LEARNING REPORT</div><h1>Parent Dashboard</h1><p>သင်ယူမှုတိုးတက်မှုကို ကြည့်ရှုနိုင်ပါတယ်။</p></div>
       <div class="card">
@@ -1044,7 +745,6 @@ input:focus,textarea:focus,select:focus {
       </div>
     </section>
 
-    <!-- PROFILE -->
     <section id="page-profile" class="page hidden">
       <div class="page-heading"><div class="eyebrow">YOUR ACCOUNT</div><h1>My Profile</h1><p>သင့်အကောင့်နဲ့ သင်ယူမှုအချက်အလက်များ။</p></div>
       <div class="card profile-card">
@@ -1075,12 +775,11 @@ input:focus,textarea:focus,select:focus {
 "use strict";
 
 /* =====================================
-   AI ENGLISH ACADEMY
    FIREBASE CONFIGURATION
 ===================================== */
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAGhGEM3H0sU9ZgMp7tbk4mJqETWySwJmc",
+  apiKey: "AIzaSyAGhGEM3H0s9U9ZgMp7tbk4mJqETWySwJmc",
   authDomain: "mytunebox-af0e9.firebaseapp.com",
   projectId: "mytunebox-af0e9",
   storageBucket: "mytunebox-af0e9.firebasestorage.app",
@@ -1089,7 +788,7 @@ const firebaseConfig = {
 };
 
 const AI_API =
-  "https://ai-english-academy-new.kyawkolatt179822.workers.dev/ask";
+  "https://ai-english-academy-new.kyawkolatt4989-ux.workers.dev/ask";
 
 firebase.initializeApp(firebaseConfig);
 
@@ -1103,6 +802,12 @@ let user = null;
 let profile = {};
 let currentPage = "home";
 let isSending = false;
+let chatHistoryLoadedFor = null;
+
+window.auth = auth;
+window.db = db;
+window.user = null;
+window.profile = profile;
 
 /* =====================================
    GENERAL HELPERS
@@ -1232,9 +937,13 @@ auth.getRedirectResult().catch(error => {
 
 auth.onAuthStateChanged(async currentUser => {
   user = currentUser;
+  window.user = currentUser;
 
   if (!user) {
     profile = {};
+    window.profile = profile;
+    chatHistoryLoadedFor = null;
+
     el("authScreen").classList.remove("hidden");
     el("appScreen").classList.add("hidden");
     return;
@@ -1242,6 +951,7 @@ auth.onAuthStateChanged(async currentUser => {
 
   try {
     await loadUserProfile();
+
     el("authScreen").classList.add("hidden");
     el("appScreen").classList.remove("hidden");
 
@@ -1254,6 +964,8 @@ auth.onAuthStateChanged(async currentUser => {
     }
 
     loadCommunityPosts();
+    await restoreTeacherHistory();
+
   } catch (error) {
     console.error("Profile loading:", error);
     alert("Account data loading error: " + error.message);
@@ -1361,6 +1073,7 @@ async function saveProfile() {
     }, { merge: true });
 
     profile.displayName = name;
+    window.profile = profile;
     renderProfile();
 
     alert("Profile saved successfully.");
@@ -1384,6 +1097,7 @@ async function addXP(amount) {
     xp: profile.xp
   }, { merge: true });
 
+  window.profile = profile;
   renderProfile();
 }
 
@@ -1428,18 +1142,33 @@ function go(page) {
 
   if (page === "community") loadCommunityPosts();
   if (page === "profile") renderProfile();
+  if (page === "teacher") restoreTeacherHistory();
 }
 
 /* =====================================
-   AI TEACHER
+   AI TEACHER — FIREBASE MEMORY
 ===================================== */
+
+const TEACHER_COLLECTION = "ai_teacher_messages";
+const TEACHER_HISTORY_LIMIT = 12;
+const TEACHER_MESSAGE_LIMIT = 3000;
+
+function teacherCollection() {
+  if (!user) {
+    throw new Error("Please login first.");
+  }
+
+  return db.collection("users")
+    .doc(user.uid)
+    .collection(TEACHER_COLLECTION);
+}
 
 function addChatMessage(message, type) {
   const container = el("chatMessages");
   const div = document.createElement("div");
 
   div.className = "chat-message " + type;
-  div.textContent = message;
+  div.textContent = String(message || "");
 
   container.appendChild(div);
   container.scrollTop = container.scrollHeight;
@@ -1447,24 +1176,130 @@ function addChatMessage(message, type) {
   return div;
 }
 
+async function saveTeacherMessage(role, content) {
+  if (!user) throw new Error("Please login first.");
+
+  const text = String(content || "")
+    .trim()
+    .slice(0, TEACHER_MESSAGE_LIMIT);
+
+  if (!text) return;
+
+  await teacherCollection().add({
+    role: role === "assistant" ? "assistant" : "user",
+    content: text,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  });
+}
+
+async function loadTeacherHistory() {
+  const snapshot = await teacherCollection()
+    .orderBy("createdAt", "desc")
+    .limit(TEACHER_HISTORY_LIMIT)
+    .get();
+
+  return snapshot.docs
+    .map(doc => {
+      const data = doc.data();
+
+      return {
+        role: data.role === "assistant" ? "assistant" : "user",
+        content: String(data.content || "")
+          .slice(0, TEACHER_MESSAGE_LIMIT)
+      };
+    })
+    .reverse();
+}
+
+async function restoreTeacherHistory() {
+  if (!user) return;
+
+  if (chatHistoryLoadedFor === user.uid) return;
+
+  const container = el("chatMessages");
+
+  try {
+    const history = await loadTeacherHistory();
+
+    container.innerHTML = "";
+
+    const welcome = document.createElement("div");
+    welcome.className = "chat-message assistant";
+    welcome.textContent =
+      "မင်္ဂလာပါ။ ကျွန်တော်က သင့်ရဲ့ AI English Teacher ပါ။ အရင်သင်ယူခဲ့တဲ့ အကြောင်းအရာတွေကို ဆက်လက်လေ့လာနိုင်ပါတယ်။";
+
+    container.appendChild(welcome);
+
+    history.forEach(item => {
+      addChatMessage(item.content, item.role);
+    });
+
+    chatHistoryLoadedFor = user.uid;
+
+  } catch (error) {
+    console.error("Chat history loading failed:", error);
+    addChatMessage(
+      "Chat History ကို ဖတ်လို့မရသေးပါ။ " + error.message,
+      "assistant"
+    );
+  }
+}
+
+function getTeacherStudentProfile() {
+  const p = profile || {};
+
+  return {
+    academyLevel: p.academyLevel || "Beginner",
+    xp: Number(p.xp || 0),
+    placementCompleted: !!p.placementCompleted,
+    placementScore: Number(p.placementScore || 0),
+    aiLessonsCompleted: Number(p.aiLessonsCompleted || 0),
+    learningStrengths: Array.isArray(p.learningStrengths)
+      ? p.learningStrengths.slice(0, 20)
+      : [],
+    learningWeaknesses: Array.isArray(p.learningWeaknesses)
+      ? p.learningWeaknesses.slice(0, 20)
+      : [],
+    lastLessonTitle: p.lastLessonTitle || "",
+    lastLessonScore: Number(p.lastLessonScore || 0),
+    lastLessonPassed: !!p.lastLessonPassed,
+    completedLessonCount: Array.isArray(p.aiCompletedLessonIds)
+      ? p.aiCompletedLessonIds.length
+      : 0
+  };
+}
+
 async function sendTeacherMessage() {
   if (!user || isSending) return;
 
   const input = el("chatInput");
+  const button = el("chatSend");
   const message = input.value.trim();
 
   if (!message) return;
 
+  isSending = true;
+  button.disabled = true;
   input.value = "";
+
   addChatMessage(message, "user");
 
-  const loading = addChatMessage("စဉ်းစားနေပါတယ်...", "assistant");
-
-  isSending = true;
-  el("chatSend").disabled = true;
+  let loadingMessage = null;
 
   try {
+    // Read previous messages before saving the new question.
+    const history = await loadTeacherHistory();
+
+    // Save the student's new message in Firebase.
+    await saveTeacherMessage("user", message);
+
     const token = await user.getIdToken();
+    const studentProfile = getTeacherStudentProfile();
+
+    loadingMessage = addChatMessage(
+      "AI Teacher is thinking...",
+      "assistant"
+    );
 
     const response = await fetch(AI_API, {
       method: "POST",
@@ -1476,32 +1311,93 @@ async function sendTeacherMessage() {
         action: "chat",
         message,
         question: message,
-        level: profile.academyLevel || "Beginner",
-        learningWeaknesses: profile.learningWeaknesses || []
+        level: studentProfile.academyLevel,
+        studentProfile,
+        learningWeaknesses: studentProfile.learningWeaknesses,
+        history
       })
     });
 
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || "AI request failed");
+      throw new Error(data.error || "AI request failed.");
     }
 
-    const answer =
+    const answer = String(
       data.answer ||
       data.response ||
       data.message ||
       data.content ||
-      "AI က အဖြေမပြန်နိုင်သေးပါ။";
+      ""
+    ).trim();
 
-    loading.textContent = answer;
+    if (!answer) {
+      throw new Error("AI returned an empty response.");
+    }
+
+    loadingMessage.textContent = answer;
+
+    // Save AI answer in Firebase.
+    await saveTeacherMessage("assistant", answer);
 
   } catch (error) {
-    loading.textContent =
-      "ချိတ်ဆက်မှု မအောင်မြင်ပါ။ " + error.message;
+    console.error("AI Teacher error:", error);
+
+    if (loadingMessage) {
+      loadingMessage.textContent =
+        "ချိတ်ဆက်မှု အဆင်မပြေပါ။ " + error.message;
+    } else {
+      addChatMessage(
+        "ချိတ်ဆက်မှု အဆင်မပြေပါ။ " + error.message,
+        "assistant"
+      );
+    }
+
   } finally {
     isSending = false;
-    el("chatSend").disabled = false;
+    button.disabled = false;
+    input.focus();
+  }
+}
+
+async function clearTeacherHistory() {
+  if (!user) return;
+
+  const confirmed = confirm(
+    "AI Teacher ရဲ့ စကားပြောမှတ်တမ်းအားလုံးကို ဖျက်မှာ သေချာပါသလား?"
+  );
+
+  if (!confirmed) return;
+
+  try {
+    const snapshot = await teacherCollection().get();
+    const docs = snapshot.docs;
+
+    for (let i = 0; i < docs.length; i += 400) {
+      const batch = db.batch();
+
+      docs.slice(i, i + 400).forEach(doc => {
+        batch.delete(doc.ref);
+      });
+
+      await batch.commit();
+    }
+
+    chatHistoryLoadedFor = null;
+
+    const container = el("chatMessages");
+    container.innerHTML = "";
+
+    addChatMessage(
+      "မင်္ဂလာပါ။ ကျွန်တော်က သင့်ရဲ့ AI English Teacher ပါ။ ဘာကို လေ့လာချင်ပါသလဲ။",
+      "assistant"
+    );
+
+    alert("Chat History cleared.");
+
+  } catch (error) {
+    alert("History ဖျက်မရပါ။ " + error.message);
   }
 }
 
@@ -1511,6 +1407,16 @@ el("chatInput").addEventListener("keydown", event => {
     sendTeacherMessage();
   }
 });
+
+window.sendTeacherMessage = sendTeacherMessage;
+window.addChatMessage = addChatMessage;
+window.AEATeacherMemory = {
+  loadHistory: loadTeacherHistory,
+  saveMessage: saveTeacherMessage,
+  restoreHistory: restoreTeacherHistory,
+  clearHistory: clearTeacherHistory,
+  getProfile: getTeacherStudentProfile
+};
 
 /* =====================================
    SPEAKING & LISTENING
@@ -1636,6 +1542,7 @@ function startVocabularyGame() {
   gameScore = 0;
   el("gameArea").classList.remove("hidden");
   el("gameTitle").textContent = "Vocabulary Quiz";
+  el("gameNext").textContent = "Next →";
   showGameQuestion();
 }
 
@@ -1645,6 +1552,7 @@ function startSpellingGame() {
   gameScore = 0;
   el("gameArea").classList.remove("hidden");
   el("gameTitle").textContent = "Spelling Challenge";
+  el("gameNext").textContent = "Next →";
   showGameQuestion();
 }
 
@@ -1661,7 +1569,6 @@ function showGameQuestion() {
       gameScore + "/" + vocabularyQuestions.length;
 
     el("gameOptions").innerHTML = "";
-
     el("gameNext").textContent = "Play Again";
     el("gameNext").classList.remove("hidden");
     return;
@@ -1679,7 +1586,6 @@ function showGameQuestion() {
       button.className = "btn btn-outline game-choice";
       button.style.width = "100%";
       button.textContent = option;
-
       button.onclick = () => answerGame(index);
 
       el("gameOptions").appendChild(button);
@@ -1720,7 +1626,6 @@ function answerGame(index) {
 function checkSpelling() {
   if (gameAnswered) return;
 
-  const question = vocabularyQuestions[gameIndex];
   const answer = el("spellingAnswer").value.trim().toLowerCase();
 
   const correct = [
@@ -1750,24 +1655,25 @@ function nextGameQuestion() {
   if (gameIndex >= vocabularyQuestions.length) {
     gameIndex = 0;
     gameScore = 0;
-  } else {
-    if (!gameAnswered) return;
-    gameIndex++;
+    showGameQuestion();
+    return;
   }
 
-  if (gameIndex >= vocabularyQuestions.length) {
-    const finalScore = gameScore;
+  if (!gameAnswered) return;
 
+  gameIndex++;
+
+  if (gameIndex >= vocabularyQuestions.length) {
     el("gameQuestion").textContent =
       "Game completed! Your score: " +
-      finalScore + "/" + vocabularyQuestions.length;
+      gameScore + "/" + vocabularyQuestions.length;
 
     el("gameOptions").innerHTML = "";
+    el("gameFeedback").textContent = "Well done!";
     el("gameNext").textContent = "Play Again";
     el("gameNext").classList.remove("hidden");
 
-    addXP(finalScore * 2).catch(console.error);
-    gameIndex = vocabularyQuestions.length;
+    addXP(gameScore * 2).catch(console.error);
     return;
   }
 
@@ -1853,12 +1759,13 @@ async function loadCommunityPosts() {
 }
 
 /* =====================================
-   INITIALIZE GLOBAL REFERENCES
+   GLOBAL REFERENCES
 ===================================== */
 
 window.user = user;
 window.db = db;
 window.auth = auth;
+window.profile = profile;
 
 </script>
 
@@ -1867,5 +1774,3 @@ window.auth = auth;
 
 </body>
 </html>
-
-<body>
