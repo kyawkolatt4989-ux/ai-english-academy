@@ -1,548 +1,191 @@
-
 <!DOCTYPE html>
 <html lang="my">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07100e">
 <title>AI English Academy</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
- --bg:#07100e;--card:#0d1915;--card2:#101f19;
- --text:#f4f7f1;--muted:#84968b;--line:rgba(190,225,198,.13);
- --accent:#baff4a;--accent2:#8dff70;--danger:#ff7185;
-}
-*{box-sizing:border-box}
-body{
- margin:0;
- background:radial-gradient(circle at 80% 0%,#193326 0%,transparent 35%),var(--bg);
- color:var(--text);
- font-family:'DM Sans','Noto Sans Myanmar',sans-serif;
- min-height:100vh
-}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-.hidden{display:none!important}
-header{
- position:sticky;top:0;z-index:10;
- background:#07100eef;backdrop-filter:blur(16px);
- border-bottom:1px solid var(--line);
- padding:14px 5%;display:flex;
- justify-content:space-between;align-items:center
-}
-.brand{font:700 21px 'Space Grotesk';color:var(--accent)}
-.brand span{color:white}
-.nav{display:flex;gap:8px;align-items:center}
-.nav button,.secondary{
- background:transparent;border:1px solid var(--line);
- color:var(--text);padding:9px 13px;border-radius:10px
-}
-.primary{
- background:var(--accent);color:#10200b;border:0;
- padding:11px 18px;border-radius:11px;font-weight:800
-}
-main{max-width:1100px;margin:auto;padding:35px 5% 80px}
-.hero{padding:35px 0 25px}
-.tag{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:2px}
-h1{font:700 clamp(35px,7vw,62px)/1.08 'Space Grotesk';margin:16px 0}
-h1 span{color:var(--accent)}
-p{color:var(--muted);line-height:1.8}
-.panel{
- background:linear-gradient(145deg,var(--card2),var(--card));
- border:1px solid var(--line);border-radius:20px;padding:22px;margin:16px 0
-}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.tile{
- background:var(--card);border:1px solid var(--line);
- border-radius:17px;padding:20px;min-height:145px
-}
-.tile .emoji{font-size:30px}
-.tile h3{margin:12px 0 5px}
-input,textarea{
- width:100%;background:#07100e;border:1px solid var(--line);
- padding:13px;color:white;border-radius:10px;margin:7px 0
-}
-textarea{min-height:110px;resize:vertical}
-label{font-size:13px;color:var(--muted)}
-.auth{max-width:430px;margin:35px auto}
-.auth h2{margin-top:0}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.row>*{flex:1}
-.msg{font-size:13px;color:var(--accent);min-height:22px;margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
-.stat{font:700 28px 'Space Grotesk';color:var(--accent)}
-.ai-answer{
- background:#07100e;border:1px solid var(--line);
- border-radius:13px;padding:17px;margin-top:15px;
- line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;
- min-height:60px;color:var(--text)
-}
-.ai-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-.ai-tools button{flex:1}
-footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid var(--line)}
-@media(max-width:600px){
- header{padding:12px 4%}
- .nav button{padding:8px;font-size:12px}
- main{padding:22px 4%}
- .panel{padding:17px}
-}
+:root{--bg:#07100e;--surface:#0d1915;--surface2:#12221a;--text:#f4f7f1;--muted:#a7b5aa;--line:rgba(190,225,198,.15);--accent:#baff4a;--accent2:#8dff70;--danger:#ff8292;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 85% 0%,#193326 0,transparent 34%),var(--bg);color:var(--text);font-family:'DM Sans','Noto Sans Myanmar',sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.hidden{display:none!important}
+header{position:sticky;top:0;z-index:20;background:#07100ef2;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:12px max(4%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font:700 20px 'Space Grotesk';color:var(--accent);white-space:nowrap}.brand span{color:#fff}.nav{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.nav button,.secondary{background:transparent;border:1px solid var(--line);color:var(--text);padding:10px 13px;border-radius:11px}.nav button{font-size:13px}.nav button.active{border-color:var(--accent);color:var(--accent)}.primary{background:var(--accent);color:#10200b;border:0;padding:12px 18px;border-radius:12px;font-weight:800}.primary:hover{filter:brightness(1.06)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{max-width:1120px;margin:auto;padding:28px 4% 70px}.hero{padding:34px 0 24px}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1.5px}.hero h1{font:700 clamp(32px,6vw,58px)/1.13 'Space Grotesk';margin:14px 0}.hero h1 span{color:var(--accent)}h2,h3{line-height:1.35}.hero p,.muted,p{color:var(--muted);line-height:1.8}.hero p{max-width:680px;font-size:16px}.section-head{margin:30px 0 14px}.section-head p{margin:5px 0}.panel,.tile{background:linear-gradient(145deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:var(--radius);padding:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}.tile{min-height:150px}.tile .emoji{font-size:28px}.tile h3{margin:10px 0 5px}.tile p{margin:5px 0 14px;font-size:14px}.tile button{margin-top:5px}.tag{display:inline-block;padding:5px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px}.auth{max-width:450px;margin:28px auto}.auth input{margin:7px 0 14px}.field-label{display:block;color:var(--muted);font-size:13px;margin-top:10px}.field{width:100%;background:#07100e;border:1px solid var(--line);padding:13px 14px;color:var(--text);border-radius:11px;margin:7px 0}.msg{font-size:13px;color:var(--accent);min-height:22px;margin-top:9px;white-space:pre-wrap;overflow-wrap:anywhere}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.statbox{background:var(--surface);border:1px solid var(--line);padding:16px;border-radius:15px}.stat{font:700 27px 'Space Grotesk';color:var(--accent)}.level-select{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-top:12px}.level-option{padding:12px;border:1px solid var(--line);border-radius:12px;background:#07100e;color:var(--text);text-align:left}.level-option.selected{border-color:var(--accent);background:#172716}.level-option strong{display:block;margin-bottom:4px}.level-option small{color:var(--muted)}.ai-answer{background:#07100e;border:1px solid var(--line);border-radius:13px;padding:17px;margin-top:15px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;min-height:70px;color:var(--text)}textarea{min-height:125px;resize:vertical}.button-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.button-row>*{flex:1;min-width:130px}.quiz-option{width:100%;text-align:left;padding:14px;border:1px solid var(--line);border-radius:12px;background:#07100e;color:var(--text);margin:5px 0}.quiz-option:hover{border-color:var(--accent)}.word{font:700 22px 'Space Grotesk';color:var(--accent)}a{color:var(--accent)}footer{text-align:center;padding:26px 15px;color:var(--muted);border-top:1px solid var(--line);font-size:13px}
+@media(max-width:650px){header{padding:10px 4%;align-items:flex-start}.brand{font-size:17px;padding-top:7px}.nav{gap:5px}.nav button{padding:8px;font-size:12px}.nav #logoutBtn{font-size:12px}main{padding:18px 4% 55px}.hero{padding:22px 0 16px}.panel,.tile{padding:16px}.stats{grid-template-columns:1fr 1fr}.stats .statbox:last-child{grid-column:span 2}.hero p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-
 <header>
- <div class="brand">NOVA<span> ENGLISH</span></div>
- <div class="nav">
-  <button id="homeNav" onclick="showPage('home')">Home</button>
-  <button id="loginNav" onclick="showPage('auth')">Login</button>
-  <button id="logoutBtn" class="hidden" onclick="logout()">Logout</button>
- </div>
+  <div class="brand">AI <span>ENGLISH ACADEMY</span></div>
+  <nav class="nav" aria-label="Main navigation">
+    <button id="homeNav" class="active" onclick="showPage('home')">Home</button>
+    <button id="loginNav" onclick="showPage('auth')">Login</button>
+    <button id="logoutBtn" class="hidden" onclick="logout()">Logout</button>
+  </nav>
 </header>
-
 <main>
-
 <section id="homePage">
- <div class="hero">
-  <div class="tag">LEARN • PLAY • GROW</div>
-  <h1>English Learning<br>Made <span>Fun!</span></h1>
-  <p>ဂိမ်းကစားရင်း English သင်ယူပါ။ AI ဆရာနဲ့ လေ့ကျင့်ပါ။ ကိုယ့်အဆင့်နဲ့ကိုက်ညီတဲ့ သင်ခန်းစာတွေကို လေ့လာပါ။</p>
-  <button class="primary" onclick="showPage('auth')">Start Learning →</button>
- </div>
- <div class="grid">
-  <div class="tile"><div class="emoji">🤖</div><h3>AI Teacher</h3><p>AI ဆရာနဲ့ English လေ့ကျင့်ပါ။</p></div>
-  <div class="tile"><div class="emoji">🎮</div><h3>Game Center</h3><p>ဂိမ်းကစားရင်း စကားလုံးတွေ မှတ်သားပါ။</p></div>
-  <div class="tile"><div class="emoji">📚</div><h3>Vocabulary</h3><p>စကားလုံးအသစ်တွေ သင်ယူပါ။</p></div>
-  <div class="tile"><div class="emoji">🏆</div><h3>Rewards</h3><p>XP နဲ့ Star တွေ စုဆောင်းပါ။</p></div>
- </div>
+  <div class="hero">
+    <div class="eyebrow">ENGLISH FOR EVERYONE</div>
+    <h1>Learn English.<br><span>At your own pace.</span></h1>
+    <p>အသက်အရွယ်မရွေး၊ English အဆင့်မရွေး ကိုယ့်အချိန်နဲ့ကိုယ် လေ့လာနိုင်ပါတယ်။ အခြေခံကစပြီး တဖြည်းဖြည်း တိုးတက်အောင် သင်ယူကြမယ်။</p>
+    <button class="primary" onclick="showPage(currentUser?'dashboard':'auth')">စတင်လေ့လာမယ် →</button>
+    <span class="tag">Beginner to Advanced · မြန်မာလိုရှင်းပြချက်</span>
+  </div>
+  <div class="section-head"><h2>ဘာတွေ လေ့လာနိုင်မလဲ?</h2><p>လိုအပ်တဲ့အပိုင်းကို ရွေးပြီး စတင်နိုင်ပါတယ်။</p></div>
+  <div class="grid">
+    <article class="tile"><div class="emoji">🤖</div><h3>AI Teacher</h3><p>Grammar၊ စကားလုံး၊ ဘာသာပြန်ခြင်းနဲ့ မေးခွန်းတွေကို AI ဆရာကို မေးပါ။</p></article>
+    <article class="tile"><div class="emoji">📘</div><h3>Grammar</h3><p>အခြေခံသဒ္ဒါကနေ အဆင့်မြင့်သဒ္ဒါအထိ လေ့လာပါ။</p></article>
+    <article class="tile"><div class="emoji">🔤</div><h3>Vocabulary</h3><p>စကားလုံးအဓိပ္ပာယ်၊ အသုံးပြုပုံနဲ့ ဥပမာတွေကို လေ့လာပါ။</p></article>
+    <article class="tile"><div class="emoji">✍️</div><h3>Practice</h3><p>Quiz လေးတွေဖြေပြီး ကိုယ့်နားလည်မှုကို စစ်ဆေးပါ။</p></article>
+  </div>
+  <div class="panel" style="margin-top:18px"><h2>ဘယ်သူတွေ အသုံးပြုနိုင်သလဲ?</h2><p>ကျောင်းသား၊ ကျောင်းသူများ၊ အလုပ်လုပ်ကိုင်သူများ၊ ခရီးသွားရန် ပြင်ဆင်သူများနဲ့ English ကို ကိုယ်တိုင်လေ့လာလိုသူ မည်သူမဆို အသုံးပြုနိုင်ပါတယ်။ အသက်အရွယ်ကို မတောင်းဆိုဘဲ English အဆင့်ကိုသာ ရွေးချယ်နိုင်ပါတယ်။</p><button class="primary" onclick="showPage('auth')">အခမဲ့ စတင်အသုံးပြုမယ်</button></div>
 </section>
 
 <section id="authPage" class="hidden">
- <div class="panel auth">
-  <h2 id="authTitle">Welcome Back 👋</h2>
-  <p>AI English Academy ကို စတင်အသုံးပြုပါ။</p>
-  <div id="nameField" class="hidden">
-   <label>Your Name</label>
-   <input id="studentName" placeholder="နာမည်ထည့်ပါ">
+  <div class="panel auth">
+    <h2 id="authTitle">ပြန်လည်ကြိုဆိုပါတယ် 👋</h2>
+    <p>သင့်ရဲ့ English လေ့လာမှုကို ဆက်လက်လုပ်ဆောင်ပါ။</p>
+    <div id="nameField" class="hidden"><label class="field-label" for="studentName">အမည်</label><input class="field" id="studentName" placeholder="သင့်အမည်" autocomplete="name"></div>
+    <label class="field-label" for="email">Email</label><input class="field" id="email" type="email" placeholder="Email address" autocomplete="email">
+    <label class="field-label" for="password">Password</label><input class="field" id="password" type="password" placeholder="Password" autocomplete="current-password">
+    <button class="primary" style="width:100%;margin-top:10px" id="authSubmit" onclick="submitAuth()">Login</button>
+    <button class="secondary" style="width:100%;margin-top:10px" onclick="googleLogin()">Google နဲ့ ဆက်လုပ်မယ်</button>
+    <p id="authMessage" class="msg" role="status"></p>
+    <p id="switchText">Account မရှိသေးဘူးလား? <a href="#" onclick="toggleAuth(event)">Register</a></p>
+    <a href="#" onclick="resetPassword(event)">Password မေ့နေပါသလား?</a>
   </div>
-  <label>Email</label>
-  <input id="email" type="email" placeholder="Email address" autocomplete="email">
-  <label>Password</label>
-  <input id="password" type="password" placeholder="Password" autocomplete="current-password">
-  <button class="primary" style="width:100%;margin-top:12px" id="authSubmit" onclick="submitAuth()">Login</button>
-  <button class="secondary" style="width:100%;margin-top:10px" onclick="googleLogin()">Continue with Google</button>
-  <p id="authMessage" class="msg"></p>
-  <p id="switchText">Account မရှိသေးဘူးလား? <a href="#" style="color:var(--accent)" onclick="toggleAuth(event)">Register</a></p>
-  <a href="#" style="color:var(--muted);font-size:13px" onclick="resetPassword(event)">Forgot Password?</a>
- </div>
 </section>
 
 <section id="dashboardPage" class="hidden">
- <div class="hero">
-  <div class="tag">YOUR LEARNING JOURNEY</div>
-  <h1>Hello, <span id="welcomeName">Student</span> 👋</h1>
-  <p>ဒီနေ့ English အသစ်တွေ သင်ယူဖို့ အဆင်သင့်ဖြစ်ပြီလား။</p>
- </div>
- <div class="grid">
-  <div class="tile"><div class="emoji">⭐</div><h3>My XP</h3><div class="stat" id="xp">0</div></div>
-  <div class="tile"><div class="emoji">🔥</div><h3>Daily Streak</h3><div class="stat" id="streak">0</div></div>
-  <div class="tile"><div class="emoji">📖</div><h3>Lessons</h3><div class="stat" id="lessons">0</div></div>
- </div>
- <h2>Learning Center</h2>
- <div class="grid">
-  <div class="tile"><div class="emoji">🤖</div><h3>AI Teacher</h3><p>AI နဲ့ English မေးမြန်းလေ့လာရန်</p><button class="secondary" onclick="showPage('ai')">Open</button></div>
-  <div class="tile"><div class="emoji">🎮</div><h3>Game Center</h3><p>English Quiz ကစားရန်</p><button class="secondary" onclick="showPage('games')">Play</button></div>
-  <div class="tile"><div class="emoji">💬</div><h3>Group Chat</h3><p>English Practice Room</p><button class="secondary" onclick="alert('Group Chat ကို နောက်ထပ်တည်ဆောက်ရပါမယ်။')">Open</button></div>
-  <div class="tile"><div class="emoji">📚</div><h3>Vocabulary</h3><p>စကားလုံးအသစ်များ လေ့လာရန်</p><button class="secondary" onclick="showPage('words')">Learn</button></div>
- </div>
-</section>
-
-<section id="gamesPage" class="hidden">
- <h1>🎮 Game <span>Center</span></h1>
- <div class="panel">
-  <h2>Choose the correct meaning</h2>
-  <h3 id="question">Apple ဆိုတာ ဘာလဲ?</h3>
-  <div class="grid" id="answers"></div>
-  <p id="gameMessage" class="msg"></p>
-  <p>Score: <b id="gameScore">0</b></p>
- </div>
-</section>
-
-<section id="wordsPage" class="hidden">
- <h1>📚 Word <span>World</span></h1>
- <div class="grid">
-  <div class="tile"><h2>Apple</h2><p>ပန်းသီး (Noun)</p><p>I eat an apple.</p></div>
-  <div class="tile"><h2>Beautiful</h2><p>လှပသော (Adjective)</p><p>She is beautiful.</p></div>
-  <div class="tile"><h2>Learn</h2><p>သင်ယူသည် (Verb)</p><p>I learn English.</p></div>
-  <div class="tile"><h2>Improve</h2><p>တိုးတက်စေသည် (Verb)</p><p>I improve my English.</p></div>
-  <div class="tile"><h2>Knowledge</h2><p>ဗဟုသုတ (Noun)</p><p>Knowledge is power.</p></div>
-  <div class="tile"><h2>Practice</h2><p>လေ့ကျင့်သည် (Verb/Noun)</p><p>Practice every day.</p></div>
- </div>
+  <div class="hero"><div class="eyebrow">YOUR LEARNING SPACE</div><h1>မင်္ဂလာပါ၊ <span id="welcomeName">Learner</span></h1><p>ဒီနေ့ ဘာကို လေ့လာချင်ပါသလဲ။ ကိုယ့်အဆင့်နဲ့ကိုက်ညီတဲ့ သင်ခန်းစာကို ရွေးချယ်ပါ။</p></div>
+  <div class="stats">
+    <div class="statbox"><div class="muted">စုစုပေါင်း XP</div><div class="stat" id="xp">0</div></div>
+    <div class="statbox"><div class="muted">ပြီးမြောက်သင်ခန်းစာ</div><div class="stat" id="lessons">0</div></div>
+    <div class="statbox"><div class="muted">လက်ရှိအဆင့်</div><div class="stat" id="levelStat" style="font-size:19px">Beginner</div></div>
+  </div>
+  <div class="panel" style="margin-top:16px"><h2>ကျွန်ုပ်၏ English အဆင့်</h2><p>သင့်အဆင့်ကို အချိန်မရွေး ပြောင်းလဲနိုင်ပါတယ်။ အသက်အရွယ်ကို မရွေးချယ်ရပါ။</p><div class="level-select" id="levelChoices">
+    <button class="level-option" data-level="Beginner" onclick="chooseLevel('Beginner')"><strong>Beginner</strong><small>အခြေခံမှ စတင်မယ်</small></button>
+    <button class="level-option" data-level="Elementary" onclick="chooseLevel('Elementary')"><strong>Elementary</strong><small>အခြေခံသုံးနိုင်ပြီ</small></button>
+    <button class="level-option" data-level="Intermediate" onclick="chooseLevel('Intermediate')"><strong>Intermediate</strong><small>အလယ်အလတ်</small></button>
+    <button class="level-option" data-level="Advanced" onclick="chooseLevel('Advanced')"><strong>Advanced</strong><small>အဆင့်မြင့်</small></button>
+  </div><p id="levelMessage" class="msg" role="status"></p></div>
+  <div class="section-head"><h2>Learning Center</h2><p>လေ့လာလိုတဲ့အပိုင်းကို ရွေးပါ။</p></div>
+  <div class="grid">
+    <article class="tile"><div class="emoji">🤖</div><h3>AI Teacher</h3><p>မေးခွန်းမေးပြီး မြန်မာလို ရှင်းပြချက်ရယူပါ။</p><button class="primary" onclick="showPage('ai')">AI Teacher ဖွင့်မယ်</button></article>
+    <article class="tile"><div class="emoji">📚</div><h3>Vocabulary</h3><p>နေ့စဉ်သုံး English စကားလုံးများ။</p><button class="secondary" onclick="showPage('words')">စကားလုံးလေ့လာမယ်</button></article>
+    <article class="tile"><div class="emoji">🧠</div><h3>Practice Quiz</h3><p>မေးခွန်းလေးတွေ ဖြေပြီး လေ့ကျင့်ပါ။</p><button class="secondary" onclick="showPage('games')">Quiz ဖြေမယ်</button></article>
+    <article class="tile"><div class="emoji">📝</div><h3>Grammar Help</h3><p>Grammar အကြောင်း AI Teacher ကို မေးနိုင်ပါတယ်။</p><button class="secondary" onclick="openPrompt('Explain English grammar step by step in Burmese for my level. Give examples and a short exercise.')">Grammar လေ့လာမယ်</button></article>
+  </div>
 </section>
 
 <section id="aiPage" class="hidden">
- <h1>🤖 AI <span>Teacher</span></h1>
- <div class="panel">
-  <p>English မေးခွန်း၊ Grammar၊ Vocabulary၊ Verb Forms နဲ့ ဘာသာပြန်ခြင်းတွေကို AI ဆရာကို မေးနိုင်ပါတယ်။ မြန်မာလိုလည်း ရှင်းပြပေးနိုင်ပါတယ်။</p>
-  <label for="aiQuestion">Your question</label>
-  <textarea id="aiQuestion" maxlength="1200" placeholder="ဥပမာ - Explain Present Perfect Tense in Burmese with examples."></textarea>
-  <div class="ai-tools">
-   <button class="primary" id="askButton" onclick="askAI()">Ask AI Teacher 🤖</button>
-   <button class="secondary" onclick="clearAI()">Clear</button>
+  <div class="hero"><div class="eyebrow">PERSONAL ENGLISH HELPER</div><h1>AI <span>Teacher</span></h1><p>မေးခွန်းကို မြန်မာလိုဖြစ်စေ၊ English လိုဖြစ်စေ ရေးနိုင်ပါတယ်။ သင့်အဆင့်နဲ့ကိုက်ညီအောင် ရှင်းပြပေးပါမယ်။</p></div>
+  <div class="panel">
+    <label class="field-label" for="aiQuestion">ဘာကို လေ့လာချင်ပါသလဲ?</label>
+    <textarea class="field" id="aiQuestion" maxlength="1200" placeholder="ဥပမာ - Present Perfect Tense ကို မြန်မာလို ဥပမာ ၃ ခုနဲ့ ရှင်းပြပါ။"></textarea>
+    <div class="button-row"><button class="primary" id="askButton" onclick="askAI()">မေးမြန်းမယ် 🤖</button><button class="secondary" onclick="clearAI()">ရှင်းလင်းမယ်</button></div>
+    <div id="aiReply" class="ai-answer" aria-live="polite">မင်္ဂလာပါ။ သင်ယူချင်တဲ့အကြောင်းအရာကို ရေးထည့်လိုက်ပါ။ 😊</div>
+    <p class="muted" style="font-size:12px">AI အသုံးပြုရန် Login ဝင်ထားရပါမယ်။ AI အဖြေများကို သင်ခန်းစာအဖြစ် အသုံးပြုပြီး လိုအပ်ပါက ထပ်မေးနိုင်ပါတယ်။</p>
   </div>
-  <div id="aiReply" class="ai-answer">မင်္ဂလာပါ။ English နဲ့ပတ်သက်ပြီး မေးချင်တာကို ရေးထည့်လိုက်ပါ။ 😊</div>
-  <p style="font-size:12px">AI အသုံးပြုရန် အကောင့်ဝင်ထားရပါမယ်။ AI အဖြေများကို စစ်ဆေးပြီး သင်ယူပါ။</p>
- </div>
 </section>
 
-</main>
+<section id="wordsPage" class="hidden">
+  <div class="hero"><div class="eyebrow">BUILD YOUR VOCABULARY</div><h1>Word <span>Library</span></h1><p>စကားလုံးတစ်လုံးချင်းစီရဲ့ အဓိပ္ပာယ်နဲ့ ဥပမာဝါကျကို လေ့လာပါ။</p></div>
+  <div class="grid">
+    <article class="tile"><div class="word">Improve</div><p>တိုးတက်စေသည် (Verb)</p><p><b>Example:</b> I want to improve my English.</p></article>
+    <article class="tile"><div class="word">Opportunity</div><p>အခွင့်အရေး (Noun)</p><p><b>Example:</b> This is a good opportunity.</p></article>
+    <article class="tile"><div class="word">Confident</div><p>ယုံကြည်မှုရှိသော (Adjective)</p><p><b>Example:</b> She feels confident.</p></article>
+    <article class="tile"><div class="word">Practice</div><p>လေ့ကျင့်သည် / လေ့ကျင့်မှု</p><p><b>Example:</b> Practice every day.</p></article>
+    <article class="tile"><div class="word">Knowledge</div><p>ဗဟုသုတ (Noun)</p><p><b>Example:</b> Knowledge is valuable.</p></article>
+    <article class="tile"><div class="word">Communicate</div><p>ဆက်သွယ်ပြောဆိုသည် (Verb)</p><p><b>Example:</b> We communicate in English.</p></article>
+    <article class="tile"><div class="word">Although</div><p>သော်လည်း (Conjunction)</p><p><b>Example:</b> Although it rained, we went out.</p></article>
+    <article class="tile"><div class="word">Achieve</div><p>အောင်မြင်ရရှိသည် (Verb)</p><p><b>Example:</b> You can achieve your goal.</p></article>
+  </div>
+</section>
 
-<footer>AI English Academy · Learn Something New Every Day 🌱</footer>
+<section id="gamesPage" class="hidden">
+  <div class="hero"><div class="eyebrow">PRACTICE BY DOING</div><h1>Quick <span>Quiz</span></h1><p>အမှားလုပ်မိလည်း စိတ်မပူပါနဲ့။ အဖြေမှန်ကို လေ့လာပြီး ဆက်ကြိုးစားပါ။</p></div>
+  <div class="panel"><div class="tag" id="quizCount">Question 1</div><h2 id="question">Choose the correct meaning</h2><div id="answers"></div><p id="gameMessage" class="msg" aria-live="polite"></p><p>Score: <b id="gameScore">0</b></p><button class="secondary" onclick="restartQuiz()">Quiz ပြန်စမယ်</button></div>
+</section>
+</main>
+<footer>AI English Academy · English learning for everyone 🌱</footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-
 <script>
 "use strict";
-
-// Firebase configuration
-const firebaseConfig = {
- apiKey: "AIzaSyAGhGEM3H0sU9ZgMp7tbk4mJqETWySwJmc",
- authDomain: "mytunebox-af0e9.firebaseapp.com",
- projectId: "mytunebox-af0e9",
- storageBucket: "mytunebox-af0e9.firebasestorage.app",
- messagingSenderId: "854700289127",
- appId: "1:854700289127:web:f61c0e4ddba2b1ed42f8c2"
-};
-
-// Cloudflare Worker endpoint
-const AI_WORKER_URL =
- "https://ai-english-api.kyawkolatt179822.workers.dev/ask";
-
+const firebaseConfig={apiKey:"AIzaSyAGhGEM3H0sU9ZgMp7tbk4mJqETWySwJmc",authDomain:"mytunebox-af0e9.firebaseapp.com",projectId:"mytunebox-af0e9",storageBucket:"mytunebox-af0e9.firebasestorage.app",messagingSenderId:"854700289127",appId:"1:854700289127:web:f61c0e4ddba2b1ed42f8c2"};
+const AI_WORKER_URL="https://ai-english-api.kyawkolatt179822.workers.dev/ask";
 firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
-
-let currentUser = null;
-let isRegister = false;
-let score = 0;
-let questionIndex = 0;
-let aiBusy = false;
-
+const auth=firebase.auth(),db=firebase.firestore();
+let currentUser=null,isRegister=false,aiBusy=false,score=0,questionIndex=0,currentLevel="Beginner";
+const pageNames=["home","auth","dashboard","ai","words","games"];
 function showPage(page){
- document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
- const el=document.getElementById(page+"Page");
- if(el) el.classList.remove("hidden");
- window.scrollTo(0,0);
+  if(page!=="home"&&page!=="auth"&&!currentUser){showPage("auth");return;}
+  pageNames.forEach(name=>document.getElementById(name+"Page").classList.toggle("hidden",name!==page));
+  ["homeNav","loginNav"].forEach(id=>document.getElementById(id).classList.remove("active"));
+  if(page==="home")document.getElementById("homeNav").classList.add("active");
+  if(page==="auth")document.getElementById("loginNav").classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-
-function toggleAuth(e){
- e.preventDefault();
- isRegister=!isRegister;
- document.getElementById("authTitle").textContent=isRegister?"Create Account 🌱":"Welcome Back 👋";
- document.getElementById("authSubmit").textContent=isRegister?"Register":"Login";
- document.getElementById("nameField").classList.toggle("hidden",!isRegister);
- document.getElementById("switchText").innerHTML=isRegister?
- 'Account ရှိပြီးသားလား? <a href="#" style="color:var(--accent)" onclick="toggleAuth(event)">Login</a>':
- 'Account မရှိသေးဘူးလား? <a href="#" style="color:var(--accent)" onclick="toggleAuth(event)">Register</a>';
- document.getElementById("authMessage").textContent="";
-}
-
+function toggleAuth(e){e.preventDefault();isRegister=!isRegister;document.getElementById("authTitle").textContent=isRegister?"အကောင့်အသစ် ဖွင့်မယ်":"ပြန်လည်ကြိုဆိုပါတယ် 👋";document.getElementById("authSubmit").textContent=isRegister?"Register":"Login";document.getElementById("nameField").classList.toggle("hidden",!isRegister);document.getElementById("switchText").innerHTML=isRegister?'Account ရှိပြီးသားလား? <a href="#" onclick="toggleAuth(event)">Login</a>':'Account မရှိသေးဘူးလား? <a href="#" onclick="toggleAuth(event)">Register</a>';document.getElementById("authMessage").textContent="";}
 async function submitAuth(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- const name=document.getElementById("studentName").value.trim();
- const msg=document.getElementById("authMessage");
-
- if(!email||!password){
-  msg.textContent="Email နဲ့ Password ဖြည့်ပါ။";
-  return;
- }
-
- msg.textContent="Please wait...";
-
+ const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value,name=document.getElementById("studentName").value.trim(),msg=document.getElementById("authMessage");
+ if(!email||!password){msg.textContent="Email နဲ့ Password ဖြည့်ပါ။";return;}msg.textContent="ခဏစောင့်ပေးပါ...";
  try{
-  if(isRegister){
-   if(!name){
-    msg.textContent="နာမည်ထည့်ပါ။";
-    return;
-   }
-
-   const result=await auth.createUserWithEmailAndPassword(email,password);
-   await result.user.updateProfile({displayName:name});
-
-   await db.collection("users").doc(result.user.uid).set({
-    name:name,
-    email:email,
-    academyLevel:"Beginner",
-    xp:0,
-    lessons:0,
-    streak:0,
-    createdAt:firebase.firestore.FieldValue.serverTimestamp()
-   },{merge:true});
-
-  }else{
-   await auth.signInWithEmailAndPassword(email,password);
-  }
-
- }catch(error){
-  msg.textContent=friendlyError(error);
- }
+  if(isRegister){if(!name){msg.textContent="အမည်ထည့်ပါ။";return;}const result=await auth.createUserWithEmailAndPassword(email,password);await result.user.updateProfile({displayName:name});await db.collection("users").doc(result.user.uid).set({name,email,academyLevel:"Beginner",xp:0,lessons:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});}
+  else await auth.signInWithEmailAndPassword(email,password);
+ }catch(error){msg.textContent=friendlyError(error);}
 }
-
-async function googleLogin(){
- try{
-  const provider=new firebase.auth.GoogleAuthProvider();
-  const result=await auth.signInWithPopup(provider);
-
-  const user=result.user;
-  await db.collection("users").doc(user.uid).set({
-   name:user.displayName||"Student",
-   email:user.email||"",
-   academyLevel:"Beginner",
-   lastLogin:firebase.firestore.FieldValue.serverTimestamp()
-  },{merge:true});
-
- }catch(error){
-  document.getElementById("authMessage").textContent=friendlyError(error);
- }
-}
-
-async function logout(){
- try{
-  await auth.signOut();
-  showPage("home");
- }catch(error){
-  alert(friendlyError(error));
- }
-}
-
-async function resetPassword(e){
- e.preventDefault();
- const email=document.getElementById("email").value.trim();
-
- if(!email){
-  alert("Email အရင်ထည့်ပါ။");
-  return;
- }
-
- try{
-  await auth.sendPasswordResetEmail(email);
-  alert("Password reset email ပို့ပြီးပါပြီ။");
- }catch(error){
-  alert(friendlyError(error));
- }
-}
-
-function friendlyError(error){
- const code=error.code||"";
- const messages={
-  "auth/email-already-in-use":"ဒီ Email နဲ့ အကောင့်ရှိပြီးသားပါ။",
-  "auth/invalid-email":"Email မှားယွင်းနေပါတယ်။",
-  "auth/weak-password":"Password အနည်းဆုံး ၆ လုံး ထည့်ပါ။",
-  "auth/user-not-found":"ဒီအကောင့်ကို မတွေ့ပါ။",
-  "auth/wrong-password":"Password မှားနေပါတယ်။",
-  "auth/invalid-credential":"Email သို့မဟုတ် Password မှားနေပါတယ်။",
-  "auth/popup-closed-by-user":"Login Popup ကို ပိတ်လိုက်ပါတယ်။",
-  "auth/network-request-failed":"Internet ချိတ်ဆက်မှုကို စစ်ဆေးပါ။"
- };
- return messages[code]||error.message||"တစ်ခုခု မှားယွင်းနေပါတယ်။";
-}
-
-// Firebase login state
+async function googleLogin(){try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}catch(error){document.getElementById("authMessage").textContent=friendlyError(error);}}
+async function logout(){try{await auth.signOut();showPage("home");}catch(error){alert(friendlyError(error));}}
+async function resetPassword(e){e.preventDefault();const email=document.getElementById("email").value.trim();if(!email){alert("Email အရင်ထည့်ပါ။");return;}try{await auth.sendPasswordResetEmail(email);alert("Password reset email ပို့ပြီးပါပြီ။");}catch(error){alert(friendlyError(error));}}
+function friendlyError(error){const messages={"auth/email-already-in-use":"ဒီ Email နဲ့ အကောင့်ရှိပြီးသားပါ။","auth/invalid-email":"Email မှားယွင်းနေပါတယ်။","auth/weak-password":"Password အနည်းဆုံး ၆ လုံး ထည့်ပါ။","auth/user-not-found":"ဒီအကောင့်ကို မတွေ့ပါ။","auth/wrong-password":"Password မှားနေပါတယ်။","auth/invalid-credential":"Email သို့မဟုတ် Password မှားနေပါတယ်။","auth/popup-closed-by-user":"Login Popup ကို ပိတ်လိုက်ပါတယ်။","auth/network-request-failed":"Internet ချိတ်ဆက်မှုကို စစ်ဆေးပါ။"};return messages[error.code]||error.message||"တစ်ခုခု မှားယွင်းနေပါတယ်။";}
 auth.onAuthStateChanged(async user=>{
- currentUser=user;
-
- document.getElementById("logoutBtn").classList.toggle("hidden",!user);
- document.getElementById("loginNav").classList.toggle("hidden",!!user);
- document.getElementById("homeNav").classList.remove("hidden");
-
- if(user){
-  showPage("dashboard");
-
-  document.getElementById("welcomeName").textContent=
-   user.displayName||"Student";
-
-  try{
-   const ref=db.collection("users").doc(user.uid);
-   const snap=await ref.get();
-
-   if(!snap.exists){
-    await ref.set({
-     name:user.displayName||"Student",
-     email:user.email||"",
-     academyLevel:"Beginner",
-     xp:0,
-     lessons:0,
-     streak:0,
-     createdAt:firebase.firestore.FieldValue.serverTimestamp()
-    },{merge:true});
-   }
-
-   const latest=await ref.get();
-   const data=latest.data()||{};
-
-   document.getElementById("xp").textContent=data.xp||0;
-   document.getElementById("lessons").textContent=data.lessons||0;
-   document.getElementById("streak").textContent=data.streak||0;
-
-  }catch(error){
-   console.error("Profile error:",error);
-  }
-
- }else{
-  showPage("home");
- }
+ currentUser=user;document.getElementById("logoutBtn").classList.toggle("hidden",!user);document.getElementById("loginNav").classList.toggle("hidden",!!user);
+ if(!user){showPage("home");return;}
+ document.getElementById("welcomeName").textContent=user.displayName||"Learner";
+ try{
+  const ref=db.collection("users").doc(user.uid);let snap=await ref.get();
+  if(!snap.exists){await ref.set({name:user.displayName||"Learner",email:user.email||"",academyLevel:"Beginner",xp:0,lessons:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});snap=await ref.get();}
+  const data=snap.data()||{};currentLevel=data.academyLevel||"Beginner";
+  document.getElementById("xp").textContent=data.xp||0;document.getElementById("lessons").textContent=data.lessons||0;document.getElementById("levelStat").textContent=currentLevel;renderLevel();
+ }catch(error){console.error("Profile error",error);}
+ showPage("dashboard");
 });
-
-// Vocabulary quiz
-const questions=[
- {q:"Apple ဆိုတာ ဘာလဲ?",a:["ပန်းသီး","ငှက်","ကား"],correct:0},
- {q:"Cat ဆိုတာ ဘာလဲ?",a:["ခွေး","ကြောင်","ငါး"],correct:1},
- {q:"Book ဆိုတာ ဘာလဲ?",a:["စာအုပ်","စားပွဲ","အိမ်"],correct:0},
- {q:"Water ဆိုတာ ဘာလဲ?",a:["မီး","ရေ","လေ"],correct:1},
- {q:"Beautiful ဆိုတာ ဘာလဲ?",a:["လှပသော","မြန်သော","ကြီးသော"],correct:0},
- {q:"Teacher ဆိုတာ ဘာလဲ?",a:["ဆရာ/ဆရာမ","ကျောင်းသား","ဆရာဝန်"],correct:0}
-];
-
-function renderQuestion(){
- const q=questions[questionIndex%questions.length];
- document.getElementById("question").textContent=q.q;
-
- const answers=document.getElementById("answers");
- answers.innerHTML="";
-
- q.a.forEach((answer,index)=>{
-  const btn=document.createElement("button");
-  btn.className="secondary";
-  btn.textContent=answer;
-  btn.onclick=()=>answerQuestion(index);
-  answers.appendChild(btn);
- });
-}
-
-async function answerQuestion(index){
- const q=questions[questionIndex%questions.length];
- const message=document.getElementById("gameMessage");
- const buttons=document.querySelectorAll("#answers button");
-
- buttons.forEach(btn=>btn.disabled=true);
-
- if(index===q.correct){
-  score+=10;
-  message.textContent="မှန်ပါတယ်! +10 XP ⭐";
-
-  if(currentUser){
-   try{
-    await db.collection("users").doc(currentUser.uid).set({
-     xp:firebase.firestore.FieldValue.increment(10)
-    },{merge:true});
-
-    const xpElement=document.getElementById("xp");
-    xpElement.textContent=Number(xpElement.textContent)+10;
-
-   }catch(error){
-    console.error("XP update error:",error);
-    message.textContent="အဖြေမှန်ပါတယ်။ XP သိမ်းဆည်းရာမှာ ပြဿနာရှိနေပါတယ်။";
-   }
-  }
-
- }else{
-  message.textContent="ထပ်ကြိုးစားကြည့်ပါ။";
- }
-
- document.getElementById("gameScore").textContent=score;
- questionIndex++;
- setTimeout(renderQuestion,1200);
-}
-
-renderQuestion();
-
-// AI Teacher - Secure Cloudflare Worker + DeepSeek
+function renderLevel(){document.querySelectorAll(".level-option").forEach(btn=>btn.classList.toggle("selected",btn.dataset.level===currentLevel));}
+async function chooseLevel(level){if(!currentUser)return;currentLevel=level;renderLevel();document.getElementById("levelStat").textContent=level;const msg=document.getElementById("levelMessage");msg.textContent="သိမ်းဆည်းနေပါတယ်...";try{await db.collection("users").doc(currentUser.uid).set({academyLevel:level},{merge:true});msg.textContent="သင့်အဆင့်ကို သိမ်းဆည်းပြီးပါပြီ။";}catch(error){msg.textContent="သိမ်းဆည်းမရပါ။ ထပ်ကြိုးစားပါ။";}}
+function openPrompt(prompt){document.getElementById("aiQuestion").value=prompt;showPage("ai");}
 async function askAI(){
- const input=document.getElementById("aiQuestion");
- const reply=document.getElementById("aiReply");
- const button=document.getElementById("askButton");
- const question=input.value.trim();
-
- if(!currentUser){
-  reply.textContent="AI Teacher အသုံးပြုရန် အရင် Login ဝင်ပါ။";
-  showPage("auth");
-  return;
- }
-
- if(!question){
-  reply.textContent="မေးခွန်းတစ်ခု ရေးထည့်ပါ။";
-  input.focus();
-  return;
- }
-
- if(question.length>1200){
-  reply.textContent="မေးခွန်းကို စာလုံး ၁၂၀၀ အောက်ထားပေးပါ။";
-  return;
- }
-
- if(aiBusy) return;
-
- aiBusy=true;
- button.disabled=true;
- button.textContent="စဉ်းစားနေပါတယ်...";
-
- reply.textContent="AI ဆရာ စဉ်းစားနေပါတယ်။ ခဏစောင့်ပေးပါ... 🤖";
-
+ const input=document.getElementById("aiQuestion"),reply=document.getElementById("aiReply"),button=document.getElementById("askButton"),question=input.value.trim();
+ if(!currentUser){reply.textContent="AI Teacher အသုံးပြုရန် Login ဝင်ပါ။";showPage("auth");return;}
+ if(!question){reply.textContent="မေးခွန်းတစ်ခု ရေးထည့်ပါ။";input.focus();return;}
+ if(aiBusy)return;aiBusy=true;button.disabled=true;button.textContent="စဉ်းစားနေပါတယ်...";reply.textContent="AI ဆရာ စဉ်းစားနေပါတယ်။ ခဏစောင့်ပေးပါ...";
  try{
   const token=await currentUser.getIdToken();
-
-  const response=await fetch(AI_WORKER_URL,{
-   method:"POST",
-   headers:{
-    "Content-Type":"application/json",
-    "Authorization":"Bearer "+token
-   },
-   body:JSON.stringify({question})
-  });
-
-  let data={};
-
-  try{
-   data=await response.json();
-  }catch(parseError){
-   throw new Error("Server မှ အဖြေဖတ်မရပါ။");
-  }
-
-  if(!response.ok){
-   if(response.status===401){
-    throw new Error("Login သက်တမ်းကုန်သွားနိုင်ပါတယ်။ Logout လုပ်ပြီး ပြန်ဝင်ကြည့်ပါ။");
-   }
-   throw new Error(data.error||"AI Server ချိတ်ဆက်မှု မအောင်မြင်ပါ။");
-  }
-
+  const response=await fetch(AI_WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({question:"Learner English level: "+currentLevel+". Please adapt your explanation to this level and explain in Burmese when helpful.\n\n"+question})});
+  let data={};try{data=await response.json();}catch(e){throw new Error("Server မှ အဖြေဖတ်မရပါ။");}
+  if(!response.ok){if(response.status===401)throw new Error("Login သက်တမ်းကုန်သွားနိုင်ပါတယ်။ ပြန်ဝင်ကြည့်ပါ။");throw new Error(data.error||"AI Server ချိတ်ဆက်မှု မအောင်မြင်ပါ။");}
   reply.textContent=data.answer||"AI ဆရာထံမှ အဖြေမရရှိပါ။";
-
- }catch(error){
-  console.error("AI Teacher error:",error);
-  reply.textContent="ချိတ်ဆက်မှု အဆင်မပြေပါ။\n"+error.message;
- }finally{
-  aiBusy=false;
-  button.disabled=false;
-  button.textContent="Ask AI Teacher 🤖";
- }
+ }catch(error){console.error(error);reply.textContent="ချိတ်ဆက်မှု အဆင်မပြေပါ။\n"+error.message;}
+ finally{aiBusy=false;button.disabled=false;button.textContent="မေးမြန်းမယ် 🤖";}
 }
-
-function clearAI(){
- document.getElementById("aiQuestion").value="";
- document.getElementById("aiReply").textContent=
-  "မင်္ဂလာပါ။ English နဲ့ပတ်သက်ပြီး မေးချင်တာကို ရေးထည့်လိုက်ပါ။ 😊";
-}
-
-// Enter to ask: Ctrl+Enter or Shift+Enter can be used for new lines
-document.getElementById("aiQuestion").addEventListener("keydown",function(e){
- if(e.key==="Enter"&&!e.shiftKey){
-  e.preventDefault();
-  askAI();
- }
-});
+function clearAI(){document.getElementById("aiQuestion").value="";document.getElementById("aiReply").textContent="မင်္ဂလာပါ။ သင်ယူချင်တဲ့အကြောင်းအရာကို ရေးထည့်လိုက်ပါ။ 😊";}
+document.getElementById("aiQuestion").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();askAI();}});
+const questions=[
+ {q:"'Improve' ရဲ့ အဓိပ္ပာယ်က ဘာလဲ?",a:["တိုးတက်စေသည်","မေ့လျော့သည်","ရပ်တန့်သည်"],correct:0},
+ {q:"'Opportunity' ဆိုတာ ဘာလဲ?",a:["အခက်အခဲ","အခွင့်အရေး","အမှား"],correct:1},
+ {q:"Choose the correct sentence.",a:["She go to work.","She goes to work.","She going to work."],correct:1},
+ {q:"'Confident' ရဲ့ အဓိပ္ပာယ်က ဘာလဲ?",a:["ကြောက်ရွံ့သော","ပင်ပန်းသော","ယုံကြည်မှုရှိသော"],correct:2},
+ {q:"What is the past form of 'go'?",a:["Goed","Went","Gone"],correct:1}
+];
+function renderQuestion(){const q=questions[questionIndex%questions.length];document.getElementById("quizCount").textContent="Question "+(questionIndex%questions.length+1)+" / "+questions.length;document.getElementById("question").textContent=q.q;const answers=document.getElementById("answers");answers.innerHTML="";q.a.forEach((answer,index)=>{const btn=document.createElement("button");btn.className="quiz-option";btn.textContent=answer;btn.onclick=()=>answerQuestion(index);answers.appendChild(btn);});}
+async function answerQuestion(index){const q=questions[questionIndex%questions.length],message=document.getElementById("gameMessage");document.querySelectorAll("#answers button").forEach(btn=>btn.disabled=true);if(index===q.correct){score+=10;message.textContent="မှန်ပါတယ်! +10 XP ⭐";if(currentUser){try{await db.collection("users").doc(currentUser.uid).set({xp:firebase.firestore.FieldValue.increment(10)},{merge:true});document.getElementById("xp").textContent=Number(document.getElementById("xp").textContent)+10;}catch(error){message.textContent="အဖြေမှန်ပါတယ်။ XP သိမ်းဆည်းရာမှာ ပြဿနာရှိပါတယ်။";}}}else{message.textContent="မမှန်သေးပါ။ အဖြေမှန်က "+q.a[q.correct]+" ဖြစ်ပါတယ်။";}document.getElementById("gameScore").textContent=score;questionIndex++;setTimeout(renderQuestion,1400);}
+function restartQuiz(){score=0;questionIndex=0;document.getElementById("gameScore").textContent="0";document.getElementById("gameMessage").textContent="";renderQuestion();}
+renderQuestion();
 </script>
 </body>
 </html>
