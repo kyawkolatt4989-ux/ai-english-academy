@@ -3,13 +3,13 @@
 
 /* =====================================================
    AI ENGLISH ACADEMY
-   AI TEACHER PERSONAL LEARNING MEMORY V1
+   AI TEACHER PERSONAL LEARNING MEMORY V2
    Firebase Conversation Storage
    ===================================================== */
 
 (function () {
   const API =
-    "https://ai-english-academy-new.kyawkolatt4989-ux.workers.dev/ask";
+    "https://ai-english-academy-new.workers.dev/ask";
 
   const COLLECTION = "ai_teacher_messages";
   const MAX_HISTORY = 12;
@@ -33,8 +33,7 @@
       throw new Error("Firebase login required.");
     }
 
-    return db
-      .collection("users")
+    return db.collection("users")
       .doc(user.uid)
       .collection(COLLECTION);
   }
@@ -50,14 +49,18 @@
 
     return {
       academyLevel: profile.academyLevel || "Beginner",
-      xp: profile.xp || 0,
+      xp: Number(profile.xp || 0),
       placementCompleted: !!profile.placementCompleted,
-      placementScore: profile.placementScore || 0,
-      aiLessonsCompleted: profile.aiLessonsCompleted || 0,
-      learningStrengths: profile.learningStrengths || [],
-      learningWeaknesses: profile.learningWeaknesses || [],
+      placementScore: Number(profile.placementScore || 0),
+      aiLessonsCompleted: Number(profile.aiLessonsCompleted || 0),
+      learningStrengths: Array.isArray(profile.learningStrengths)
+        ? profile.learningStrengths.slice(0, 20)
+        : [],
+      learningWeaknesses: Array.isArray(profile.learningWeaknesses)
+        ? profile.learningWeaknesses.slice(0, 20)
+        : [],
       lastLessonTitle: profile.lastLessonTitle || "",
-      lastLessonScore: profile.lastLessonScore || 0,
+      lastLessonScore: Number(profile.lastLessonScore || 0),
       lastLessonPassed: !!profile.lastLessonPassed
     };
   }
@@ -109,7 +112,7 @@
 
     try {
       const history = await loadHistory();
-
+      const profile = getProfile();
       const token = await user.getIdToken();
 
       const response = await fetch(API, {
@@ -121,8 +124,8 @@
         body: JSON.stringify({
           action: "chat",
           message: cleanText(message),
-          level: getProfile().academyLevel,
-          studentProfile: getProfile(),
+          level: profile.academyLevel,
+          studentProfile: profile,
           history
         })
       });
@@ -162,9 +165,7 @@
 
   async function clearHistory() {
     const collection = getMessageCollection();
-
     const snapshot = await collection.get();
-
     const batch = getDatabase().batch();
 
     snapshot.docs.forEach(doc => {
@@ -184,4 +185,3 @@
   };
 
 })();
-
