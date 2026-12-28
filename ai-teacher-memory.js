@@ -1,15 +1,12 @@
-
 "use strict";
 
 /* =====================================================
-   AI ENGLISH ACADEMY — PERSONAL AI TEACHER MEMORY V3
+   AI ENGLISH ACADEMY — PERSONAL AI TEACHER MEMORY V4 (FIXED)
    Firebase Chat History + Student Learning Profile
    ===================================================== */
 
 (function () {
-  const API =
-    "https://ai-english-academy-new.kyawkolatt179822.workers.dev/ask";
-
+  const API = "https://ai-english-academy-new.kyawkolatt179822.workers.dev/ask";
   const COLLECTION = "ai_teacher_messages";
   const MAX_HISTORY = 12;
   const MAX_LENGTH = 3000;
@@ -17,23 +14,32 @@
   let sending = false;
   let historyLoadedFor = null;
 
-  function getUser() {
-    if (typeof auth !== "undefined" && auth.currentUser) {
-      return auth.currentUser;
-    }
+  function getAuth() {
+    return window.auth || (typeof auth !== "undefined" ? auth : null);
+  }
 
-    return null;
+  function getUser() {
+    const a = getAuth();
+    return a && a.currentUser ? a.currentUser : null;
   }
 
   function getDB() {
-    return typeof db !== "undefined" ? db : null;
+    return window.db || (typeof db !== "undefined" ? db : null);
+  }
+
+  function getMessagesEl() {
+    return document.getElementById("teacherMessages") || document.getElementById("chatMessages");
+  }
+
+  function getInputEl() {
+    return document.getElementById("teacherInput") || document.getElementById("chatInput");
   }
 
   function getProfileData() {
-    const p = typeof profile !== "undefined" ? profile : {};
+    const p = window.profile || (typeof profile !== "undefined" ? profile : {}) || {};
 
     return {
-      academyLevel: p.academyLevel || "Beginner",
+      academyLevel: p.academyLevel || p.level || "A1",
       xp: Number(p.xp || 0),
       placementCompleted: !!p.placementCompleted,
       placementScore: Number(p.placementScore || 0),
@@ -45,7 +51,7 @@
       lastLessonPassed: !!p.lastLessonPassed,
       completedLessonCount: Array.isArray(p.aiCompletedLessonIds)
         ? p.aiCompletedLessonIds.length
-        : 0
+        : (Array.isArray(p.completedLessons) ? p.completedLessons.length : 0)
     };
   }
 
@@ -76,7 +82,6 @@
     return snapshot.docs
       .map(doc => {
         const item = doc.data();
-
         return {
           role: item.role === "assistant" ? "assistant" : "user",
           content: clean(item.content)
@@ -97,34 +102,39 @@
   }
 
   function renderMessage(content, type) {
-    if (typeof window.addChatMessage === "function") {
-      window.addChatMessage(content, type);
-      return;
-    }
-
-    const container = document.getElementById("chatMessages");
+    const container = getMessagesEl();
     if (!container) return;
 
-    const message = document.createElement("div");
-    message.className = "chat-message " + type;
-    message.textContent = content;
-    container.appendChild(message);
+    const card = document.createElement("div");
+    card.className = "card";
+    card.style.marginBottom = "10px";
+    card.style.lineHeight = "1.7";
+    card.style.whiteSpace = "pre-wrap";
+
+    if (type === "user") {
+      card.style.background = "#f0efff";
+      card.innerHTML = "<strong>You</strong><div style='margin-top:4px'></div>";
+    } else {
+      card.style.background = "#ffffff";
+      card.innerHTML = "<strong>AI Teacher</strong><div style='margin-top:4px'></div>";
+    }
+
+    card.querySelector("div").textContent = content;
+    container.appendChild(card);
     container.scrollTop = container.scrollHeight;
   }
 
   async function restoreHistory() {
     const currentUser = getUser();
     if (!currentUser) return;
-
     if (historyLoadedFor === currentUser.uid) return;
 
     try {
       const history = await loadHistory();
-
-      const container = document.getElementById("chatMessages");
+      const container = getMessagesEl();
 
       if (container && history.length) {
-        // Keep the existing welcome message and restore saved messages.
+        container.innerHTML = "";
         history.forEach(item => {
           renderMessage(item.content, item.role);
         });
@@ -139,7 +149,7 @@
   async function sendTeacherMessage() {
     if (sending) return;
 
-    const input = document.getElementById("chatInput");
+    const input = getInputEl();
     const button = document.getElementById("chatSend");
 
     if (!input) return;
@@ -148,7 +158,6 @@
     if (!message) return;
 
     const currentUser = getUser();
-
     if (!currentUser) {
       renderMessage("Please login to use AI Teacher.", "assistant");
       return;
@@ -156,7 +165,6 @@
 
     sending = true;
     input.value = "";
-
     if (button) button.disabled = true;
 
     renderMessage(message, "user");
@@ -164,19 +172,17 @@
     let loadingElement = null;
 
     try {
-      // Load previous conversation before saving this new question.
       const history = await loadHistory();
-
       await saveMessage("user", message);
 
       const token = await currentUser.getIdToken();
       const studentProfile = getProfileData();
 
-      const container = document.getElementById("chatMessages");
-
+      const container = getMessagesEl();
       if (container) {
         loadingElement = document.createElement("div");
-        loadingElement.className = "chat-message assistant";
+        loadingElement.className = "card";
+        loadingElement.style.marginBottom = "10px";
         loadingElement.textContent = "AI Teacher is thinking...";
         container.appendChild(loadingElement);
         container.scrollTop = container.scrollHeight;
@@ -190,6 +196,7 @@
         },
         body: JSON.stringify({
           action: "chat",
+          type: "teacher",
           message,
           question: message,
           level: studentProfile.academyLevel,
@@ -200,13 +207,12 @@
       });
 
       const data = await response.json();
-
       if (!response.ok) {
         throw new Error(data.error || "AI connection failed.");
       }
 
       const answer = clean(
-        data.answer || data.response || data.message || data.content
+        data.answer || data.reply || data.response || data.message || data.content
       );
 
       if (!answer) {
@@ -219,20 +225,15 @@
       }
 
       renderMessage(answer, "assistant");
-
       await saveMessage("assistant", answer);
 
     } catch (error) {
       if (loadingElement) loadingElement.remove();
-
       console.error("AI Teacher error:", error);
-
       renderMessage(
-        "တောင်းပန်ပါတယ်။ ချိတ်ဆက်မှု အဆင်မပြေပါ။ " +
-        String(error.message || error),
+        "တောင်းပန်ပါတယ်။ ချိတ်ဆက်မှု အဆင်မပြေပါ။ " + String(error.message || error),
         "assistant"
       );
-
     } finally {
       sending = false;
       if (button) button.disabled = false;
@@ -242,20 +243,16 @@
 
   async function clearHistory() {
     const snapshot = await collection().get();
-
-    // Firestore batch limit is 500 operations.
     const docs = snapshot.docs;
 
     for (let i = 0; i < docs.length; i += 400) {
       const batch = getDB().batch();
-
-      docs.slice(i, i + 400).forEach(doc => {
-        batch.delete(doc.ref);
-      });
-
+      docs.slice(i, i + 400).forEach(doc => batch.delete(doc.ref));
       await batch.commit();
     }
 
+    const container = getMessagesEl();
+    if (container) container.innerHTML = "";
     historyLoadedFor = null;
   }
 
@@ -268,24 +265,23 @@
     getProfileData
   };
 
-  // Replace the existing AI Teacher send function.
+  // Replace the existing AI Teacher send function
   window.sendTeacherMessage = sendTeacherMessage;
 
-  // Restore the current user's conversation after login.
-  if (typeof auth !== "undefined") {
-    auth.onAuthStateChanged(currentUser => {
+  // Restore history after login
+  const a = getAuth();
+  if (a) {
+    a.onAuthStateChanged(currentUser => {
       historyLoadedFor = null;
-
       if (currentUser) {
         restoreHistory();
       }
     });
   }
 
-  // Preserve Enter-to-send behavior.
+  // Enter-to-send behavior
   document.addEventListener("DOMContentLoaded", () => {
-    const input = document.getElementById("chatInput");
-
+    const input = getInputEl();
     if (input) {
       input.addEventListener("keydown", event => {
         if (event.key === "Enter" && !event.shiftKey) {
@@ -295,5 +291,4 @@
       });
     }
   });
-
 })();
