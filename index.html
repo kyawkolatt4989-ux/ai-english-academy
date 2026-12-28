@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0b1020">
 <title>AI English Academy</title>
+<link rel="manifest" href="./manifest.json">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -991,7 +992,7 @@ function toggleSpeakingMic() {
   speakingRecognition.start();
 }
 
-/* VOCABULARY GAME */
+/* VOCABULARY GAME (Fallback; upgraded to interactive quiz by aea-extras.js) */
 async function startVocabularyGame() {
   const box = document.getElementById("gameContent");
   box.textContent = "Generating question...";
@@ -1059,6 +1060,7 @@ window.publishPost = publishPost;
 <script src="./curriculum-ui.js"></script>
 <script src="./curriculum.js"></script>
 <script src="./ai-teacher-memory.js"></script>
+<script src="./aea-extras.js"></script>
 
 </body>
 </html>
