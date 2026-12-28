@@ -1,11 +1,9 @@
-
 "use strict";
 
-/* AI ENGLISH ACADEMY — AI CORE V10 */
+/* AI ENGLISH ACADEMY — AI CORE V10.1 (OPTIMIZED) */
 
 (function () {
-  const API =
-    "https://ai-english-academy-new.kyawkolatt179822.workers.dev/ask";
+  const API = "https://ai-english-academy-new.kyawkolatt179822.workers.dev/ask";
 
   const LEVELS = [
     "Beginner A1",
@@ -15,13 +13,22 @@
     "Advanced C1"
   ];
 
+  const LEVEL_MAP = {
+    A1: "Beginner A1",
+    A2: "Elementary A2",
+    B1: "Intermediate B1",
+    B2: "Upper Intermediate B2",
+    C1: "Advanced C1"
+  };
+
   function getProfile() {
     return window.profile || {};
   }
 
   function getLevel() {
     const p = getProfile();
-    return p.academyLevel || p.level || "Beginner A1";
+    const raw = p.academyLevel || p.level || "Beginner A1";
+    return LEVEL_MAP[raw] || raw;
   }
 
   async function request(type, data = {}) {
@@ -49,7 +56,12 @@
       })
     });
 
-    const result = await response.json();
+    let result;
+    try {
+      result = await response.json();
+    } catch {
+      throw new Error("Server returned an invalid response.");
+    }
 
     if (!response.ok || result.status === "error") {
       throw new Error(result.error || "AI request failed.");
@@ -71,6 +83,7 @@
   function formatText(value) {
     return escapeHTML(value)
       .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+      .replace(/`([^`]+)`/g, "<code style='background:#f1f5f9;padding:2px 5px;border-radius:4px'>$1</code>")
       .replace(/\n/g, "<br>");
   }
 
@@ -83,7 +96,6 @@
     const db = firestore();
 
     if (!uid || !db) return null;
-
     return db.collection("users").doc(uid);
   }
 
