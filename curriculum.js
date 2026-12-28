@@ -1,12 +1,8 @@
-
 "use strict";
 
-/* AI ENGLISH ACADEMY — AI LEARNING SYSTEM V10 */
+/* AI ENGLISH ACADEMY — AI LEARNING SYSTEM V10 (FIXED) */
 
 (function () {
-  const Core = window.AEACore;
-  if (!Core) return;
-
   const $ = id => document.getElementById(id);
 
   let roadmap = null;
@@ -15,9 +11,38 @@
   let placementQuestions = [];
   let busy = false;
 
-  function profile() {
-    return Core.getProfile();
-  }
+  // Fallback Core if curriculum-ui.js isn't loaded or doesn't define AEACore
+  const Core = window.AEACore || {
+    LEVELS: ["Beginner A1", "Elementary A2", "Intermediate B1", "Upper Intermediate B2", "Advanced C1"],
+    getProfile: () => window.profile || {},
+    getLevel: () => window.profile?.level || "A1",
+    userRef: () => {
+      const user = window.auth?.currentUser;
+      return user && window.db ? window.db.collection("users").doc(user.uid) : null;
+    },
+    escapeHTML: value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[ch]),
+    formatText: text => String(text ?? "")
+      .replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch])
+      .replace(/\n/g, "<br>"),
+    request: async (type, payload) => {
+      if (typeof window.callAI !== "function") {
+        throw new Error("AI API (callAI) မတွေ့ပါ။");
+      }
+      let prompt = "";
+      if (type === "roadmap") {
+        prompt = `Create an English learning roadmap JSON for level "${payload.level}" and goal "${payload.goal}". Return ONLY valid JSON with structure: {"title":"...","description":"...","levels":[{"name":"...","units":[{"name":"...","lessons":[{"id":"l1","title":"...","topic":"...","description":"..."}]}]}]}`;
+      } else if (type === "lesson") {
+        prompt = `Write a detailed English lesson for level "${payload.level}" on topic: "${payload.topic}". Explain clearly in Burmese with English examples and include a practice exercise at the end.`;
+      } else if (type === "evaluate") {
+        prompt = `Evaluate this student's English answer for topic "${payload.topic}". Question: "${payload.question}". Student answer: "${payload.answer}". Give a score out of 100 like "Score: 85/100" and explain mistakes in Burmese.`;
+      } else if (type === "placement") {
+        prompt = `Create a 5-question English placement test. Return ONLY valid JSON: {"questions":[{"question":"...","options":["A","B","C","D"],"correctAnswer":"exact option text"}]}`;
+      }
+      return await window.callAI(prompt, { type, ...payload });
+    }
+  };
 
   function userRef() {
     return Core.userRef();
@@ -33,23 +58,25 @@
 
   function setBusy(value) {
     busy = value;
-
     document.querySelectorAll("[data-aea-action]").forEach(button => {
       button.disabled = value;
     });
   }
 
   function initialize() {
-    const page = $("page-lessons");
-    if (!page || $("aea-learning-system")) return;
+    // FIXED: support both page-course (index.html) and page-lessons
+    const page = $("aea-course-root") || $("page-course") || $("page-lessons");
+    if (!page) return;
 
-    page.insertAdjacentHTML("beforeend", `
+    if ($("aea-learning-system")) {
+      loadProgress();
+      return;
+    }
+
+    page.innerHTML = `
       <section id="aea-learning-system">
         <style>
-          #aea-learning-system {
-            margin: 16px 0;
-            color: inherit;
-          }
+          #aea-learning-system { margin: 16px 0; color: inherit; }
           #aea-learning-system .aea-panel {
             background: var(--card-bg, #fff);
             border: 1px solid var(--border-color, #e5e7eb);
@@ -60,65 +87,31 @@
           #aea-learning-system input,
           #aea-learning-system select,
           #aea-learning-system textarea {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 12px;
-            margin: 8px 0;
-            border: 1px solid #d1d5db;
-            border-radius: 10px;
-            font: inherit;
+            width: 100%; box-sizing: border-box;
+            padding: 12px; margin: 8px 0;
+            border: 1px solid #d1d5db; border-radius: 10px; font: inherit;
           }
           #aea-learning-system button {
-            border: 0;
-            border-radius: 10px;
-            padding: 11px 15px;
-            margin: 5px 4px 5px 0;
-            cursor: pointer;
-            background: #2563eb;
-            color: white;
-            font: inherit;
+            border: 0; border-radius: 10px; padding: 11px 15px;
+            margin: 5px 4px 5px 0; cursor: pointer;
+            background: #2563eb; color: white; font: inherit;
           }
-          #aea-learning-system button:disabled {
-            opacity: .5;
-            cursor: not-allowed;
-          }
-          #aea-learning-system .aea-secondary {
-            background: #64748b;
-          }
+          #aea-learning-system button:disabled { opacity: .5; cursor: not-allowed; }
+          #aea-learning-system .aea-secondary { background: #64748b; }
           #aea-learning-system .aea-lesson {
-            display: block;
-            width: 100%;
-            text-align: left;
-            background: transparent;
-            color: inherit;
-            border: 1px solid #d1d5db;
-            margin: 8px 0;
+            display: block; width: 100%; text-align: left;
+            background: transparent; color: inherit;
+            border: 1px solid #d1d5db; margin: 8px 0;
           }
-          #aea-learning-system .aea-lesson:disabled {
-            opacity: .45;
-          }
-          #aea-learning-system .aea-answer {
-            line-height: 1.8;
-            overflow-wrap: anywhere;
-          }
+          #aea-learning-system .aea-lesson:disabled { opacity: .45; }
+          #aea-learning-system .aea-answer { line-height: 1.8; overflow-wrap: anywhere; }
           #aea-learning-system .aea-question {
-            padding: 12px;
-            border: 1px solid #e5e7eb;
-            border-radius: 10px;
-            margin: 12px 0;
+            padding: 12px; border: 1px solid #e5e7eb;
+            border-radius: 10px; margin: 12px 0;
           }
-          #aea-learning-system .aea-question label {
-            display: block;
-            margin: 9px 0;
-          }
-          #aea-learning-system input[type="radio"] {
-            width: auto;
-            margin-right: 8px;
-          }
-          #aea-learning-system .aea-muted {
-            color: #64748b;
-            font-size: 13px;
-          }
+          #aea-learning-system .aea-question label { display: block; margin: 9px 0; }
+          #aea-learning-system input[type="radio"] { width: auto; margin-right: 8px; }
+          #aea-learning-system .aea-muted { color: #64748b; font-size: 13px; }
         </style>
 
         <div class="aea-panel">
@@ -133,8 +126,7 @@
           </select>
 
           <label>သင်ယူလိုတဲ့ ရည်မှန်းချက်</label>
-          <input id="aea-goal"
-            placeholder="ဥပမာ - Speaking, Grammar, Business English">
+          <input id="aea-goal" placeholder="ဥပမာ - Speaking, Grammar, Business English">
 
           <button data-aea-action="roadmap">✨ Generate My AI Course</button>
           <button class="aea-secondary" data-aea-action="load">Load Saved Course</button>
@@ -148,9 +140,10 @@
         <div id="aea-lesson" class="aea-panel" hidden></div>
         <div id="aea-placement" class="aea-panel" hidden></div>
       </section>
-    `);
+    `;
 
-    $("aea-level").value = Core.getLevel();
+    const levelSelect = $("aea-level");
+    if (levelSelect) levelSelect.value = Core.getLevel();
 
     loadProgress();
   }
@@ -164,9 +157,7 @@
       if (!doc.exists) return;
 
       const data = doc.data() || {};
-      completedIds = Array.isArray(data.aiCompletedLessonIds)
-        ? data.aiCompletedLessonIds
-        : [];
+      completedIds = Array.isArray(data.aiCompletedLessonIds) ? data.aiCompletedLessonIds : [];
 
       const saved = data.aiCourseRoadmap;
       if (saved && saved.levels) {
@@ -196,7 +187,8 @@
     let result = data?.data || data?.roadmap || data;
 
     if (typeof result === "string") {
-      result = JSON.parse(result);
+      const jsonMatch = result.match(/\{[\s\S]*\}/);
+      result = JSON.parse(jsonMatch ? jsonMatch[0] : result);
     }
 
     if (!result || !Array.isArray(result.levels)) {
@@ -204,7 +196,6 @@
     }
 
     let index = 0;
-
     result.levels = result.levels.map((level, li) => ({
       ...level,
       name: level.name || `Level ${li + 1}`,
@@ -233,18 +224,12 @@
       const level = $("aea-level")?.value || Core.getLevel();
       const goal = $("aea-goal")?.value.trim() || "Complete English";
 
-      const result = await Core.request("roadmap", {
-        level,
-        topic: goal,
-        goal
-      });
-
-      roadmap = normalizeRoadmap(result);
+      const result = await Core.request("roadmap", { level, topic: goal, goal });
+      roadmap = normalizeRoadmap(result.answer ? result.answer : result);
       await saveRoadmap();
 
       renderRoadmap();
       status("AI Course ဖန်တီးပြီးပါပြီ။");
-
     } catch (error) {
       status(error.message, true);
     } finally {
@@ -259,8 +244,7 @@
     await ref.set({
       aiCourseRoadmap: roadmap,
       aiCompletedLessonIds: completedIds,
-      aiCourseUpdatedAt:
-        firebase.firestore.FieldValue.serverTimestamp()
+      aiCourseUpdatedAt: firebase.firestore.FieldValue.serverTimestamp()
     }, { merge: true });
   }
 
@@ -287,7 +271,6 @@
       renderRoadmap();
       renderProgress(data.aiLessonsCompleted || completedIds.length);
       status("Saved course ဖွင့်ပြီးပါပြီ။");
-
     } catch (error) {
       status(error.message, true);
     } finally {
@@ -297,9 +280,7 @@
 
   function allLessons() {
     if (!roadmap) return [];
-
     const lessons = [];
-
     roadmap.levels.forEach((level, li) => {
       (level.units || []).forEach((unit, ui) => {
         (unit.lessons || []).forEach(lesson => {
@@ -314,7 +295,6 @@
         });
       });
     });
-
     return lessons;
   }
 
@@ -323,12 +303,9 @@
     if (!el || !roadmap) return;
 
     const lessons = allLessons();
-    const completed = lessons.filter(item =>
-      completedIds.includes(item.id)
-    ).length;
+    const completed = lessons.filter(item => completedIds.includes(item.id)).length;
 
     el.hidden = false;
-
     let html = `
       <h2>${Core.escapeHTML(roadmap.title || "My AI Course")}</h2>
       <p>${Core.escapeHTML(roadmap.description || "")}</p>
@@ -337,16 +314,12 @@
 
     roadmap.levels.forEach(level => {
       html += `<h3>${Core.escapeHTML(level.name)}</h3>`;
-
       (level.units || []).forEach(unit => {
         html += `<h4>${Core.escapeHTML(unit.name)}</h4>`;
-
         (unit.lessons || []).forEach(lesson => {
           const index = lessons.findIndex(item => item.id === lesson.id);
           const done = completedIds.includes(lesson.id);
-          const previousDone = index === 0 ||
-            completedIds.includes(lessons[index - 1]?.id);
-
+          const previousDone = index === 0 || completedIds.includes(lessons[index - 1]?.id);
           const locked = !done && !previousDone;
 
           html += `
@@ -357,9 +330,7 @@
               ${done ? "✅" : locked ? "🔒" : "📘"}
               ${Core.escapeHTML(lesson.title)}
               <br>
-              <span class="aea-muted">
-                ${Core.escapeHTML(lesson.description || lesson.skill || "")}
-              </span>
+              <span class="aea-muted">${Core.escapeHTML(lesson.description || lesson.skill || "")}</span>
             </button>
           `;
         });
@@ -371,7 +342,6 @@
 
   async function generateLesson(id) {
     if (busy) return;
-
     const meta = allLessons().find(item => item.id === id);
     if (!meta) return;
 
@@ -387,14 +357,9 @@
         lessonId: meta.id
       });
 
-      renderLesson(result.answer || "Lesson content unavailable.");
+      renderLesson(result.answer || result.reply || "Lesson content unavailable.");
       status("သင်ခန်းစာ အသင့်ဖြစ်ပါပြီ။");
-
-      $("aea-lesson")?.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
-
+      $("aea-lesson")?.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (error) {
       status(error.message, true);
     } finally {
@@ -407,20 +372,13 @@
     if (!el) return;
 
     el.hidden = false;
-
     el.innerHTML = `
       <h2>📖 ${Core.escapeHTML(currentLesson?.title || "AI Lesson")}</h2>
       <div class="aea-answer">${Core.formatText(answer)}</div>
-
       <hr>
-
       <h3>✍️ Practice Your English</h3>
       <p>AI သင်ခန်းစာထဲက လေ့ကျင့်ခန်းကို ဖြေဆိုပါ။</p>
-
-      <textarea id="aea-student-answer"
-        rows="6"
-        placeholder="Write your answer here..."></textarea>
-
+      <textarea id="aea-student-answer" rows="6" placeholder="Write your answer here..."></textarea>
       <button data-aea-action="evaluate">Check My Answer</button>
       <div id="aea-evaluation"></div>
     `;
@@ -446,7 +404,7 @@
         expectedAnswer: currentLesson.description || ""
       });
 
-      const text = result.answer || "";
+      const text = result.answer || result.reply || "";
       const scoreMatch = text.match(/(?:score|အမှတ်)\s*[:：]?\s*(\d{1,3})\s*\/\s*100/i);
       const score = scoreMatch ? Math.min(100, Number(scoreMatch[1])) : 0;
 
@@ -465,7 +423,6 @@
       } else {
         status("ထပ်မံလေ့ကျင့်ပါ။ 80 မှတ်ရမှ သင်ခန်းစာပြီးမြောက်ပါမယ်။");
       }
-
     } catch (error) {
       status(error.message, true);
     } finally {
@@ -483,10 +440,7 @@
     await firebase.firestore().runTransaction(async transaction => {
       const doc = await transaction.get(ref);
       const data = doc.exists ? doc.data() : {};
-
-      const ids = Array.isArray(data.aiCompletedLessonIds)
-        ? data.aiCompletedLessonIds
-        : [];
+      const ids = Array.isArray(data.aiCompletedLessonIds) ? data.aiCompletedLessonIds : [];
 
       if (ids.includes(lessonId)) {
         completedIds = ids;
@@ -494,7 +448,6 @@
       }
 
       const nextIds = [...ids, lessonId];
-
       transaction.set(ref, {
         aiCompletedLessonIds: nextIds,
         aiLessonsCompleted: nextIds.length,
@@ -509,10 +462,8 @@
       newlyCompleted = true;
     });
 
-    if (newlyCompleted) {
-      if (typeof window.addXP === "function") {
-        await window.addXP(20, true);
-      }
+    if (newlyCompleted && typeof window.addXP === "function") {
+      await window.addXP(20, true);
     }
 
     renderRoadmap();
@@ -521,25 +472,22 @@
 
   async function startPlacement() {
     if (busy) return;
-
     setBusy(true);
     status("AI က Placement Test ဖန်တီးနေပါတယ်...");
 
     try {
       const result = await Core.request("placement", {});
-      const data = result.data || JSON.parse(result.answer || "{}");
-
-      placementQuestions = Array.isArray(data.questions)
-        ? data.questions
-        : [];
-
-      if (!placementQuestions.length) {
-        throw new Error("Placement questions မရရှိပါ။");
+      let data = result.data;
+      if (!data && result.answer) {
+        const jsonMatch = String(result.answer).match(/\{[\s\S]*\}/);
+        data = JSON.parse(jsonMatch ? jsonMatch[0] : result.answer);
       }
+
+      placementQuestions = Array.isArray(data?.questions) ? data.questions : [];
+      if (!placementQuestions.length) throw new Error("Placement questions မရရှိပါ။");
 
       renderPlacement();
       status("Placement Test အသင့်ဖြစ်ပါပြီ။");
-
     } catch (error) {
       status(error.message, true);
     } finally {
@@ -552,7 +500,6 @@
     if (!el) return;
 
     el.hidden = false;
-
     let html = `
       <h2>📝 AI Placement Test</h2>
       <p>မေးခွန်းအားလုံးကို ဖြေဆိုပြီး Submit လုပ်ပါ။</p>
@@ -565,9 +512,7 @@
           <strong>${index + 1}. ${Core.escapeHTML(q.question)}</strong>
           ${(q.options || []).map(option => `
             <label>
-              <input type="radio"
-                name="aea-q-${index}"
-                value="${Core.escapeHTML(option)}">
+              <input type="radio" name="aea-q-${index}" value="${Core.escapeHTML(option)}">
               ${Core.escapeHTML(option)}
             </label>
           `).join("")}
@@ -582,7 +527,6 @@
     `;
 
     el.innerHTML = html;
-
     $("aea-placement-form").addEventListener("submit", submitPlacement);
   }
 
@@ -591,11 +535,9 @@
     if (busy) return;
 
     const form = event.currentTarget;
-    const answers = placementQuestions.map((q, index) => {
-      return form.querySelector(
-        `input[name="aea-q-${index}"]:checked`
-      )?.value || "";
-    });
+    const answers = placementQuestions.map((q, index) =>
+      form.querySelector(`input[name="aea-q-${index}"]:checked`)?.value || ""
+    );
 
     if (answers.some(answer => !answer)) {
       status("မေးခွန်းအားလုံး ဖြေဆိုပေးပါ။", true);
@@ -607,14 +549,10 @@
 
     try {
       const correct = placementQuestions.filter((q, index) =>
-        String(q.correctAnswer).trim().toLowerCase() ===
-        String(answers[index]).trim().toLowerCase()
+        String(q.correctAnswer).trim().toLowerCase() === String(answers[index]).trim().toLowerCase()
       ).length;
 
-      const score = Math.round(
-        correct / placementQuestions.length * 100
-      );
-
+      const score = Math.round(correct / placementQuestions.length * 100);
       let level = "Beginner A1";
       if (score >= 90) level = "Advanced C1";
       else if (score >= 75) level = "Upper Intermediate B2";
@@ -622,14 +560,12 @@
       else if (score >= 35) level = "Elementary A2";
 
       const ref = userRef();
-
       if (ref) {
         await ref.set({
           academyLevel: level,
           placementScore: score,
           placementCompleted: true,
-          placementUpdatedAt:
-            firebase.firestore.FieldValue.serverTimestamp()
+          placementUpdatedAt: firebase.firestore.FieldValue.serverTimestamp()
         }, { merge: true });
       }
 
@@ -647,14 +583,11 @@
           <h2>${score}/100</h2>
           <p>Your estimated level: <strong>${Core.escapeHTML(level)}</strong></p>
           <p>သင့်အဆင့်အလိုက် သင်ရိုးအသစ် ဖန်တီးနိုင်ပါပြီ။</p>
-          <button type="button" data-aea-action="roadmap">
-            Generate My Course
-          </button>
+          <button type="button" data-aea-action="roadmap">Generate My Course</button>
         </div>
       `;
 
       status("Placement Test ပြီးပါပြီ။");
-
     } catch (error) {
       status(error.message, true);
     } finally {
@@ -667,7 +600,6 @@
     if (!button || button.disabled) return;
 
     const action = button.dataset.aeaAction;
-
     if (action === "roadmap") generateRoadmap();
     if (action === "load") loadRoadmap();
     if (action === "placement") startPlacement();
