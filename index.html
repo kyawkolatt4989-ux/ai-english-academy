@@ -31,7 +31,7 @@ body {
   color:var(--text);
   font-family:Inter,"Noto Sans Myanmar",sans-serif;
 }
-button,input,textarea {font:inherit}
+button,input,textarea,select {font:inherit}
 button {cursor:pointer}
 .hidden {display:none!important}
 .muted {color:var(--muted)}
@@ -48,6 +48,7 @@ button {cursor:pointer}
   background:var(--primary);color:white;font-weight:700;
 }
 .btn:hover {background:var(--primary-dark)}
+.btn:disabled {opacity:.55;cursor:not-allowed}
 .btn-secondary {
   background:#f0efff;color:var(--primary);
 }
@@ -56,12 +57,12 @@ button {cursor:pointer}
   width:100%;background:white;color:#333;
   border:1px solid var(--border);
 }
-input,textarea {
+input,textarea,select {
   width:100%;padding:13px 14px;
   border:1px solid var(--border);
   border-radius:12px;background:white;outline:none;
 }
-input:focus,textarea:focus {border-color:var(--primary)}
+input:focus,textarea:focus,select:focus {border-color:var(--primary)}
 label {font-size:13px;font-weight:700;display:block;margin-bottom:7px}
 .field {margin-bottom:16px}
 .card {
@@ -301,8 +302,8 @@ label {font-size:13px;font-weight:700;display:block;margin-bottom:7px}
           </div>
           <div class="card feature-card" onclick="navigate('speaking')">
             <div class="feature-icon">🎤</div>
-            <h3>Speaking</h3>
-            <p class="muted small">Speaking လေ့ကျင့်မှုများ ပြုလုပ်ပါ။</p>
+            <h3>Auto Speaking</h3>
+            <p class="muted small">AI နဲ့ တစ်ခုပြီးတစ်ခု အသံနဲ့ အပြန်အလှန် ပြောဆိုလေ့ကျင့်ပါ။</p>
           </div>
         </div>
       </section>
@@ -321,15 +322,46 @@ label {font-size:13px;font-weight:700;display:block;margin-bottom:7px}
         </div>
       </section>
 
-      <!-- SPEAKING -->
+      <!-- AUTO SPEAKING -->
       <section id="page-speaking" class="page">
-        <h1 class="section-title">🎤 Speaking Practice</h1>
+        <h1 class="section-title">🎤 Auto Speaking Practice</h1>
         <div class="card">
-          <h3>Practice Your English</h3>
-          <p class="muted">နေ့စဉ် English Speaking ကို လေ့ကျင့်ပါ။</p>
-          <textarea id="speakingText" rows="5" placeholder="Type your English speaking practice here..."></textarea>
-          <button class="btn" style="margin-top:12px" onclick="evaluateSpeaking()">Evaluate My English</button>
-          <div id="speakingResult" class="page-content"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <div>
+              <h3 style="margin:0">AI Speaking Partner</h3>
+              <p class="muted small" style="margin:4px 0 0">AI က တစ်ခုပြီးတစ်ခု Auto မေးပြီး အသံနဲ့ပါ လေ့ကျင့်ပေးပါမယ်။</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn" id="spStartBtn" type="button" onclick="startAutoSpeaking()">▶ Start Auto Speaking</button>
+              <button class="btn btn-secondary" type="button" onclick="stopAutoSpeaking()">⏹ Stop</button>
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px">
+            <label for="speakingTopic">Topic (ခေါင်းစဉ်)</label>
+            <select id="speakingTopic">
+              <option value="Daily Life & Routine">Daily Life & Routine (နေ့စဉ်ဘဝ)</option>
+              <option value="Job Interview & Work">Job Interview & Work (အလုပ်နှင့် အင်တာဗျူး)</option>
+              <option value="Travel & Hotel">Travel & Hotel (ခရီးသွားနှင့် ဟိုတယ်)</option>
+              <option value="Ordering Food & Shopping">Ordering Food & Shopping (စားသောက်ဆိုင်နှင့် ဈေးဝယ်)</option>
+              <option value="Free Talk">Free Talk (လွတ်လပ်စွာ ပြောဆိုခြင်း)</option>
+            </select>
+          </div>
+
+          <div id="speakingChat" style="min-height:240px;max-height:420px;overflow-y:auto;padding:12px;background:#f7f9fc;border:1px solid var(--border);border-radius:14px;margin-bottom:12px">
+            <div class="muted small" style="text-align:center;padding:30px 10px">
+              <strong>Start Auto Speaking</strong> ကို နှိပ်ပြီး စတင်လေ့ကျင့်ပါ။
+            </div>
+          </div>
+
+          <div id="speakingStatus" class="small muted" style="margin-bottom:8px"></div>
+
+          <textarea id="speakingText" rows="2" placeholder="ဒီမှာ စာရိုက်ပြီး ဖြေပါ (သို့မဟုတ် Mic နှိပ်ပြီး ပြောပါ)..."></textarea>
+          <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">
+            <button class="btn" id="spSendBtn" type="button" onclick="sendSpeakingReply()">Send Answer</button>
+            <button class="btn btn-secondary" id="spMicBtn" type="button" onclick="toggleSpeakingMic()">🎙 Speak (Mic)</button>
+            <button class="btn btn-secondary" type="button" onclick="replayLastQuestion()">🔊 Replay</button>
+          </div>
         </div>
       </section>
 
@@ -339,7 +371,7 @@ label {font-size:13px;font-weight:700;display:block;margin-bottom:7px}
         <div class="card">
           <h3>Vocabulary Practice</h3>
           <p class="muted">English စကားလုံးများကို နေ့စဉ်လေ့ကျင့်ပါ။</p>
-          <div id="gameContent">Ready to practice?</div>
+          <div id="gameContent" class="page-content" style="margin-top:12px">Ready to practice?</div>
           <button class="btn" style="margin-top:14px" onclick="startVocabularyGame()">Start Game</button>
         </div>
       </section>
@@ -351,7 +383,7 @@ label {font-size:13px;font-weight:700;display:block;margin-bottom:7px}
           <p class="muted">Grammar၊ Vocabulary၊ Translation နဲ့ English အကြောင်း မေးမြန်းနိုင်ပါတယ်။</p>
           <div id="teacherMessages" style="min-height:220px;max-height:450px;overflow:auto;margin:15px 0"></div>
           <textarea id="teacherInput" rows="3" placeholder="Ask your AI English Teacher..."></textarea>
-          <button class="btn" style="margin-top:12px" onclick="sendTeacherMessage()">Send Message</button>
+          <button class="btn" id="chatSend" style="margin-top:12px" onclick="sendTeacherMessage()">Send Message</button>
         </div>
       </section>
 
@@ -391,7 +423,7 @@ label {font-size:13px;font-weight:700;display:block;margin-bottom:7px}
           </div>
           <div class="field">
             <label>English Level</label>
-            <select id="profileLevel" style="width:100%;padding:13px;border:1px solid var(--border);border-radius:12px">
+            <select id="profileLevel">
               <option value="A1">Beginner A1</option>
               <option value="A2">Elementary A2</option>
               <option value="B1">Intermediate B1</option>
@@ -416,7 +448,7 @@ label {font-size:13px;font-weight:700;display:block;margin-bottom:7px}
 <script>
 "use strict";
 
-/* FIREBASE CONFIG (NEW API KEY) */
+/* FIREBASE CONFIG */
 const firebaseConfig = {
   apiKey: "AIzaSyC9tyljy8Btl3SPzSUfnk2irj4tMnNF0WQ",
   authDomain: "mytunebox-af0e9.firebaseapp.com",
@@ -443,150 +475,154 @@ let communityUnsubscribe = null;
 /* AUTH UI */
 function showAuthMode(mode) {
   authMode = mode;
-  document.getElementById("loginTab").classList.toggle("active",mode==="login");
-  document.getElementById("registerTab").classList.toggle("active",mode==="register");
-  document.getElementById("nameField").classList.toggle("hidden",mode!=="register");
-  document.getElementById("authSubmit").textContent = mode==="login"?"Login":"Create Account";
-  document.getElementById("authPassword").autocomplete = mode==="login"?"current-password":"new-password";
+  document.getElementById("loginTab").classList.toggle("active", mode === "login");
+  document.getElementById("registerTab").classList.toggle("active", mode === "register");
+  document.getElementById("nameField").classList.toggle("hidden", mode !== "register");
+  document.getElementById("authSubmit").textContent = mode === "login" ? "Login" : "Create Account";
+  document.getElementById("authPassword").autocomplete = mode === "login" ? "current-password" : "new-password";
   setAuthMessage("");
 }
 
-function setAuthMessage(message,type="error") {
-  const el=document.getElementById("authMessage");
-  el.textContent=message;
-  el.className="auth-message "+(message?type:"");
+function setAuthMessage(message, type = "error") {
+  const el = document.getElementById("authMessage");
+  el.textContent = message;
+  el.className = "auth-message " + (message ? type : "");
 }
 
-document.getElementById("authForm").addEventListener("submit",async e=>{
+document.getElementById("authForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const email=document.getElementById("authEmail").value.trim();
-  const password=document.getElementById("authPassword").value;
-  const name=document.getElementById("authName").value.trim();
-  const btn=document.getElementById("authSubmit");
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const name = document.getElementById("authName").value.trim();
+  const btn = document.getElementById("authSubmit");
 
-  btn.disabled=true;
-  btn.textContent="Please wait...";
+  btn.disabled = true;
+  btn.textContent = "Please wait...";
   setAuthMessage("");
 
   try {
-    if(authMode==="register") {
-      if(!name) throw new Error("အမည်ထည့်ပေးပါ။");
-      const result=await auth.createUserWithEmailAndPassword(email,password);
-      await result.user.updateProfile({displayName:name});
+    if (authMode === "register") {
+      if (!name) throw new Error("အမည်ထည့်ပေးပါ။");
+      const result = await auth.createUserWithEmailAndPassword(email, password);
+      await result.user.updateProfile({ displayName: name });
       await db.collection("users").doc(result.user.uid).set({
-        uid:result.user.uid,
+        uid: result.user.uid,
         name,
         email,
-        level:"A1",
-        xp:0,
-        completedLessons:[],
-        streak:0,
-        createdAt:firebase.firestore.FieldValue.serverTimestamp()
-      },{merge:true});
+        level: "A1",
+        xp: 0,
+        completedLessons: [],
+        streak: 0,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
     } else {
-      await auth.signInWithEmailAndPassword(email,password);
+      await auth.signInWithEmailAndPassword(email, password);
     }
-  } catch(error) {
+  } catch (error) {
     setAuthMessage(firebaseErrorMessage(error));
   } finally {
-    btn.disabled=false;
-    btn.textContent=authMode==="login"?"Login":"Create Account";
+    btn.disabled = false;
+    btn.textContent = authMode === "login" ? "Login" : "Create Account";
   }
 });
 
 async function googleLogin() {
   try {
-    const provider=new firebase.auth.GoogleAuthProvider();
-    const result=await auth.signInWithPopup(provider);
-    const ref=db.collection("users").doc(result.user.uid);
-    const snap=await ref.get();
+    const provider = new firebase.auth.GoogleAuthProvider();
+    const result = await auth.signInWithPopup(provider);
+    const ref = db.collection("users").doc(result.user.uid);
+    const snap = await ref.get();
 
-    if(!snap.exists) {
+    if (!snap.exists) {
       await ref.set({
-        uid:result.user.uid,
-        name:result.user.displayName||"Student",
-        email:result.user.email,
-        level:"A1",
-        xp:0,
-        completedLessons:[],
-        streak:0,
-        createdAt:firebase.firestore.FieldValue.serverTimestamp()
+        uid: result.user.uid,
+        name: result.user.displayName || "Student",
+        email: result.user.email,
+        level: "A1",
+        xp: 0,
+        completedLessons: [],
+        streak: 0,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
       });
     }
-  } catch(error) {
+  } catch (error) {
     setAuthMessage(firebaseErrorMessage(error));
   }
 }
 
 function firebaseErrorMessage(error) {
-  const messages={
-    "auth/invalid-email":"Email လိပ်စာ မှားယွင်းနေပါတယ်။",
-    "auth/user-not-found":"ဒီ Email နဲ့ Account မရှိပါ။",
-    "auth/wrong-password":"Password မှားယွင်းနေပါတယ်။",
-    "auth/invalid-credential":"Email သို့မဟုတ် Password မှားနေပါတယ်။",
-    "auth/email-already-in-use":"ဒီ Email ကို အသုံးပြုပြီးသားဖြစ်ပါတယ်။",
-    "auth/weak-password":"Password အနည်းဆုံး ၆ လုံး ထည့်ပါ။",
-    "auth/popup-closed-by-user":"Google Login ကို ပိတ်လိုက်ပါတယ်။",
-    "auth/api-key-not-valid.-please-pass-a-valid-api-key.":"Firebase API Key ကို Firebase Auth က လက်မခံပါ။"
+  const messages = {
+    "auth/invalid-email": "Email လိပ်စာ မှားယွင်းနေပါတယ်။",
+    "auth/user-not-found": "ဒီ Email နဲ့ Account မရှိပါ။",
+    "auth/wrong-password": "Password မှားယွင်းနေပါတယ်။",
+    "auth/invalid-credential": "Email သို့မဟုတ် Password မှားနေပါတယ်။",
+    "auth/email-already-in-use": "ဒီ Email ကို အသုံးပြုပြီးသားဖြစ်ပါတယ်။",
+    "auth/weak-password": "Password အနည်းဆုံး ၆ လုံး ထည့်ပါ။",
+    "auth/popup-closed-by-user": "Google Login ကို ပိတ်လိုက်ပါတယ်။",
+    "auth/api-key-not-valid.-please-pass-a-valid-api-key.": "Firebase API Key ကို Firebase Auth က လက်မခံပါ။"
   };
-  return messages[error.code]||error.message||"တစ်ခုခုမှားယွင်းနေပါတယ်။";
+  return messages[error.code] || error.message || "တစ်ခုခုမှားယွင်းနေပါတယ်။";
 }
 
 async function logout() {
-  if(!confirm("Logout လုပ်မှာ သေချာပါသလား?")) return;
-  if(communityUnsubscribe) communityUnsubscribe();
+  if (!confirm("Logout လုပ်မှာ သေချာပါသလား?")) return;
+  stopAutoSpeaking();
+  if (communityUnsubscribe) communityUnsubscribe();
   await auth.signOut();
 }
 
 /* AUTH STATE */
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(console.error);
 
-auth.onAuthStateChanged(async user=>{
-  if(!user) {
-    window.profile=null;
+auth.onAuthStateChanged(async user => {
+  if (!user) {
+    window.profile = null;
     document.getElementById("authScreen").classList.remove("hidden");
     document.getElementById("appScreen").classList.add("hidden");
     return;
   }
 
   try {
-    const ref=db.collection("users").doc(user.uid);
-    const snap=await ref.get();
+    const ref = db.collection("users").doc(user.uid);
+    const snap = await ref.get();
 
-    if(!snap.exists) {
+    if (!snap.exists) {
       await ref.set({
-        uid:user.uid,
-        name:user.displayName||"Student",
-        email:user.email,
-        level:"A1",
-        xp:0,
-        completedLessons:[],
-        streak:0
-      },{merge:true});
+        uid: user.uid,
+        name: user.displayName || "Student",
+        email: user.email,
+        level: "A1",
+        xp: 0,
+        completedLessons: [],
+        streak: 0
+      }, { merge: true });
     }
 
-    const fresh=await ref.get();
-    window.profile={uid:user.uid,...fresh.data()};
+    const fresh = await ref.get();
+    window.profile = { uid: user.uid, ...fresh.data() };
     renderProfile();
     document.getElementById("authScreen").classList.add("hidden");
     document.getElementById("appScreen").classList.remove("hidden");
 
     loadCommunity();
     window.AEA?.init?.();
-  } catch(error) {
-    console.error("Profile loading error:",error);
+  } catch (error) {
+    console.error("Profile loading error:", error);
   }
 });
 
 /* NAVIGATION */
-function navigate(page,button) {
-  document.querySelectorAll(".page").forEach(el=>el.classList.remove("active"));
-  document.getElementById("page-"+page)?.classList.add("active");
+function navigate(page, button) {
+  document.querySelectorAll(".page").forEach(el => el.classList.remove("active"));
+  document.getElementById("page-" + page)?.classList.add("active");
 
-  document.querySelectorAll(".nav-item").forEach(el=>el.classList.remove("active"));
-  if(button) button.classList.add("active");
-  else document.querySelector('[data-page="'+page+'"]')?.classList.add("active");
+  document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+  if (button) button.classList.add("active");
+  else document.querySelector('[data-page="' + page + '"]')?.classList.add("active");
 
+  if (page !== "speaking") {
+    stopAutoSpeaking();
+  }
   document.getElementById("sidebar").classList.remove("open");
 }
 
@@ -596,215 +632,402 @@ function toggleSidebar() {
 
 /* PROFILE */
 function renderProfile() {
-  const p=window.profile||{};
-  const name=p.name||auth.currentUser?.displayName||"Student";
-  document.getElementById("headerName").textContent=name;
-  document.getElementById("welcomeName").textContent=name;
-  document.getElementById("headerAvatar").textContent=name.charAt(0).toUpperCase();
-  document.getElementById("statXP").textContent=p.xp||0;
-  document.getElementById("statLessons").textContent=(p.completedLessons||[]).length;
-  document.getElementById("statStreak").textContent=p.streak||0;
-  document.getElementById("statLevel").textContent=p.level||"A1";
-  document.getElementById("profileName").value=p.name||name;
-  document.getElementById("profileEmail").value=p.email||auth.currentUser?.email||"";
-  document.getElementById("profileLevel").value=p.level||"A1";
+  const p = window.profile || {};
+  const name = p.name || auth.currentUser?.displayName || "Student";
+  const lessonsCount = Array.isArray(p.aiCompletedLessonIds)
+    ? p.aiCompletedLessonIds.length
+    : (p.completedLessons || []).length;
 
-  const progress=Math.min(100,Math.round(((p.completedLessons||[]).length/50)*100));
-  document.getElementById("progressText").textContent=progress+"%";
-  document.getElementById("progressBar").style.width=progress+"%";
-  document.getElementById("parentProgress").textContent="XP: "+(p.xp||0)+" · Lessons: "+(p.completedLessons||[]).length;
+  document.getElementById("headerName").textContent = name;
+  document.getElementById("welcomeName").textContent = name;
+  document.getElementById("headerAvatar").textContent = name.charAt(0).toUpperCase();
+  document.getElementById("statXP").textContent = p.xp || 0;
+  document.getElementById("statLessons").textContent = lessonsCount;
+  document.getElementById("statStreak").textContent = p.streak || 0;
+  document.getElementById("statLevel").textContent = p.level || "A1";
+  document.getElementById("profileName").value = p.name || name;
+  document.getElementById("profileEmail").value = p.email || auth.currentUser?.email || "";
+  document.getElementById("profileLevel").value = p.level || "A1";
+
+  const progress = Math.min(100, Math.round((lessonsCount / 50) * 100));
+  document.getElementById("progressText").textContent = progress + "%";
+  document.getElementById("progressBar").style.width = progress + "%";
+  document.getElementById("parentProgress").textContent = "XP: " + (p.xp || 0) + " · Lessons: " + lessonsCount;
 }
 
 async function saveProfile() {
-  const user=auth.currentUser;
-  if(!user) return;
+  const user = auth.currentUser;
+  if (!user) return;
 
-  const name=document.getElementById("profileName").value.trim();
-  const level=document.getElementById("profileLevel").value;
-  const message=document.getElementById("profileMessage");
+  const name = document.getElementById("profileName").value.trim();
+  const level = document.getElementById("profileLevel").value;
+  const message = document.getElementById("profileMessage");
 
-  if(!name) {
-    message.textContent="အမည်ထည့်ပေးပါ။";
-    message.className="auth-message error";
+  if (!name) {
+    message.textContent = "အမည်ထည့်ပေးပါ။";
+    message.className = "auth-message error";
     return;
   }
 
   try {
-    await db.collection("users").doc(user.uid).set({name,level},{merge:true});
-    await user.updateProfile({displayName:name});
-    window.profile={...window.profile,name,level};
+    await db.collection("users").doc(user.uid).set({ name, level }, { merge: true });
+    await user.updateProfile({ displayName: name });
+    window.profile = { ...window.profile, name, level };
     renderProfile();
-    message.textContent="Profile သိမ်းဆည်းပြီးပါပြီ။";
-    message.className="auth-message success";
-  } catch(error) {
-    message.textContent=error.message;
-    message.className="auth-message error";
+    message.textContent = "Profile သိမ်းဆည်းပြီးပါပြီ။";
+    message.className = "auth-message success";
+  } catch (error) {
+    message.textContent = error.message;
+    message.className = "auth-message error";
   }
 }
 
 /* XP */
-window.addXP=async function(amount=10) {
-  const user=auth.currentUser;
-  if(!user) return;
+window.addXP = async function(amount = 10) {
+  const user = auth.currentUser;
+  if (!user) return;
 
-  const ref=db.collection("users").doc(user.uid);
-  await db.runTransaction(async transaction=>{
-    const snap=await transaction.get(ref);
-    const data=snap.data()||{};
-    transaction.set(ref,{xp:(data.xp||0)+amount},{merge:true});
+  const ref = db.collection("users").doc(user.uid);
+  await db.runTransaction(async transaction => {
+    const snap = await transaction.get(ref);
+    const data = snap.data() || {};
+    transaction.set(ref, { xp: (data.xp || 0) + amount }, { merge: true });
   });
 
-  const snap=await ref.get();
-  window.profile={...window.profile,...snap.data()};
+  const snap = await ref.get();
+  window.profile = { ...window.profile, ...snap.data() };
   renderProfile();
 };
 
 /* AI API */
-window.callAI=async function(message,extra={}) {
-  const endpoint="https://ai-english-academy-new.kyawkolatt179822.workers.dev/ask";
-  const user=auth.currentUser;
-  if(!user) throw new Error("Login အရင်ဝင်ပါ။");
+window.callAI = async function(message, extra = {}) {
+  const endpoint = "https://ai-english-academy-new.kyawkolatt179822.workers.dev/ask";
+  const user = auth.currentUser;
+  if (!user) throw new Error("Login အရင်ဝင်ပါ။");
 
-  const token=await user.getIdToken();
-  const response=await fetch(endpoint,{
-    method:"POST",
-    headers:{
-      "Content-Type":"application/json",
-      "Authorization":"Bearer "+token
+  const token = await user.getIdToken();
+  const response = await fetch(endpoint, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + token
     },
-    body:JSON.stringify({
+    body: JSON.stringify({
       message,
-      profile:window.profile||{},
+      profile: window.profile || {},
       ...extra
     })
   });
 
-  const data=await response.json();
-  if(!response.ok) throw new Error(data.error||"AI request failed");
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "AI request failed");
   return data;
 };
 
-/* AI TEACHER */
+/* AI TEACHER (Fallback; overridden by ai-teacher-memory.js if loaded) */
 async function sendTeacherMessage() {
-  const input=document.getElementById("teacherInput");
-  const messages=document.getElementById("teacherMessages");
-  const question=input.value.trim();
-  if(!question) return;
+  const input = document.getElementById("teacherInput");
+  const messages = document.getElementById("teacherMessages");
+  const question = input.value.trim();
+  if (!question) return;
 
-  input.value="";
-  messages.innerHTML+=`<div class="card" style="margin-bottom:10px;background:#f0efff"><strong>You</strong><p>${escapeHTML(question)}</p></div>`;
+  input.value = "";
+  messages.innerHTML += `<div class="card" style="margin-bottom:10px;background:#f0efff"><strong>You</strong><p>${escapeHTML(question)}</p></div>`;
 
-  const loading=document.createElement("div");
-  loading.className="card";
-  loading.textContent="AI Teacher is thinking...";
+  const loading = document.createElement("div");
+  loading.className = "card";
+  loading.textContent = "AI Teacher is thinking...";
   messages.appendChild(loading);
-  messages.scrollTop=messages.scrollHeight;
+  messages.scrollTop = messages.scrollHeight;
 
   try {
-    const result=await window.callAI(question,{type:"teacher"});
-    loading.innerHTML="<strong>AI Teacher</strong><div class='page-content'></div>";
-    loading.querySelector("div").textContent=result.answer||result.reply||JSON.stringify(result);
-  } catch(error) {
-    loading.textContent="Error: "+error.message;
+    const result = await window.callAI(question, { type: "chat" });
+    loading.innerHTML = "<strong>AI Teacher</strong><div class='page-content' style='white-space:pre-wrap'></div>";
+    loading.querySelector("div").textContent = result.answer || result.reply || JSON.stringify(result);
+  } catch (error) {
+    loading.textContent = "Error: " + error.message;
   }
-  messages.scrollTop=messages.scrollHeight;
+  messages.scrollTop = messages.scrollHeight;
 }
 
-/* SPEAKING EVALUATION */
-async function evaluateSpeaking() {
-  const text=document.getElementById("speakingText").value.trim();
-  const resultBox=document.getElementById("speakingResult");
-  if(!text) return;
+/* AUTO SPEAKING CONVERSATION */
+let speakingActive = false;
+let speakingBusy = false;
+let speakingHistory = [];
+let lastSpokenQuestion = "";
+let speakingRecognition = null;
+let micListening = false;
 
-  resultBox.textContent="Evaluating...";
-  try {
-    const result=await window.callAI(
-      "Evaluate this English writing as speaking practice. Correct grammar, explain mistakes in Burmese, and provide a natural version:\n"+text,
-      {type:"speaking-evaluation"}
-    );
-    resultBox.textContent=result.answer||result.reply||JSON.stringify(result);
-  } catch(error) {
-    resultBox.textContent=error.message;
+function setSpeakingStatus(text) {
+  const el = document.getElementById("speakingStatus");
+  if (el) el.textContent = text;
+}
+
+function addSpeakingBubble(role, text) {
+  const box = document.getElementById("speakingChat");
+  if (!box) return;
+
+  const bubble = document.createElement("div");
+  bubble.className = "card";
+  bubble.style.marginBottom = "10px";
+  bubble.style.padding = "12px 14px";
+  bubble.style.whiteSpace = "pre-wrap";
+  bubble.style.lineHeight = "1.7";
+
+  if (role === "user") {
+    bubble.style.background = "#f0efff";
+    bubble.innerHTML = "<strong>You</strong><div style='margin-top:4px'></div>";
+  } else {
+    bubble.style.background = "#ffffff";
+    bubble.innerHTML = "<strong>AI Partner</strong><div style='margin-top:4px'></div>";
   }
+
+  bubble.querySelector("div").textContent = text;
+  box.appendChild(bubble);
+  box.scrollTop = box.scrollHeight;
+}
+
+function speakEnglish(text) {
+  if (!("speechSynthesis" in window) || !text) return;
+  try {
+    window.speechSynthesis.cancel();
+    const englishPart = text.split("\n").filter(line => /[A-Za-z]{3,}/.test(line)).join(" ").slice(0, 350);
+    const utter = new SpeechSynthesisUtterance(englishPart || text);
+    utter.lang = "en-US";
+    utter.rate = 0.92;
+    utter.onend = () => {
+      if (speakingActive) setSpeakingStatus("သင့်အလှည့်ပါ — Mic နှိပ်ပြီး ပြောပါ (သို့) စာရိုက်ဖြေပါ။");
+    };
+    window.speechSynthesis.speak(utter);
+  } catch (e) {
+    console.warn("TTS error:", e);
+  }
+}
+
+function replayLastQuestion() {
+  if (lastSpokenQuestion) speakEnglish(lastSpokenQuestion);
+}
+
+function extractNextQuestion(answer) {
+  const match = answer.match(/Next Question\s*[:：]\s*([\s\S]+)/i);
+  return match ? match[1].trim() : answer;
+}
+
+async function startAutoSpeaking() {
+  if (speakingBusy) return;
+  speakingActive = true;
+  speakingHistory = [];
+  const topic = document.getElementById("speakingTopic")?.value || "Daily Life";
+  const box = document.getElementById("speakingChat");
+  if (box) box.innerHTML = "";
+
+  setSpeakingStatus("AI က ပထမမေးခွန်းကို ပြင်ဆင်နေပါတယ်...");
+  speakingBusy = true;
+
+  try {
+    const prompt = `Start an interactive English speaking practice conversation.
+Topic: "${topic}".
+Student Level: ${window.profile?.level || "A1"}.
+Ask ONE short, friendly opening question in English (plus a brief Burmese translation on the next line).
+Format strictly like:
+Next Question: <English question>
+<Burmese translation>`;
+
+    const result = await window.callAI(prompt, { type: "chat" });
+    const answer = result.answer || result.reply || "How are you today?";
+    speakingHistory.push({ role: "assistant", content: answer });
+    lastSpokenQuestion = extractNextQuestion(answer);
+
+    addSpeakingBubble("assistant", answer);
+    speakEnglish(lastSpokenQuestion);
+    setSpeakingStatus("နားထောင်ပြီးရင် Mic နှိပ်ပြောပါ (သို့) စာရိုက်ပြီး Send Answer နှိပ်ပါ။");
+  } catch (err) {
+    setSpeakingStatus("Error: " + err.message);
+  } finally {
+    speakingBusy = false;
+  }
+}
+
+function stopAutoSpeaking() {
+  speakingActive = false;
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  if (speakingRecognition && micListening) {
+    speakingRecognition.stop();
+    micListening = false;
+  }
+  const micBtn = document.getElementById("spMicBtn");
+  if (micBtn) micBtn.textContent = "🎙 Speak (Mic)";
+  setSpeakingStatus("Speaking session ကို ရပ်ထားပါတယ်။");
+}
+
+async function sendSpeakingReply() {
+  if (speakingBusy) return;
+  const input = document.getElementById("speakingText");
+  const userText = input?.value.trim();
+  if (!userText) return;
+
+  if (!speakingActive) speakingActive = true;
+  input.value = "";
+  addSpeakingBubble("user", userText);
+  speakingHistory.push({ role: "user", content: userText });
+
+  const topic = document.getElementById("speakingTopic")?.value || "Daily Life";
+  setSpeakingStatus("AI က စစ်ဆေးပြီး နောက်မေးခွန်းကို ပြင်နေပါတယ်...");
+  speakingBusy = true;
+
+  try {
+    const prompt = `You are a friendly English speaking partner.
+Topic: "${topic}". Student level: ${window.profile?.level || "A1"}.
+The student just replied: "${userText}".
+
+Respond strictly in this short format:
+Feedback: <1 short natural correction in English + brief Burmese explanation>
+Next Question: <1 new follow-up question in English to keep the conversation going>
+<Burmese translation of the next question>`;
+
+    const result = await window.callAI(prompt, {
+      type: "chat",
+      history: speakingHistory.slice(-8)
+    });
+
+    const answer = result.answer || result.reply || "";
+    speakingHistory.push({ role: "assistant", content: answer });
+    lastSpokenQuestion = extractNextQuestion(answer);
+
+    addSpeakingBubble("assistant", answer);
+    speakEnglish(lastSpokenQuestion);
+    if (typeof window.addXP === "function") window.addXP(5).catch(() => {});
+  } catch (err) {
+    setSpeakingStatus("Error: " + err.message);
+  } finally {
+    speakingBusy = false;
+  }
+}
+
+function toggleSpeakingMic() {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    alert("ဒီ Browser မှာ Voice Mic မပံ့ပိုးပါ။ Chrome ကို အသုံးပြုပါ။");
+    return;
+  }
+
+  const micBtn = document.getElementById("spMicBtn");
+  if (micListening && speakingRecognition) {
+    speakingRecognition.stop();
+    return;
+  }
+
+  speakingRecognition = new SpeechRec();
+  speakingRecognition.lang = "en-US";
+  speakingRecognition.interimResults = false;
+  speakingRecognition.maxAlternatives = 1;
+
+  speakingRecognition.onstart = () => {
+    micListening = true;
+    if (micBtn) micBtn.textContent = "🛑 Listening...";
+    setSpeakingStatus("အခု အင်္ဂလိပ်လို ပြောလို့ရပါပြီ...");
+  };
+
+  speakingRecognition.onresult = event => {
+    const transcript = event.results[0][0].transcript;
+    const input = document.getElementById("speakingText");
+    if (input) input.value = transcript;
+    sendSpeakingReply();
+  };
+
+  speakingRecognition.onerror = event => {
+    setSpeakingStatus("Mic error: " + event.error);
+  };
+
+  speakingRecognition.onend = () => {
+    micListening = false;
+    if (micBtn) micBtn.textContent = "🎙 Speak (Mic)";
+  };
+
+  speakingRecognition.start();
 }
 
 /* VOCABULARY GAME */
 async function startVocabularyGame() {
-  const box=document.getElementById("gameContent");
-  box.textContent="Generating vocabulary practice...";
+  const box = document.getElementById("gameContent");
+  box.textContent = "Generating vocabulary practice...";
   try {
-    const result=await window.callAI(
-      "Create one English vocabulary multiple-choice question for level "+(window.profile?.level||"A1")+". Return question, four choices, correct answer and Burmese explanation.",
-      {type:"vocabulary-game"}
+    const result = await window.callAI(
+      "Create one English vocabulary multiple-choice question for level " + (window.profile?.level || "A1") + ". Return question, four choices, correct answer and Burmese explanation.",
+      { type: "chat" }
     );
-    box.textContent=result.answer||result.reply||JSON.stringify(result);
-  } catch(error) {
-    box.textContent=error.message;
+    box.style.whiteSpace = "pre-wrap";
+    box.textContent = result.answer || result.reply || JSON.stringify(result);
+  } catch (error) {
+    box.textContent = error.message;
   }
 }
 
 /* COMMUNITY */
 async function publishPost() {
-  const user=auth.currentUser;
-  const input=document.getElementById("communityPost");
-  const content=input.value.trim();
-  if(!user||!content) return;
+  const user = auth.currentUser;
+  const input = document.getElementById("communityPost");
+  const content = input.value.trim();
+  if (!user || !content) return;
 
   try {
     await db.collection("community_posts").add({
-      uid:user.uid,
-      name:window.profile?.name||user.displayName||"Student",
+      uid: user.uid,
+      name: window.profile?.name || user.displayName || "Student",
       content,
-      createdAt:firebase.firestore.FieldValue.serverTimestamp()
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
-    input.value="";
-  } catch(error) {
+    input.value = "";
+  } catch (error) {
     alert(error.message);
   }
 }
 
 function loadCommunity() {
-  if(communityUnsubscribe) communityUnsubscribe();
+  if (communityUnsubscribe) communityUnsubscribe();
 
-  communityUnsubscribe=db.collection("community_posts")
-    .orderBy("createdAt","desc")
+  communityUnsubscribe = db.collection("community_posts")
+    .orderBy("createdAt", "desc")
     .limit(30)
-    .onSnapshot(snapshot=>{
-      const box=document.getElementById("communityPosts");
-      box.innerHTML="";
-      snapshot.forEach(doc=>{
-        const post=doc.data();
-        const card=document.createElement("div");
-        card.className="card";
-        card.style.marginBottom="12px";
-        const title=document.createElement("strong");
-        title.textContent=post.name||"Student";
-        const content=document.createElement("p");
-        content.textContent=post.content||"";
-        card.append(title,content);
+    .onSnapshot(snapshot => {
+      const box = document.getElementById("communityPosts");
+      box.innerHTML = "";
+      snapshot.forEach(doc => {
+        const post = doc.data();
+        const card = document.createElement("div");
+        card.className = "card";
+        card.style.marginBottom = "12px";
+        const title = document.createElement("strong");
+        title.textContent = post.name || "Student";
+        const content = document.createElement("p");
+        content.textContent = post.content || "";
+        card.append(title, content);
         box.appendChild(card);
       });
-    },error=>console.error("Community error:",error));
+    }, error => console.error("Community error:", error));
 }
 
 /* HELPERS */
 function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[char]);
 }
 
-window.navigate=navigate;
-window.showAuthMode=showAuthMode;
-window.googleLogin=googleLogin;
-window.logout=logout;
-window.sendTeacherMessage=sendTeacherMessage;
-window.evaluateSpeaking=evaluateSpeaking;
-window.startVocabularyGame=startVocabularyGame;
-window.publishPost=publishPost;
-window.saveProfile=saveProfile;
-window.toggleSidebar=toggleSidebar;
-
+window.navigate = navigate;
+window.showAuthMode = showAuthMode;
+window.googleLogin = googleLogin;
+window.logout = logout;
+window.sendTeacherMessage = sendTeacherMessage;
+window.startAutoSpeaking = startAutoSpeaking;
+window.stopAutoSpeaking = stopAutoSpeaking;
+window.sendSpeakingReply = sendSpeakingReply;
+window.toggleSpeakingMic = toggleSpeakingMic;
+window.replayLastQuestion = replayLastQuestion;
+window.startVocabularyGame = startVocabularyGame;
+window.publishPost = publishPost;
+window.saveProfile = saveProfile;
+window.toggleSidebar = toggleSidebar;
 </script>
 
 <!-- LOAD CORE BEFORE AI LEARNING MODULES -->
