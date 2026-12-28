@@ -2,7 +2,7 @@
   "name": "AI English Academy",
   "short_name": "AI English",
   "description": "Learn English with AI Course, Auto Speaking & Teacher",
-  "start_url": "/ai-english-academy/",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#080c17",
   "theme_color": "#6366f1",
